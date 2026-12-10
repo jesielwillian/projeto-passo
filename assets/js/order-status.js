@@ -24,6 +24,13 @@
     // Atualiza a interface de acordo com o estado retornado pela API.
     const render = (order) => {
         const map = {
+            paid: {
+                icon: "fa-circle-check",
+                title: "Pedido confirmado",
+                description: "Pagamento aprovado. Obrigado por escolher a Passo.",
+                notice: "Seu pagamento foi confirmado.",
+                className: "is-approved",
+            },
             approved: {
                 icon: "fa-circle-check",
                 title: "Pedido confirmado",
@@ -69,7 +76,7 @@
         $("#statusNotice").textContent = state.notice;
         $("#statusTotal").textContent =
             order.total != null ? `Total do pedido: ${money(order.total)}` : "";
-        if (order.status === "approved") {
+        if (["approved", "paid"].includes(order.status)) {
             localStorage.removeItem("passo:cart");
             sessionStorage.removeItem("passo:last-order");
             clearInterval(timer);

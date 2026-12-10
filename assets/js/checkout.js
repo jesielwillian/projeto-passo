@@ -67,27 +67,50 @@
     }
     catch { }
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shipping = subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
+    let subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    let shipping = subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
     const empty = count === 0;
     $("#checkoutYear").textContent = new Date().getFullYear();
     $("#checkoutEmpty").hidden = !empty;
     $("#checkoutLayout").hidden = empty;
-    if (!empty) {
+    const renderCheckoutSummary = () => {
+        subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        shipping = subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
+        if (empty) return;
         $("#checkoutItemCount").textContent = `(${count})`;
-        $("#checkoutProducts").innerHTML = cart
-            .map((item) => `
+        $("#checkoutProducts").innerHTML = cart.map((item) => `
   <article class="checkout-product">
    <img src="${item.image}" alt="${item.name}" loading="lazy">
    <div><div class="checkout-product-name">${item.name}</div><div class="checkout-product-meta">${item.category} · Tamanho ${item.size || "—"} · Qtd. ${item.qty}</div></div>
    <strong class="checkout-product-price">${money(item.price * item.qty)}</strong>
-  </article>`)
-            .join("");
+  </article>`).join("");
         $("#checkoutSubtotal").textContent = money(subtotal);
-        $("#checkoutShipping").textContent =
-            shipping === 0 ? "Grátis" : money(shipping);
+        $("#checkoutShipping").textContent = shipping === 0 ? "Grátis" : money(shipping);
         $("#checkoutTotal").textContent = money(subtotal + shipping);
-    }
+    };
+    renderCheckoutSummary();
+
+    // O Supabase é a fonte oficial dos preços exibidos no resumo do checkout.
+    fetch("/api/products", { headers: { Accept: "application/json" }, cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject(new Error("Catálogo indisponível")))
+        .then((remoteProducts) => {
+            remoteProducts.forEach((remote) => {
+                const product = catalog.find((item) => item.id === Number(remote.id));
+                if (!product) return;
+                product.name = remote.name || product.name;
+                product.category = remote.category || product.category;
+                product.price = Number(remote.price);
+                if (remote.image && /^https:\/\//i.test(remote.image)) product.colors[0] = remote.image;
+            });
+            cart = cart.map((item) => {
+                const product = catalog.find((entry) => entry.id === item.id);
+                if (!product) return item;
+                const colorIndex = Math.max(0, Math.min(2, Number(item.colorIndex) || 0));
+                return { ...product, colorIndex, image: product.colors[colorIndex], qty: item.qty, size: item.size };
+            });
+            renderCheckoutSummary();
+        })
+        .catch(() => { /* Mantém o catálogo local como fallback visual. */ });
     // Feedback de validação e envio do pedido.
     const showNotice = (message) => {
         notice.textContent = message;

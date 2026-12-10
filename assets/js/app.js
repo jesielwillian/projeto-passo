@@ -122,7 +122,7 @@
       <button class="favorite-btn ${favorites.has(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.has(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><i class="${favorites.has(p.id) ? "fa-solid" : "fa-regular"} fa-heart"></i></button>
       <button class="view-product-btn" data-view-product="${p.id}" aria-label="Visualizar ${p.name}" title="Visualizar produto"><i class="fa-solid fa-eye"></i></button>
     </div>
-    <button class="quick-add" data-add="${p.id}"><i class="fa-solid fa-plus"></i> ADICIONAR À SACOLA</button>
+    <button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button>
   </div>
   <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><span class="rating" aria-label="Nota ${rating.average.toFixed(1)} de 5, ${rating.count} avaliações"><i class="fa-solid fa-star"></i> ${rating.average.toFixed(1)} <span style="color:#92998f">(${rating.count})</span></span></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
  </article>`;
@@ -162,6 +162,7 @@
     function addToCart(id, colorIndex = 0, size = null) {
         const p = products.find((x) => x.id === Number(id));
         if (!p) return;
+        if (p.stock === 0) { notify("Este produto está temporariamente sem estoque"); return; }
         const selected = p.colors[Number(colorIndex)] || p.colors[0];
         const normalizedSize = Number(size);
         if (!sizes.includes(normalizedSize)) {
@@ -536,4 +537,27 @@
     renderProducts();
     updateCart();
     updateFavorites();
+
+    // O Supabase é a fonte oficial de preço, nome, categoria e disponibilidade.
+    fetch("/api/products", { headers: { Accept: "application/json" }, cache: "no-store" })
+        .then((response) => response.ok ? response.json() : Promise.reject(new Error("Catálogo indisponível")))
+        .then((remoteProducts) => {
+            const categoryMap = { "Dia a dia": "dia-a-dia", "Caminhada": "caminhada", "Performance": "performance" };
+            remoteProducts.forEach((remote) => {
+                const local = products.find((item) => item.id === Number(remote.id));
+                if (!local) return;
+                local.name = remote.name || local.name;
+                local.price = Number(remote.price);
+                local.stock = Number(remote.stock || 0);
+                local.category = categoryMap[remote.category] || remote.category || local.category;
+                if (remote.image && /^https:\/\//i.test(remote.image)) {
+                    local.image = remote.image;
+                    local.colors[0] = { ...local.colors[0], image: remote.image };
+                }
+            });
+            cart = readCart();
+            renderProducts();
+            updateCart();
+        })
+        .catch(() => { /* Mantém o catálogo local como fallback visual. */ });
 })();

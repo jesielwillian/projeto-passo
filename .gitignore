@@ -1,5 +1,13 @@
+# Segredos e configurações locais
 .env
+.env.*
+!.env.example
+
+# Dependências e arquivos de build local
 node_modules/
+.vercel/
+
+# Dados locais legados (não usados na Vercel)
 server/data/
 *.sqlite
 *.sqlite-shm
