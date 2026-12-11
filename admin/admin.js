@@ -7,7 +7,8 @@
   const statusLabel = (s) => ({ pending:'Pendente', paid:'Pago', processing:'Em preparação', shipped:'Enviado', delivered:'Entregue', cancelled:'Cancelado', creating:'Criando', approved:'Pago', rejected:'Recusado' }[s] || s || '—');
   let sb, products = [], orders = [], messages = [], selectedMessageId = null, currentView = 'overview';
   const loginScreen = $('loginScreen'), app = $('app');
-  function showLogin() { loginScreen.hidden = false; app.hidden = true; }
+  function showLogin() { loginScreen.hidden = false; app.hidden = true; $('loginForm').hidden = false; $('recoveryForm').hidden = true; }
+  function showRecovery() { loginScreen.hidden = false; app.hidden = true; $('loginForm').hidden = true; $('recoveryForm').hidden = false; }
   function showApp(user) { loginScreen.hidden = true; app.hidden = false; $('adminEmail').textContent = user?.email || 'Admin'; }
   function message(id, text) { $(id).textContent = text || ''; }
   function showToast(type, title, detail) {
@@ -49,7 +50,10 @@
     sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const { data: { session } } = await sb.auth.getSession();
     if (session) await verifyAdmin(session.user); else showLogin();
-    sb.auth.onAuthStateChange((_event, sessionNow) => { if (sessionNow) verifyAdmin(sessionNow.user); else showLogin(); });
+    sb.auth.onAuthStateChange((event, sessionNow) => {
+      if (event === 'PASSWORD_RECOVERY') { showRecovery(); return; }
+      if (sessionNow) verifyAdmin(sessionNow.user); else showLogin();
+    });
   }
   async function verifyAdmin(user) {
     const { data, error } = await sb.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
@@ -203,7 +207,43 @@
     showToast('success', 'Pedido ocultado', 'O registro financeiro foi preservado.'); await loadAll();
   }
   function setView(view) { currentView = view; document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `${view}View`)); const names = { overview:'Visão geral', products:'Produtos', messages:'Mensagens', orders:'Pedidos' }; $('pageTitle').textContent = names[view]; }
-  $('loginForm').addEventListener('submit', async e => { e.preventDefault(); message('loginError',''); if (!sb) return; const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value }); if (error) message('loginError', 'Não foi possível entrar. Verifique seu e-mail e senha.'); });
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); message('loginError', ''); if (!sb) return;
+    const button = $('loginSubmit'); button.disabled = true; button.textContent = 'Verificando acesso...';
+    try {
+      const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+      if (error) {
+        const msg = /invalid login credentials/i.test(error.message) ? 'E-mail ou senha incorretos. Confira os dados ou use “Esqueceu sua senha?”.' : /email not confirmed/i.test(error.message) ? 'Este e-mail ainda não foi confirmado. Verifique sua caixa de entrada.' : /too many requests/i.test(error.message) ? 'Muitas tentativas. Aguarde alguns minutos e tente novamente.' : `Falha no Supabase Auth: ${error.message}`;
+        message('loginError', msg);
+      }
+    } catch (error) { message('loginError', error?.message || 'Não foi possível conectar ao serviço de autenticação.'); }
+    finally { button.disabled = false; button.innerHTML = 'Acessar painel <i class="fa-solid fa-arrow-right"></i>'; }
+  });
+  $('forgotPassword').addEventListener('click', async () => {
+    message('loginError', '');
+    const email = $('email').value.trim();
+    if (!email) { message('loginError', 'Digite seu e-mail de administrador antes de solicitar a recuperação.'); $('email').focus(); return; }
+    const button = $('forgotPassword'); button.disabled = true; button.textContent = 'Enviando...';
+    try {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/admin/` });
+      if (error) throw error;
+      message('loginError', 'Se esse e-mail estiver cadastrado, o Supabase enviará um link de recuperação. Confira também o spam.');
+    } catch (error) { message('loginError', `Não foi possível enviar a recuperação: ${error.message || 'verifique as configurações de URL do Supabase.'}`); }
+    finally { button.disabled = false; button.textContent = 'Esqueceu sua senha?'; }
+  });
+  $('recoveryForm').addEventListener('submit', async e => {
+    e.preventDefault(); message('recoveryError', '');
+    const password = $('newAdminPassword').value;
+    if (password.length < 8) { message('recoveryError', 'A senha precisa ter pelo menos 8 caracteres.'); return; }
+    const button = $('recoveryForm').querySelector('button[type="submit"]'); button.disabled = true;
+    try {
+      const { data, error } = await sb.auth.updateUser({ password });
+      if (error) throw error;
+      message('recoveryError', 'Senha atualizada. Verificando sua permissão de administrador...');
+      if (data?.user) await verifyAdmin(data.user);
+    } catch (error) { message('recoveryError', error?.message || 'Não foi possível atualizar a senha. Solicite um novo link.'); }
+    finally { button.disabled = false; }
+  });
   $('logoutBtn').addEventListener('click', () => sb?.auth.signOut()); $('refreshBtn').addEventListener('click', async () => { const b = $('refreshBtn'); b.classList.add('is-loading'); try { const errors = await loadAll(); if (errors.length) throw new Error(errors.map(error => error.message).join(' · ')); showToast('success', 'Dados atualizados', 'As informações foram recarregadas do Supabase.'); } catch (error) { showToast('error', 'Falha ao atualizar', error.message || 'Tente novamente.'); } finally { b.classList.remove('is-loading'); } }); $('newProduct').addEventListener('click', () => openProduct()); $('saveProduct').addEventListener('click', saveProduct); $('chooseProductImage').addEventListener('click', () => $('pImageFile').click()); $('imagePicker').addEventListener('click', e => { if (!e.target.closest('button')) $('pImageFile').click(); }); $('pImageFile').addEventListener('change', () => { const file = $('pImageFile').files?.[0]; if (!file) return; if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 5 * 1024 * 1024) { $('pImageFile').value = ''; message('productError', 'Escolha uma imagem JPG, PNG, WEBP ou AVIF de até 5 MB.'); return; } selectedProductImage = file; if (imagePreviewObjectUrl) URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = URL.createObjectURL(file); setImagePreview(imagePreviewObjectUrl); }); $('removeProductImage').addEventListener('click', () => { selectedProductImage = null; $('pImageFile').value = ''; $('pImage').value = ''; if (imagePreviewObjectUrl) { URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = null; } setImagePreview(''); }); $('productSearch').addEventListener('input', renderProducts); $('orderSearch').addEventListener('input', renderOrders); $('orderFilter').addEventListener('change', renderOrders); $('messageSearch').addEventListener('input', renderMessages); $('messageFilter').addEventListener('change', renderMessages);
   document.addEventListener('click', e => { const nav = e.target.closest('[data-view]'); if (nav) setView(nav.dataset.view); const goto = e.target.closest('[data-goto]'); if (goto) setView(goto.dataset.goto); const edit = e.target.closest('[data-edit]'); if (edit) openProduct(products.find(p => String(p.id) === edit.dataset.edit)); const del = e.target.closest('[data-delete]'); if (del) deleteProduct(del.dataset.delete); const archive = e.target.closest('[data-archive-order]'); if (archive) archiveOrder(archive.dataset.archiveOrder); const deleteOrder = e.target.closest('[data-delete-order]'); if (deleteOrder) softDeleteOrder(deleteOrder.dataset.deleteOrder); const msg = e.target.closest('[data-message]'); if (msg) openMessage(msg.dataset.message); const mark = e.target.closest('[data-mark-replied]'); if (mark) toggleReplied(mark.dataset.markReplied); });
   document.addEventListener('change', e => { const select = e.target.closest('[data-status]'); if (select) updateOrder(select.dataset.status, select.value); });

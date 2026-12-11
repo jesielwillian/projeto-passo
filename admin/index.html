@@ -30,10 +30,22 @@
           <i class="fa-regular fa-eye" aria-hidden="true"></i>
         </button>
       </div>
-      <button class="btn btn-dark" type="submit">Acessar painel <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="btn btn-dark" id="loginSubmit" type="submit">Acessar painel <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="text-button" id="forgotPassword" type="button">Esqueceu sua senha?</button>
       <a class="back-store login-back-store" href="/home"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
       <p class="form-error" id="loginError" role="alert"></p>
       <small><i class="fa-solid fa-shield-halved"></i> Acesso protegido pelo Supabase Auth</small>
+    </form>
+    <form class="login-card" id="recoveryForm" hidden>
+      <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span class="dot">.</span></a>
+      <span class="eyebrow">RECUPERAÇÃO DE ACESSO</span>
+      <h1>Crie uma nova senha.</h1>
+      <p>Digite uma nova senha para recuperar o acesso ao painel.</p>
+      <label for="newAdminPassword">Nova senha</label>
+      <input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
+      <button class="btn btn-dark" type="submit">Salvar nova senha <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="form-error" id="recoveryError" role="alert"></p>
+      <small>Depois de salvar, você poderá entrar normalmente.</small>
     </form>
   </div>
 

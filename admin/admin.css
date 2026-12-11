@@ -2349,3 +2349,10 @@ td .admin-custom-select>.custom-select-trigger {
 .danger-text{color:#ff8b80!important}
 #refreshBtn.is-loading i{animation:admin-refresh-spin .8s linear infinite}
 @keyframes admin-refresh-spin{to{transform:rotate(360deg)}}
+
+.login-card .text-button {
+  align-self: center;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.login-card .text-button:disabled { cursor: wait; opacity: .55; }
