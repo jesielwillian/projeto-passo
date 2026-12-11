@@ -252,6 +252,28 @@ app.patch('/api/admin/drivers/:id', async (req, res) => {
   if (error) { console.error('Update driver:', error.message); return res.status(500).json({ error: 'Não foi possível atualizar o entregador.' }); }
   res.json({ success: true, active });
 });
+app.delete('/api/admin/drivers/:id', async (req, res) => {
+  if (!await adminFromRequest(req, res)) return;
+  const driverId = req.params.id;
+  if (!isUuid(driverId)) return res.status(400).json({ error: 'Identificador de entregador inválido.' });
+
+  // A exclusão da conta Auth remove o perfil (FK ON DELETE CASCADE) e
+  // desvincula pedidos existentes (FK ON DELETE SET NULL).
+  const { data: driver, error: lookupError } = await supabase.from('delivery_drivers')
+    .select('user_id').eq('user_id', driverId).maybeSingle();
+  if (lookupError) {
+    console.error('Lookup driver for deletion:', lookupError.message);
+    return res.status(500).json({ error: 'Não foi possível localizar o entregador.' });
+  }
+  if (!driver) return res.status(404).json({ error: 'Entregador não encontrado.' });
+
+  const { error } = await supabase.auth.admin.deleteUser(driverId);
+  if (error) {
+    console.error('Delete delivery driver:', { message: error.message, code: error.code });
+    return res.status(500).json({ error: 'Não foi possível excluir o entregador. Verifique os vínculos e tente novamente.' });
+  }
+  return res.json({ success: true });
+});
 app.get('/api/driver/orders', async (req, res) => {
   const user = await driverFromRequest(req, res); if (!user) return;
   const { data, error } = await supabase.from('orders')

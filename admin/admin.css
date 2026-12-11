@@ -3259,3 +3259,25 @@ td .admin-custom-select>.custom-select-trigger {
     width: 100%;
   }
 }
+
+/* Ações da equipe de entregadores */
+#driversView .driver-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#driversView .driver-row-actions .danger-text {
+  color: var(--admin-red);
+}
+
+#driversView .driver-row-actions .danger-text:hover {
+  color: #ffaaa5;
+}
+
+@media (max-width: 700px) {
+  #driversView .driver-row-actions {
+    gap: 10px;
+  }
+}
