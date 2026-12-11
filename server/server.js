@@ -197,16 +197,24 @@ app.post('/api/customer/addresses', async (req, res) => {
     if (error) throw error; res.status(201).json(data);
   } catch (error) { console.error('Customer address:', error.message); res.status(500).json({ error: 'Não foi possível salvar o endereço.' }); }
 });
-app.delete('/api/customer/addresses/:addressId', async (req, res) => {
+async function deleteCustomerAddress(req, res) {
   const user = await customerFromRequest(req, res); if (!user) return;
-  const addressId = String(req.params.addressId || '');
+  // Aceita ID no corpo (rota exata da Vercel) e na URL (compatibilidade).
+  const addressId = String(req.body?.id || req.params?.addressId || '');
   if (!/^[0-9a-f-]{36}$/i.test(addressId)) return res.status(400).json({ error: 'Endereço inválido.' });
   try {
-    const { error } = await supabase.from('customer_addresses').delete().eq('id', addressId).eq('user_id', user.id);
+    const { data, error } = await supabase.from('customer_addresses')
+      .delete().eq('id', addressId).eq('user_id', user.id).select('id');
     if (error) throw error;
+    if (!data?.length) return res.status(404).json({ error: 'Endereço não encontrado ou não pertence à sua conta.' });
     res.json({ ok: true });
-  } catch (error) { console.error('Delete customer address:', error.message); res.status(500).json({ error: 'Não foi possível excluir o endereço.' }); }
-});
+  } catch (error) {
+    console.error('Delete customer address:', error.message);
+    res.status(500).json({ error: 'Não foi possível excluir o endereço.' });
+  }
+}
+app.delete('/api/customer/addresses', deleteCustomerAddress);
+app.delete('/api/customer/addresses/:addressId', deleteCustomerAddress);
 
 app.post('/api/customer/favorites', async (req, res) => {
   const user = await customerFromRequest(req, res); if (!user) return;
