@@ -2454,3 +2454,211 @@ td .admin-custom-select>.custom-select-trigger {
 @media(max-height:760px) and (min-width:701px){.login-screen{place-items:center;padding:12px;}.login-card{padding:22px 28px;}.login-copy .brand{margin-bottom:14px;}.login-card h1{font-size:34px;}.login-copy>p{font-size:12px;line-height:1.5;margin-bottom:0;}.login-fields{gap:8px;padding:16px;}}
 @media(max-width:1100px){.driver-create-form{grid-template-columns:repeat(2,minmax(0,1fr));}.driver-create-form .btn{grid-column:1/-1;}}
 @media(max-width:700px){.login-card{grid-template-columns:1fr;gap:16px;padding:20px;}.login-copy .brand{margin-bottom:12px;}.login-card h1{font-size:32px;}.login-copy>p{margin-bottom:0;}.login-fields{padding:16px;}.driver-create-form{grid-template-columns:1fr;padding:0 16px 14px;}.driver-create-form .btn{grid-column:auto;}.driver-form-message{margin:0 16px 18px;}}
+
+/* Login: hierarquia com respiro real entre marca, identificação, título e descrição */
+.login-copy .brand { margin-bottom: 34px !important; }
+.login-copy .eyebrow { display: block; margin: 0 0 26px !important; line-height: 1.8; }
+.login-copy h1, .login-card h1 { margin: 0 0 26px !important; line-height: 1.32 !important; }
+.login-copy > p, .login-copy>p { margin: 0 !important; line-height: 1.9 !important; max-width: 390px; }
+@media (max-width: 700px) {
+  .login-copy .brand { margin-bottom: 24px !important; }
+  .login-copy .eyebrow { margin-bottom: 20px !important; }
+  .login-copy h1, .login-card h1 { margin-bottom: 20px !important; line-height: 1.28 !important; }
+}
+
+
+/* PASSO LABS — logística: separar os painéis e dar hierarquia ao feedback */
+#driversView.active {
+  display: grid;
+  gap: 24px;
+}
+#driversView > .panel {
+  min-width: 0;
+}
+#driversView .driver-admin-panel {
+  padding-bottom: 4px;
+}
+#driversView .driver-admin-panel + .panel {
+  margin-top: 0;
+}
+#driversView .driver-admin-panel .panel-head {
+  padding-bottom: 18px;
+}
+#driversView .driver-create-form {
+  column-gap: 16px;
+  row-gap: 16px;
+  padding: 0 24px 20px;
+}
+#driversView .driver-form-message {
+  display: none;
+  margin: 0 24px 22px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+#driversView .driver-form-message:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+#driversView .driver-form-message.is-success {
+  color: #d9f6a0;
+  border: 1px solid #c8ff0040;
+  background: linear-gradient(100deg, #c8ff0015, #c8ff0008);
+}
+#driversView .driver-form-message.is-error {
+  color: #ffaaa5;
+  border: 1px solid #ff777744;
+  background: #ff77770d;
+}
+#driversView .driver-form-message.is-success::before {
+  content: "\f058";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--admin-lime);
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+#driversView .driver-form-message.is-error::before {
+  content: "\f06a";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--admin-red);
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+#driversView .panel + .panel .panel-head {
+  padding-bottom: 18px;
+}
+#driversView .panel + .panel .table-wrap {
+  padding: 0 12px 12px;
+}
+#driversView .panel + .panel table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#driversView .panel + .panel tbody tr td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+#driversView .panel + .panel tbody tr td:first-child {
+  border-radius: 10px 0 0 10px;
+}
+#driversView .panel + .panel tbody tr td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+#driversView .panel + .panel tbody tr:hover td {
+  background: #ffffff04;
+}
+#ordersView .table-wrap {
+  overflow-x: auto;
+}
+#ordersView table {
+  min-width: 1120px;
+}
+#ordersView tbody td {
+  vertical-align: middle;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+#ordersView th:nth-child(7),
+#ordersView td:nth-child(7) {
+  min-width: 250px;
+  width: 250px;
+}
+.order-delivery-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 220px;
+  max-width: 250px;
+  padding: 12px;
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #ffffff06, #ffffff02);
+}
+.order-delivery-cell .driver-select {
+  min-height: 40px;
+  border-radius: 9px;
+  padding: 0 34px 0 11px;
+  font-size: 11px;
+}
+.delivery-gps-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #ffca6840;
+  border-radius: 10px;
+  background: #ffca680b;
+}
+.delivery-gps-card.is-live {
+  border-color: #c8ff0040;
+  background: #c8ff000b;
+}
+.delivery-gps-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  color: #ffd18a;
+  background: #ffca6818;
+}
+.delivery-gps-card.is-live .delivery-gps-icon {
+  color: var(--admin-lime);
+  background: #c8ff0018;
+}
+.delivery-gps-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.delivery-gps-copy strong {
+  color: var(--admin-text);
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+.delivery-gps-copy small {
+  color: var(--admin-muted);
+  font-size: 9px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.order-delivery-cell .express-preview-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 37px;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid #c8ff0050;
+  border-radius: 9px;
+  background: #c8ff0010;
+  color: var(--admin-lime);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.order-delivery-cell .express-preview-link:hover {
+  border-color: var(--admin-lime);
+  background: #c8ff001b;
+  transform: translateY(-1px);
+}
+@media (max-width: 1100px) {
+  #driversView.active { gap: 18px; }
+  #driversView .driver-create-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  #driversView.active { gap: 16px; }
+  #driversView .driver-create-form { grid-template-columns: 1fr; padding: 0 16px 16px; }
+  #driversView .driver-form-message { margin: 0 16px 18px; }
+  #driversView .panel-head { padding: 18px 16px; }
+  #driversView .panel + .panel .table-wrap { padding: 0 8px 8px; }
+}
