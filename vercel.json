@@ -11,6 +11,9 @@
     },
     "api/customer/addresses.js": {
       "maxDuration": 30
+    },
+    "api/driver/[...path].js": {
+      "maxDuration": 30
     }
   },
   "rewrites": [
