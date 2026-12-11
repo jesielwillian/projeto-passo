@@ -5533,8 +5533,8 @@ a:focus-visible {
   margin-top: 6px;
 }
 
-.viewer-rating-main > span,
-.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+.viewer-rating-main>span,
+.viewer-info .viewer-rating-card .viewer-rating-main>#viewerRatingHint {
   display: block;
   font-size: 10px;
   line-height: 1.35;
@@ -5628,8 +5628,8 @@ a:focus-visible {
     gap: 4px;
   }
 
-  .viewer-rating-main > span,
-  .viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+  .viewer-rating-main>span,
+  .viewer-info .viewer-rating-card .viewer-rating-main>#viewerRatingHint {
     display: block;
     font-size: 9px;
     line-height: 1.35;
@@ -5688,8 +5688,6 @@ a:focus-visible {
     padding: 9px 10px;
   }
 }
-
-
 
 /* ================================================================
    REFINOS PASSO LABS — espaçamento, avaliações e movimento
@@ -5763,9 +5761,12 @@ a:focus-visible {
 }
 
 @keyframes passo-shoe-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(-0.35deg) scale(1.02);
   }
+
   50% {
     transform: translate3d(0, -9px, 0) rotate(0.35deg) scale(1.035);
   }
@@ -6111,12 +6112,12 @@ a:focus-visible {
   margin-top: 6px;
 }
 
-.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingStars {
+.viewer-info .viewer-rating-card .viewer-rating-main>#viewerRatingStars {
   min-height: 25px;
   gap: 5px;
 }
 
-.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+.viewer-info .viewer-rating-card .viewer-rating-main>#viewerRatingHint {
   font-size: 9px;
   line-height: 1.3;
 }
@@ -6166,7 +6167,7 @@ a:focus-visible {
 .viewer-size-hint {
   font-size: 9px;
   line-height: 1.2;
-  margin-top: 4px;
+  margin-top: 8px;
   min-height: 11px;
 }
 
@@ -6211,7 +6212,7 @@ a:focus-visible {
     margin-top: 4px;
   }
 
-  .viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingStars {
+  .viewer-info .viewer-rating-card .viewer-rating-main>#viewerRatingStars {
     min-height: 23px;
   }
 
@@ -6292,42 +6293,135 @@ a:focus-visible {
   overflow: hidden;
 }
 
-.viewer-info .product-category { margin-bottom: 5px; }
-.viewer-info h2 { margin: 0 0 9px; }
-.viewer-meta { padding: 9px 0; }
-.viewer-info p { margin: 8px 0 11px; line-height: 1.4; }
-.viewer-rating-card { margin: 0 0 12px; padding: 11px 13px; }
-.viewer-rating-main { margin-top: 7px; gap: 5px; }
-.viewer-rating-foot { margin-top: 6px; }
-.viewer-size-head { margin-bottom: 7px; }
-.viewer-size-grid { gap: 6px; }
-.size-option { min-height: 33px; }
-.viewer-size-block { margin-bottom: 10px; }
-.viewer-add { min-height: 44px; }
+.viewer-info .product-category {
+  margin-bottom: 5px;
+}
+
+.viewer-info h2 {
+  margin: 0 0 15px;
+}
+
+.viewer-meta {
+  padding: 9px 0;
+}
+
+.viewer-info p {
+  margin: 8px 0 11px;
+  line-height: 1.4;
+}
+
+.viewer-rating-card {
+  margin: 0 0 12px;
+  padding: 11px 13px;
+}
+
+.viewer-rating-main {
+  margin-top: 7px;
+  gap: 5px;
+}
+
+.viewer-rating-foot {
+  margin-top: 6px;
+}
+
+.viewer-size-head {
+  margin-bottom: 7px;
+}
+
+.viewer-size-grid {
+  gap: 6px;
+}
+
+.size-option {
+  min-height: 33px;
+}
+
+.viewer-size-block {
+  margin-bottom: 10px;
+}
+
+.viewer-add {
+  min-height: 44px;
+}
 
 @media (max-width: 760px) {
   .product-viewer-panel {
     height: min(620px, calc(100svh - 14px));
     max-height: calc(100svh - 14px);
   }
-  .viewer-info { padding: 13px 16px 15px; }
-  .viewer-info h2 { margin-bottom: 7px; }
-  .viewer-meta { padding: 6px 0; }
-  .viewer-info p { margin: 6px 0 8px; }
-  .viewer-rating-card { margin-bottom: 9px; padding: 9px 11px; }
-  .viewer-rating-main { margin-top: 5px; gap: 4px; }
-  .viewer-rating-foot { margin-top: 5px; }
-  .viewer-size-head { margin-bottom: 6px; }
-  .viewer-size-grid { gap: 5px; }
-  .size-option { min-height: 30px; }
-  .viewer-size-block { margin-bottom: 7px; }
-  .viewer-add { min-height: 41px; }
+
+  .viewer-info {
+    padding: 13px 16px 15px;
+  }
+
+  .viewer-info h2 {
+    margin-bottom: 7px;
+  }
+
+  .viewer-meta {
+    padding: 6px 0;
+  }
+
+  .viewer-info p {
+    margin: 6px 0 8px;
+  }
+
+  .viewer-rating-card {
+    margin-bottom: 9px;
+    padding: 9px 11px;
+  }
+
+  .viewer-rating-main {
+    margin-top: 5px;
+    gap: 4px;
+  }
+
+  .viewer-rating-foot {
+    margin-top: 5px;
+  }
+
+  .viewer-size-head {
+    margin-bottom: 6px;
+  }
+
+  .viewer-size-grid {
+    gap: 5px;
+  }
+
+  .size-option {
+    min-height: 30px;
+  }
+
+  .viewer-size-block {
+    margin-bottom: 7px;
+  }
+
+  .viewer-add {
+    min-height: 41px;
+  }
 }
 
 @media (max-height: 650px) and (min-width: 761px) {
-  .viewer-info { padding-top: 14px; padding-bottom: 14px; }
-  .viewer-info p { margin-top: 5px; margin-bottom: 7px; }
-  .viewer-rating-card { margin-bottom: 8px; padding: 8px 11px; }
-  .viewer-size-block { margin-bottom: 6px; }
-  .viewer-add { min-height: 40px; }
+  .viewer-info {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .viewer-info p {
+    margin-top: 15px;
+    margin-bottom: 7px;
+  }
+
+  .viewer-rating-card {
+    margin-bottom: 15px;
+    padding: 8px 11px;
+  }
+
+  .viewer-size-block {
+    margin-bottom: 20px;
+  }
+
+  .viewer-add {
+    min-height: 40px;
+  }
 }
