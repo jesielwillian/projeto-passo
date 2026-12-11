@@ -4,11 +4,13 @@
   "private": true,
   "description": "PASSO LABS — loja estática com API serverless, Supabase e Mercado Pago",
   "type": "module",
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node server/server.js",
     "dev": "node --watch server/server.js",
-    "check": "node --check server/server.js && node --check 'api/[...path].js'"
+    "check": "node --check server/server.js && node --check 'api/[...path].js' && node --check assets/js/customer-account.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

@@ -18,6 +18,7 @@ const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = String(process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
 const MP_ACCESS_TOKEN = process.env.MP_ACCESS_TOKEN || '';
 const MP_WEBHOOK_SECRET = process.env.MP_WEBHOOK_SECRET || '';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const baseUrlConfigured = process.env.VERCEL !== '1' || /^https:\/\//i.test(BASE_URL);
 const SUPABASE_URL = process.env.SUPABASE_URL || '';
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -157,6 +158,60 @@ async function findOrder(id) {
   if (error) throw error;
   return data;
 }
+
+
+async function customerFromRequest(req, res) {
+  const token = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token || !supabase) { res.status(401).json({ error: 'Faça login para acessar sua conta.' }); return null; }
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user?.email) { res.status(401).json({ error: 'Sessão inválida. Entre novamente.' }); return null; }
+  return { id: data.user.id, email: String(data.user.email).toLowerCase() };
+}
+app.get('/api/public-config', (_req, res) => {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return res.status(503).json({ error: 'Configure SUPABASE_ANON_KEY na Vercel para ativar a conta do cliente.' });
+  res.set('Cache-Control', 'public, max-age=300').json({ supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_ANON_KEY });
+});
+app.get('/api/customer/me', async (req, res) => {
+  const user = await customerFromRequest(req, res); if (!user) return;
+  try {
+    const [orders, addresses, favorites, points] = await Promise.all([
+      supabase.from('orders').select('id,order_number,status,status_detail,items,total_cents,created_at,tracking_code,tracking_url,shipped_at,delivered_at').ilike('customer_email', user.email).is('deleted_at', null).order('created_at', { ascending: false }).limit(50),
+      supabase.from('customer_addresses').select('id,label,recipient,cep,state,city,neighborhood,address,number,complement,is_default').eq('user_id', user.id).order('created_at', { ascending: false }),
+      supabase.from('customer_favorites').select('product_id').eq('user_id', user.id),
+      supabase.from('loyalty_ledger').select('points,description,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(30),
+    ]);
+    for (const result of [orders, addresses, favorites, points]) if (result.error) throw result.error;
+    const totalPoints = (points.data || []).reduce((sum, item) => sum + Number(item.points || 0), 0);
+    res.json({ email: user.email, orders: orders.data || [], addresses: addresses.data || [], favorites: (favorites.data || []).map(x => x.product_id), loyalty: { points: totalPoints, history: points.data || [] } });
+  } catch (error) { console.error('Customer account:', error.message); res.status(500).json({ error: 'Não foi possível carregar sua conta.' }); }
+});
+app.post('/api/customer/addresses', async (req, res) => {
+  const user = await customerFromRequest(req, res); if (!user) return;
+  const a = req.body || {};
+  const required = ['recipient','cep','state','city','neighborhood','address','number'];
+  if (required.some(k => !safeString(a[k], 160))) return res.status(400).json({ error: 'Preencha os campos obrigatórios do endereço.' });
+  try {
+    const payload = { user_id: user.id, label: safeString(a.label, 40) || 'Casa', recipient: safeString(a.recipient,120), cep: safeString(a.cep,9), state: safeString(a.state,2).toUpperCase(), city: safeString(a.city,100), neighborhood: safeString(a.neighborhood,100), address: safeString(a.address,160), number: safeString(a.number,30), complement: safeString(a.complement,100), is_default: Boolean(a.is_default) };
+    if (payload.is_default) await supabase.from('customer_addresses').update({ is_default: false }).eq('user_id', user.id);
+    const { data, error } = await supabase.from('customer_addresses').insert(payload).select().single();
+    if (error) throw error; res.status(201).json(data);
+  } catch (error) { console.error('Customer address:', error.message); res.status(500).json({ error: 'Não foi possível salvar o endereço.' }); }
+});
+app.post('/api/customer/favorites', async (req, res) => {
+  const user = await customerFromRequest(req, res); if (!user) return;
+  const productId = Number(req.body?.productId);
+  if (!Number.isInteger(productId) || productId < 1) return res.status(400).json({ error: 'Produto inválido.' });
+  const { error } = await supabase.from('customer_favorites').upsert({ user_id: user.id, product_id: productId }, { onConflict: 'user_id,product_id' });
+  if (error) return res.status(500).json({ error: 'Não foi possível salvar o favorito.' });
+  res.json({ ok: true });
+});
+app.delete('/api/customer/favorites/:productId', async (req, res) => {
+  const user = await customerFromRequest(req, res); if (!user) return;
+  const productId = Number(req.params.productId);
+  const { error } = await supabase.from('customer_favorites').delete().eq('user_id', user.id).eq('product_id', productId);
+  if (error) return res.status(500).json({ error: 'Não foi possível remover o favorito.' });
+  res.json({ ok: true });
+});
 
 app.get('/api/products', async (_req, res) => {
   if (!supabase) return res.status(503).json({ error: 'Catálogo temporariamente indisponível.' });
@@ -307,6 +362,17 @@ app.post('/api/webhooks/mercadopago', async (req, res) => {
       if (error) throw error;
       if (row && (!row.mp_order_id || row.mp_order_id === String(remote.id))) {
         const status = await updateOrderStatus(row.id, remote);
+        if (status === 'approved') {
+          const { data: order } = await supabase.from('orders').select('id,customer_email,total_cents').eq('id', row.id).maybeSingle();
+          if (order?.customer_email) {
+            const { data: account } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
+            const matched = (account?.users || []).find(u => String(u.email || '').toLowerCase() === String(order.customer_email).toLowerCase());
+            if (matched) {
+              const points = Math.floor(Number(order.total_cents || 0) / 100);
+              if (points > 0) await supabase.from('loyalty_ledger').upsert({ user_id: matched.id, order_id: order.id, points, description: `Compra ${order.id.slice(0,8).toUpperCase()}` }, { onConflict: 'order_id' });
+            }
+          }
+        }
         if (['rejected', 'cancelled'].includes(status)) await releaseStock(row.id);
       }
     }

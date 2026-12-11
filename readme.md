@@ -140,3 +140,12 @@ Cupons disponíveis no checkout:
 - `FRETEGRATIS`: frete grátis.
 
 Os descontos são recalculados no servidor; o valor exibido no navegador não é considerado fonte confiável.
+
+
+## Central do Cliente e PASSO CLUB
+
+Para ativar login por link mágico, cadastre também `SUPABASE_ANON_KEY` nas variáveis de ambiente da Vercel (Production e Preview). Use a chave publicável/anon do projeto Supabase — nunca use a service_role no navegador. Em Supabase > Authentication > URL Configuration, inclua `https://SEU-DOMINIO/minha-conta.html` nas Redirect URLs.
+
+Execute `supabase/central-cliente-passoclub.sql` no SQL Editor. A Central do Cliente fica em `/minha-conta.html`; rastreamento em `/rastreio.html`.
+
+O PASSO CLUB credita 1 ponto por R$ 1 em pedido aprovado, para clientes que já tenham conta cadastrada com o mesmo e-mail. O sistema não simula GPS: localização em mapa depende de integração real com transportadora e coordenadas de rastreio.
