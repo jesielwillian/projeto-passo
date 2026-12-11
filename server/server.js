@@ -197,6 +197,17 @@ app.post('/api/customer/addresses', async (req, res) => {
     if (error) throw error; res.status(201).json(data);
   } catch (error) { console.error('Customer address:', error.message); res.status(500).json({ error: 'Não foi possível salvar o endereço.' }); }
 });
+app.delete('/api/customer/addresses/:addressId', async (req, res) => {
+  const user = await customerFromRequest(req, res); if (!user) return;
+  const addressId = String(req.params.addressId || '');
+  if (!/^[0-9a-f-]{36}$/i.test(addressId)) return res.status(400).json({ error: 'Endereço inválido.' });
+  try {
+    const { error } = await supabase.from('customer_addresses').delete().eq('id', addressId).eq('user_id', user.id);
+    if (error) throw error;
+    res.json({ ok: true });
+  } catch (error) { console.error('Delete customer address:', error.message); res.status(500).json({ error: 'Não foi possível excluir o endereço.' }); }
+});
+
 app.post('/api/customer/favorites', async (req, res) => {
   const user = await customerFromRequest(req, res); if (!user) return;
   const productId = Number(req.body?.productId);

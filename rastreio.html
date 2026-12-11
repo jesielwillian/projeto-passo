@@ -1,5 +1,146 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07100f"><title>Rastrear pedido | PASSO LABS</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-.track-wrap{max-width:900px;margin:55px auto;padding:0 22px;color:#f3f5ef}.track-card{background:#101a18;border:1px solid #293530;border-radius:18px;padding:24px}.track-map{height:300px;background:#17221e;border-radius:14px;display:grid;place-items:center;text-align:center;padding:20px;color:#aab7a8}.track-map a{color:#d4dfbd}.track-input{width:100%;padding:14px;border-radius:9px;border:1px solid #46544b;background:#0b1311;color:white;margin:10px 0}.track-button{padding:13px 18px;background:#a8b78d;color:#101710;border:0;border-radius:9px;font-weight:700}.track-note{color:#aab7a8;font-size:13px}
-</style></head><body><main class="track-wrap"><a href="/" style="color:#c4d2b0">← Voltar à loja</a><p style="letter-spacing:.18em;color:#a6b58e;font-size:11px">PASSO LABS / LOGÍSTICA</p><h1>Rastreie seu pedido<span style="color:#9bad80">.</span></h1><section class="track-card"><p>Para acompanhar todos os detalhes, entre na sua <a href="/minha-conta.html">Central do Cliente</a>.</p><label for="orderId">Número/ID do pedido</label><input id="orderId" class="track-input" placeholder="Cole o identificador do pedido"><button id="trackBtn" class="track-button">Consultar pedido</button><p id="trackResult" aria-live="polite"></p><div id="map" class="track-map">O mapa de localização será exibido quando a transportadora disponibilizar coordenadas reais.<br>Não exibimos posições simuladas.</div><p class="track-note">O PASSO LABS ainda não possui integração de GPS em tempo real com transportadoras. Quando houver código de rastreio, você poderá abrir o acompanhamento oficial.</p></section></main><script>
-document.getElementById('trackBtn').addEventListener('click',async()=>{const id=document.getElementById('orderId').value.trim();const out=document.getElementById('trackResult');if(!id){out.textContent='Informe o identificador do pedido.';return;}out.textContent='Consultando...';try{const r=await fetch('/api/order-status/'+encodeURIComponent(id));const d=await r.json();if(!r.ok)throw Error(d.error||'Pedido não encontrado.');out.textContent='Status: '+d.status+' · Total: '+Number(d.total||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}catch(e){out.textContent=e.message;}});
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100f">
+  <meta name="description" content="Acompanhe seu pedido PASSO LABS.">
+  <title>Rastrear pedido | PASSO LABS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any">
+  <style>
+    body.track-page { background:#07100f; color:#f0f7f3; }
+    .track-main { padding:64px 0 100px; }
+    .track-heading { align-items:flex-end; border-bottom:1px solid #315044; display:flex; gap:24px; justify-content:space-between; padding-bottom:28px; }
+    .track-kicker { align-items:center; color:#c8ff00; display:flex; font-size:10px; font-weight:700; gap:10px; letter-spacing:.16em; text-transform:uppercase; }
+    .track-kicker:before { background:currentColor; content:""; height:2px; width:22px; }
+    .track-heading h1 { font:700 clamp(42px,6vw,70px)/.98 var(--display); letter-spacing:-.07em; margin:22px 0 12px; }
+    .track-heading h1 span { color:#8b9b76; }
+    .track-heading p { color:#a4b9af; font-size:14px; }
+    .track-back { border:1px solid #52665a; border-radius:999px; flex:0 0 auto; font-size:11px; font-weight:700; margin-bottom:0; padding:11px 16px; transition:.2s; }
+    .track-back:hover { background:#c8ff00; border-color:#c8ff00; color:#07100f; }
+    .track-layout { display:grid; gap:22px; grid-template-columns:minmax(0,1fr) 300px; margin-top:34px; }
+    .track-card,.track-side-card { background:linear-gradient(145deg,#10231b,#0b1712); border:1px solid #315044; border-radius:22px; padding:28px; }
+    .track-card h2,.track-side-card h2 { font:600 21px var(--display); letter-spacing:-.04em; margin-bottom:9px; }
+    .track-intro,.track-side-card p { color:#a4b9af; font-size:13px; line-height:1.75; }
+    .track-form { margin-top:26px; }
+    .track-form label { color:#dce6df; display:block; font-size:11px; font-weight:700; letter-spacing:.08em; margin-bottom:9px; text-transform:uppercase; }
+    .track-input { background:#07100f; border:1px solid #52665a; border-radius:12px; color:#f0f7f3; font:500 14px var(--font); min-height:52px; outline:none; padding:0 16px; transition:.2s; width:100%; }
+    .track-input:focus { border-color:#c8ff00; box-shadow:0 0 0 3px #c8ff0018; }
+    .track-input::placeholder { color:#718178; }
+    .track-button { align-items:center; background:#c8ff00; border:1px solid #c8ff00; border-radius:999px; color:#07100f; display:inline-flex; font-size:12px; font-weight:700; gap:10px; justify-content:center; margin-top:14px; min-height:46px; padding:0 22px; transition:.2s; }
+    .track-button:hover { background:#e0ff72; transform:translateY(-1px); }
+    .track-result { color:#dce6df; font-size:13px; line-height:1.6; margin-top:16px; min-height:0; }
+    .track-result:empty { display:none; }
+    .track-map { align-items:center; background:radial-gradient(ellipse at 50% 40%,#1b3026 0%,#102019 55%,#0b1712 100%); border:1px solid #315044; border-radius:17px; color:#a4b9af; display:flex; flex-direction:column; justify-content:center; margin-top:24px; min-height:260px; padding:28px; text-align:center; }
+    .track-map-icon { align-items:center; border:1px solid #c8ff004d; border-radius:50%; color:#c8ff00; display:grid; font-size:22px; height:58px; margin-bottom:18px; width:58px; }
+    .track-map strong { color:#f0f7f3; font:600 15px var(--display); margin-bottom:7px; }
+    .track-map span { font-size:12px; line-height:1.7; max-width:480px; }
+    .track-side-card { align-self:start; background:#0d1b17; padding:24px; }
+    .track-side-icon { color:#c8ff00; font-size:20px; margin-bottom:18px; }
+    .track-side-card h2 { font-size:17px; }
+    .track-side-card a { color:#c8ff00; display:inline-block; font-size:12px; font-weight:700; margin-top:18px; }
+    .track-side-card a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .track-footnote { border-top:1px solid #315044; color:#82978c; font-size:11px; line-height:1.7; margin-top:20px; padding-top:17px; }
+    @media(max-width:800px) { .track-layout { grid-template-columns:1fr; } .track-side-card { order:2; } .track-main { padding:48px 0 72px; } }
+    @media(max-width:560px) { .track-heading { align-items:flex-start; flex-direction:column; } .track-heading h1 { font-size:46px; } .track-back { margin-top:2px; } .track-card { padding:21px; } .track-map { min-height:230px; padding:22px 16px; } .container { width:min(100% - 32px,1240px); } }
+  </style>
+</head>
+<body class="track-page">
+  <div class="announcement">SEU PRIMEIRO PASSO PARA O CONFORTO <strong>• FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
+  <header class="header">
+    <div class="container nav">
+      <button aria-expanded="false" aria-label="Abrir menu" class="icon-btn menu-toggle" id="menuToggle" type="button"><i class="fa-bars fa-solid"></i></button>
+      <a aria-label="Passo, início" class="logo" href="/"><span class="logo-mark"><i class="fa-arrow-right fa-solid"></i></span>passo <span style="color:#8b9b76">.</span></a>
+      <nav aria-label="Navegação principal" class="nav-links" id="navLinks">
+        <a href="/#colecao">Tênis</a><a href="/#beneficios">Por que Passo?</a><a href="/#historia">Nossa essência</a><a href="/#newsletter">Novidades</a><a href="/minha-conta.html">Minha conta</a><a href="/rastreio.html" aria-current="page">Rastrear pedido</a>
+      </nav>
+      <div class="nav-actions">
+        <a aria-label="Buscar produtos" class="icon-btn" href="/#colecao"><i class="fa-magnifying-glass fa-solid"></i></a>
+        <a aria-label="Ver favoritos" class="icon-btn" href="/#colecao"><i class="fa-heart fa-regular"></i></a>
+        <a aria-label="Abrir sacola" class="icon-btn" href="/#colecao"><i class="fa-bag-shopping fa-solid"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="track-main">
+    <div class="container">
+      <section class="track-heading">
+        <div>
+          <div class="track-kicker">PASSO LABS / LOGÍSTICA</div>
+          <h1>Rastrear pedido<span>.</span></h1>
+          <p>Acompanhe a jornada do seu pedido até chegar a você.</p>
+        </div>
+        <a class="track-back" href="/">← Voltar à loja</a>
+      </section>
+
+      <div class="track-layout">
+        <section class="track-card" aria-labelledby="trackTitle">
+          <h2 id="trackTitle">Onde está seu pedido?</h2>
+          <p class="track-intro">Informe o número ou identificador do pedido para consultar a atualização mais recente.</p>
+          <form class="track-form" id="trackForm">
+            <label for="orderId">Número / ID do pedido</label>
+            <input id="orderId" class="track-input" placeholder="Ex.: #PL-000123" autocomplete="off" required>
+            <button id="trackBtn" class="track-button" type="submit">Consultar pedido <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p id="trackResult" class="track-result" aria-live="polite"></p>
+          <div id="map" class="track-map">
+            <div class="track-map-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <strong>O acompanhamento começa por aqui</strong>
+            <span>Assim que houver informações de envio disponíveis, os detalhes do transporte serão apresentados nesta área. Não exibimos localizações simuladas.</span>
+          </div>
+          <p class="track-footnote">O PASSO LABS ainda não possui integração de GPS em tempo real com transportadoras. Quando houver um código de rastreio, você poderá acessar o acompanhamento oficial.</p>
+        </section>
+
+        <aside class="track-side-card">
+          <div class="track-side-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h2>Precisa de mais detalhes?</h2>
+          <p>Na Central do Cliente você encontra seus pedidos, informações da compra e os dados da sua conta em um só lugar.</p>
+          <a href="/minha-conta.html">Acessar minha conta <i class="fa-solid fa-arrow-right"></i></a>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+    });
+    document.getElementById('trackForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const id = document.getElementById('orderId').value.trim();
+      const out = document.getElementById('trackResult');
+      const button = document.getElementById('trackBtn');
+      if (!id) { out.textContent = 'Informe o identificador do pedido.'; return; }
+      button.disabled = true;
+      button.innerHTML = 'Consultando... <i class="fa-solid fa-spinner fa-spin"></i>';
+      out.textContent = '';
+      try {
+        const response = await fetch('/api/order-status/' + encodeURIComponent(id));
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Pedido não encontrado.');
+        out.textContent = 'Status: ' + data.status + ' · Total: ' + Number(data.total || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      } catch (error) {
+        out.textContent = error.message || 'Não foi possível consultar o pedido agora.';
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Consultar pedido <i class="fa-solid fa-arrow-right"></i>';
+      }
+    });
+  </script>
+</body>
+</html>

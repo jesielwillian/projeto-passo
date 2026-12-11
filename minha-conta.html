@@ -41,7 +41,7 @@
 .club-card{background:radial-gradient(ellipse at 90% 10%,#c8ff0015,transparent 40%),linear-gradient(110deg,#10231b,#09120f);margin-bottom:28px;position:relative;overflow:hidden;padding:32px}
 .club-points{font:700 clamp(38px,5vw,56px) var(--display);margin:18px 0 14px;color:var(--lime);letter-spacing:-.05em}.muted{color:#a4b9af;line-height:1.8}
 .item-row{padding:20px 0;border-bottom:1px solid #243b30;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#dce7df;font-size:13px}.item-row:last-child{border-bottom:0}
-.account-panel .field{margin-bottom:20px}.account-panel form{max-width:720px;padding:8px 0}.account-panel form .action{margin-top:10px}
+.account-panel .field{margin:0;min-width:0}.account-panel form{max-width:680px;padding:8px 0}.account-panel form#addressForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:start}.account-panel form#addressForm .field{width:100%;min-height:46px;padding:12px 14px;margin:0;border-radius:12px}.account-panel form#addressForm label:has(input[type="checkbox"]){grid-column:1/-1}.account-panel form#addressForm p{grid-column:1/-1;margin:0}.account-panel form#addressForm .action{margin-top:2px}
 .auth-modal{position:fixed;inset:0;z-index:1000;background:#020806d9;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}
 .auth-modal{padding:24px;overflow-y:auto}
 .auth-modal-card{width:min(100%,500px);position:relative;padding:38px;border:1px solid #3b5949;border-radius:30px;background:radial-gradient(ellipse at 12% 0%,#c8ff0012,transparent 42%),linear-gradient(145deg,#102019,#07100d 72%);box-shadow:0 30px 100px #000b;}
@@ -65,9 +65,9 @@
 .collection-link{width:max-content;max-width:100%;margin-top:8px;text-align:center;}
 .login-form-wrap label,.account-panel label{margin:0 0 11px;line-height:1.4;letter-spacing:.045em;}
 .login-form-wrap .field,.account-panel .field{margin-top:0;}
-.account-panel form label:has(input[type="checkbox"]){display:inline-flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:12px;line-height:1.4;letter-spacing:0;font-weight:600;color:#dce7df;cursor:pointer;}
-.account-panel input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 16px;width:16px;height:16px;margin:0;display:inline-grid;place-content:center;border:1px solid #718b79;border-radius:4px;background:#091512;cursor:pointer;}
-.account-panel input[type="checkbox"]::before{content:"";width:8px;height:8px;transform:scale(0);transition:transform .12s ease;background:#07100f;clip-path:polygon(14% 44%,0 65%,42% 100%,100% 18%,80% 0,38% 62%);}
+.account-panel form label:has(input[type="checkbox"]){display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12px;line-height:1.4;letter-spacing:0;font-weight:600;color:#dce7df;cursor:pointer;}
+.account-panel input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 13px;width:13px;height:13px;margin:0;display:inline-grid;place-content:center;border:1px solid #718b79;border-radius:4px;background:#091512;cursor:pointer;}
+.account-panel input[type="checkbox"]::before{content:"";width:7px;height:7px;transform:scale(0);transition:transform .12s ease;background:#07100f;clip-path:polygon(14% 44%,0 65%,42% 100%,100% 18%,80% 0,38% 62%);}
 .account-panel input[type="checkbox"]:checked{background:var(--lime);border-color:var(--lime);}
 .account-panel input[type="checkbox"]:checked::before{transform:scale(1);}
 .account-panel input[type="checkbox"]:focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
@@ -78,7 +78,10 @@
 @media(max-width:520px){.club-card{padding:24px 20px;}.club-card h2{gap:10px;}#clubLevel{margin-top:18px;}.collection-link{width:100%;}}
 @media(max-width:520px){.auth-modal{padding:12px}.auth-modal-card{padding:30px 22px 24px;border-radius:24px}.modal-close{right:14px;top:14px}}
 @media(max-width:800px){.account-shell{width:min(100% - 32px,1240px);padding-top:36px}.login-card{grid-template-columns:1fr;gap:24px;padding:28px 22px}.account-grid{grid-template-columns:1fr;gap:16px}.account-nav{position:static;display:flex;overflow:auto;gap:5px;padding:10px}.account-nav button{white-space:nowrap;width:auto;margin:0}.account-head{align-items:flex-start;flex-direction:column}.account-head>.pill{align-self:flex-start}}
-@media(max-width:520px){.account-shell{width:calc(100% - 24px)}.login-form-wrap,.account-panel,.club-card,.account-nav{padding:20px}.account-title{font-size:44px}.login-card{border-radius:20px}.login-form-wrap{border-radius:18px}.account-panel{border-radius:18px}.item-row{align-items:flex-start;flex-direction:column;gap:10px}}
+@media(max-width:520px){.account-panel form#addressForm{grid-template-columns:1fr;gap:12px}.account-panel form#addressForm label:has(input[type="checkbox"]),.account-panel form#addressForm p{grid-column:1}.account-shell{width:calc(100% - 24px)}.login-form-wrap,.account-panel,.club-card,.account-nav{padding:20px}.account-title{font-size:44px}.login-card{border-radius:20px}.login-form-wrap{border-radius:18px}.account-panel{border-radius:18px}.item-row{align-items:flex-start;flex-direction:column;gap:10px}}
+
+.address-row{align-items:center;gap:16px}.address-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.address-delete{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #754747;border-radius:999px;background:#251312;color:#ffb3a9;font:700 11px var(--display);cursor:pointer;transition:.2s}.address-delete:hover{background:#512321;border-color:#bd665b;color:#fff}.address-delete:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.address-row{align-items:flex-start}.address-actions{width:100%;justify-content:space-between}}
 </style></head>
 <body>
 <div class="announcement">SEU PRIMEIRO PASSO PARA O CONFORTO <strong>• FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
