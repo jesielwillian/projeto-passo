@@ -2662,3 +2662,63 @@ td .admin-custom-select>.custom-select-trigger {
   #driversView .panel-head { padding: 18px 16px; }
   #driversView .panel + .panel .table-wrap { padding: 0 8px 8px; }
 }
+
+/* Pedido: logística em painel expansível, fora da linha principal */
+#ordersView th:nth-child(7),
+#ordersView td:nth-child(7) {
+  width: 155px;
+  min-width: 155px;
+}
+.order-delivery-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #c8ff0038;
+  border-radius: 9px;
+  background: #c8ff000b;
+  color: var(--admin-lime);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .2s ease;
+}
+.order-delivery-toggle:hover,
+.order-delivery-toggle.is-open {
+  border-color: var(--admin-lime);
+  background: #c8ff0018;
+}
+.order-delivery-toggle .toggle-chevron { transition: transform .2s ease; font-size: 9px; }
+.order-delivery-toggle.is-open .toggle-chevron { transform: rotate(180deg); }
+#ordersView .order-delivery-details[hidden] { display: none; }
+#ordersView .order-delivery-details > td {
+  padding: 0 14px 16px !important;
+  border-top: 0;
+  background: #ffffff03;
+}
+.order-delivery-panel {
+  padding: 17px 19px;
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #ffffff07, #ffffff02);
+}
+.delivery-panel-heading { display: grid; gap: 4px; margin-bottom: 13px; }
+.delivery-panel-heading strong { color: var(--admin-text); font-size: 13px; }
+.delivery-panel-controls {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(240px, 1.25fr) minmax(190px, auto);
+  align-items: end;
+  gap: 14px;
+}
+.delivery-panel-controls > label { display: grid; gap: 7px; color: var(--admin-muted); font-size: 10px; font-weight: 700; }
+.delivery-panel-controls .driver-select { width: 100%; min-height: 42px; }
+.delivery-panel-controls .delivery-gps-card { min-height: 58px; align-items: center; }
+.delivery-panel-controls .express-preview-link { min-height: 42px; }
+.delivery-not-shipped { margin: 0; color: var(--admin-muted); font-size: 11px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .delivery-panel-controls { grid-template-columns: 1fr; }
+  .delivery-panel-controls .express-preview-link { width: 100%; }
+}
