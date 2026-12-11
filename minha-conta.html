@@ -39,7 +39,7 @@
 .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:#07100f;border:1px solid var(--lime);padding:14px 21px;border-radius:999px;font:700 12px var(--display);letter-spacing:.02em;cursor:pointer;transition:.2s;min-height:46px}
 .action:hover{background:#e2ff7c;border-color:#e2ff7c;transform:translateY(-2px)}.action.secondary{background:transparent;color:#eaf2ed;border-color:#45634f}.action.secondary:hover{background:#c8ff0010;color:var(--lime);border-color:var(--lime)}
 .auth-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.text-action{border:0;background:transparent;color:var(--lime);font-size:12px;font-weight:700;cursor:pointer;padding:7px 0}.text-action:hover{text-decoration:underline}
-.notice{color:var(--lime);min-height:24px;font-size:12px;line-height:1.6;margin-top:14px}
+.notice{color:var(--lime);min-height:0;font-size:12px;line-height:1.6;margin-top:0;display:none}
 .account-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
 .account-nav,.account-panel,.club-card{background:#0b1713;border:1px solid #315044;border-radius:22px;padding:28px}
 .account-nav{align-self:start;position:sticky;top:100px}.account-nav button{display:flex;align-items:center;width:100%;text-align:left;background:transparent;color:#a4b9af;border:0;border-radius:13px;padding:15px 16px;margin:4px 0;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
@@ -62,7 +62,7 @@
 .reset-icon{width:58px;height:58px;border:1px solid #536d3b;border-radius:19px;background:#c8ff0015;color:var(--lime);display:grid;place-items:center;font-size:22px;margin:10px 0 22px}
 .reset-help{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;margin:0 0 22px;border:1px solid #294237;border-radius:16px;background:#091510;color:#a9bdb1;font-size:12px;line-height:1.7}
 .reset-help i{color:var(--lime);margin-top:3px}.auth-modal-card form{margin-top:8px}.auth-modal-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#dce7df;margin:0 0 10px}.auth-modal-card .field{margin:0 0 18px;min-height:54px;border-radius:16px;padding:16px 18px}.auth-modal-card .action{width:100%;min-height:54px;border-radius:16px;font-size:13px;margin-top:4px}
-.notice{padding:0}.notice:not(:empty){padding:14px 16px;border:1px solid #536d3b;border-radius:15px;background:#c8ff0010;margin-top:18px;color:#dfff9b}.notice.error{border-color:#7b4545;background:#ff575710;color:#ffb0a8}
+.notice{padding:0}.notice:not(:empty){display:block;padding:14px 16px;border:1px solid #536d3b;border-radius:15px;background:#c8ff0010;margin-top:18px;color:#dfff9b}.notice.error{border-color:#7b4545;background:#ff575710;color:#ffb0a8}.notice[hidden]{display:none!important}
 /* Refinamentos de ritmo, alinhamento e consistência da área do cliente */
 .club-card{padding:36px;}
 .club-card .eyebrow{margin-bottom:14px;}
@@ -142,6 +142,9 @@
      </a>
      <a href="/#newsletter">
       Novidades
+     </a>
+     <a aria-current="page" href="/minha-conta.html" id="customerAccountLink">
+      <i class="fa-regular fa-user"></i> <span id="customerHeaderName">Minha conta</span>
      </a>
      <a href="/rastreio.html">
       Rastrear pedido
@@ -284,8 +287,7 @@
        </button>
       </div>
      </form>
-     <p aria-live="polite" class="notice" id="loginMessage">
-     </p>
+     <p aria-live="polite" class="notice" hidden id="loginMessage"></p>
     </div>
    </section>
    <!-- seção: janela de diálogo e interação -->
@@ -362,8 +364,7 @@
        Salvar nova senha
       </button>
      </form>
-     <p aria-live="polite" class="notice" id="newPasswordMessage">
-     </p>
+     <p aria-live="polite" class="notice" hidden id="newPasswordMessage"></p>
     </div>
    </div>
    <!-- seção: passo club membro -->

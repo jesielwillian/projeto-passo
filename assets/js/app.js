@@ -607,21 +607,3 @@
         })
         .catch(() => { /* Mantém o catálogo local como fallback visual. */ });
 })();
-
-const loginMessage = document.getElementById("loginMessage");
-
-if (loginMessage) {
-  const atualizarAviso = () => {
-    const temMensagem = loginMessage.textContent.trim().length > 0;
-
-    loginMessage.style.display = temMensagem ? "block" : "none";
-  };
-
-  atualizarAviso();
-
-  new MutationObserver(atualizarAviso).observe(loginMessage, {
-    childList: true,
-    characterData: true,
-    subtree: true
-  });
-}

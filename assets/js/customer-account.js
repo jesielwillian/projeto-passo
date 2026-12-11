@@ -1,7 +1,7 @@
 (() => {
   const $ = s => document.querySelector(s);
   let client, session, account;
-  const msg = (s, t) => { const el=$(s); if(el) el.textContent=t; };
+  const msg = (s, t) => { const el=$(s); if(!el) return; const text=String(t ?? ''); el.textContent=text; el.hidden=!text.trim(); };
   const api = async (url, options={}) => {
     const r = await fetch(url, {...options, headers:{'Content-Type':'application/json', Authorization:`Bearer ${session.access_token}`, ...(options.headers||{})}});
     const data = await r.json().catch(()=>({}));
@@ -69,7 +69,7 @@
   $('#addressForm').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());data.is_default=!!e.currentTarget.is_default.checked;try{await api('/api/customer/addresses',{method:'POST',body:JSON.stringify(data)});e.currentTarget.reset();await load();alert('Endereço salvo com sucesso.');}catch(err){alert(err.message);}});
   $('#addressesList').addEventListener('click',async e=>{const button=e.target.closest('[data-delete-address]');if(!button)return;const id=button.dataset.deleteAddress;if(!confirm('Tem certeza de que deseja excluir este endereço?'))return;button.disabled=true;try{await api('/api/customer/addresses',{method:'DELETE',body:JSON.stringify({id})});await load();}catch(err){alert(err.message);button.disabled=false;}});
   async function init(){try{const cfg=await fetch('/api/public-config').then(r=>r.json());if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw new Error(cfg.error||'Configuração de login indisponível.');client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);const {data:{session:s}}=await client.auth.getSession();session=s;
-    const {data:{subscription}}=client.auth.onAuthStateChange(async(event,s)=>{session=s;if(event==='PASSWORD_RECOVERY'){$('#newPasswordModal').hidden=false;return;}if(s){try{await load();}catch(e){msg('#loginMessage',e.message);$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}}else{$('#loginPanel').hidden=false;$('#accountApp').hidden=true;$('#customerHeaderName').textContent='Minha conta';$('#customerAccountLink').querySelector('i').className='fa-regular fa-user';try{localStorage.removeItem('passo:customer-profile')}catch(_){}}});
+    const {data:{subscription}}=client.auth.onAuthStateChange(async(event,s)=>{session=s;if(event==='PASSWORD_RECOVERY'){$('#newPasswordModal').hidden=false;return;}if(s){try{await load();}catch(e){msg('#loginMessage',e.message);$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}}else{$('#loginPanel').hidden=false;$('#accountApp').hidden=true;const headerName=$('#customerHeaderName');if(headerName)headerName.textContent='Minha conta';const accountLink=$('#customerAccountLink');const accountIcon=accountLink?.querySelector('i');if(accountIcon)accountIcon.className='fa-regular fa-user';try{localStorage.removeItem('passo:customer-profile')}catch(_){}}});
     if(session){try{await load();}catch(e){msg('#loginMessage',e.message);}}
     if(location.hash.includes('type=recovery'))$('#newPasswordModal').hidden=false;
   }catch(e){msg('#loginMessage',e.message);}}
