@@ -1,16 +1,3 @@
--- Campos opcionais para a última posição real informada pela transportadora.
--- A PASSO EXPRESS é uma simulação separada, identificada visualmente para o cliente.
-alter table public.orders add column if not exists tracking_code text;
-alter table public.orders add column if not exists tracking_url text;
-alter table public.orders add column if not exists tracking_lat double precision;
-alter table public.orders add column if not exists tracking_lng double precision;
-alter table public.orders add column if not exists tracking_location text;
-alter table public.orders add column if not exists tracking_updated_at timestamptz;
-alter table public.orders add column if not exists tracking_simulation_enabled boolean not null default false;
-alter table public.orders add column if not exists tracking_simulation_started_at timestamptz;
-alter table public.orders add column if not exists shipped_at timestamptz;
-alter table public.orders add column if not exists delivered_at timestamptz;
-
 -- Permite consultar o pedido pelo código público de 8 caracteres
 -- exibido no acompanhamento, sem expor dados pessoais do comprador.
 -- Execute no Supabase SQL Editor antes de publicar esta versão.
@@ -55,5 +42,3 @@ revoke all on function public.lookup_order_id_by_short_code(text) from public;
 revoke all on function public.lookup_order_id_by_short_code(text) from anon;
 revoke all on function public.lookup_order_id_by_short_code(text) from authenticated;
 grant execute on function public.lookup_order_id_by_short_code(text) to service_role;
-
-notify pgrst, 'reload schema';

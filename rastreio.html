@@ -11,10 +11,43 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="icon" href="/favicon.ico?v=4" sizes="any">
   <style>
-    body.track-page{background:#07100f;color:#f0f7f3}.track-main{padding:58px 0 100px}.track-heading{align-items:flex-end;border-bottom:1px solid #315044;display:flex;gap:24px;justify-content:space-between;padding-bottom:28px}.track-kicker{align-items:center;color:#c8ff00;display:flex;font-size:10px;font-weight:800;gap:10px;letter-spacing:.18em;text-transform:uppercase}.track-kicker:before{background:currentColor;content:"";height:2px;width:22px}.track-heading h1{font:700 clamp(42px,6vw,70px)/.98 var(--display);letter-spacing:-.075em;margin:20px 0 12px}.track-heading h1 span{color:#8b9b76}.track-heading p{color:#a4b9af;font-size:14px}.track-back{border:1px solid #52665a;border-radius:999px;flex:0 0 auto;font-size:11px;font-weight:700;padding:11px 16px;transition:.2s}.track-back:hover{background:#c8ff00;border-color:#c8ff00;color:#07100f}.express-brandbar{align-items:center;display:flex;gap:12px;margin-top:28px}.express-brandmark{align-items:center;background:#c8ff00;border-radius:14px;color:#07100f;display:grid;font-size:20px;height:46px;place-items:center;width:46px}.express-brandcopy strong{display:block;font:700 17px var(--display);letter-spacing:-.04em}.express-brandcopy span{color:#91a69a;font-size:10px;letter-spacing:.13em;text-transform:uppercase}.express-demo-pill{background:#c8ff0014;border:1px solid #c8ff0055;border-radius:999px;color:#c8ff00;font-size:9px;font-weight:800;letter-spacing:.12em;margin-left:auto;padding:8px 11px}.track-layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 300px;margin-top:24px}.track-card,.track-side-card{background:linear-gradient(145deg,#10231b,#0b1712);border:1px solid #315044;border-radius:22px;padding:26px}.track-card h2,.track-side-card h2{font:600 21px var(--display);letter-spacing:-.04em;margin-bottom:8px}.track-intro,.track-side-card p{color:#a4b9af;font-size:13px;line-height:1.75}.track-form{display:flex;gap:10px;margin-top:22px}.track-form-field{flex:1;min-width:0}.track-form label{color:#dce6df;display:block;font-size:10px;font-weight:800;letter-spacing:.1em;margin-bottom:8px;text-transform:uppercase}.track-input{background:#07100f;border:1px solid #52665a;border-radius:12px;color:#f0f7f3;font:600 14px var(--font);min-height:50px;outline:none;padding:0 15px;transition:.2s;width:100%}.track-input:focus{border-color:#c8ff00;box-shadow:0 0 0 3px #c8ff0018}.track-input::placeholder{color:#718178}.track-button{align-items:center;background:#c8ff00;border:1px solid #c8ff00;border-radius:999px;color:#07100f;display:inline-flex;font-size:11px;font-weight:800;gap:9px;justify-content:center;margin-top:22px;min-height:50px;padding:0 20px;transition:.2s;white-space:nowrap}.track-button:hover{background:#e0ff72;transform:translateY(-1px)}.track-button:disabled{cursor:wait;opacity:.7}.track-result{color:#dce6df;font-size:12px;line-height:1.6;margin-top:13px;min-height:0}.track-result:empty{display:none}.express-order-panel{background:#0a1712;border:1px solid #294638;border-radius:18px;margin-top:20px;overflow:hidden}.express-order-top{align-items:center;display:flex;gap:14px;justify-content:space-between;padding:17px 18px}.express-order-id{color:#8fa397;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.express-order-id strong{color:#f0f7f3;display:block;font:700 15px var(--display);letter-spacing:0;margin-top:4px}.express-live-status{align-items:center;background:#c8ff0015;border:1px solid #c8ff0040;border-radius:999px;color:#c8ff00;display:inline-flex;font-size:9px;font-weight:800;gap:7px;padding:8px 10px;text-transform:uppercase}.express-live-status i{animation:expressPulse 1.5s infinite;background:currentColor;border-radius:50%;height:6px;width:6px}.express-progress-wrap{padding:0 18px 17px}.express-progress-label{align-items:center;color:#a4b9af;display:flex;font-size:10px;justify-content:space-between;margin-bottom:8px}.express-progress-label strong{color:#c8ff00}.express-progress{background:#1d3328;border-radius:99px;height:5px;overflow:hidden}.express-progress span{background:linear-gradient(90deg,#8da900,#c8ff00);border-radius:99px;display:block;height:100%;transition:width .8s ease;width:0}.express-timeline{display:grid;gap:0;grid-template-columns:repeat(4,1fr);padding:0 18px 18px}.express-step{color:#718178;font-size:9px;line-height:1.4;position:relative}.express-step:before{background:#30473a;border:2px solid #0a1712;border-radius:50%;content:"";display:block;height:8px;margin-bottom:8px;position:relative;width:8px;z-index:1}.express-step:after{background:#30473a;content:"";height:1px;left:12px;position:absolute;right:0;top:5px}.express-step:last-child:after{display:none}.express-step.is-done{color:#dce6df}.express-step.is-done:before{background:#c8ff00;box-shadow:0 0 0 2px #c8ff0020}.express-step.is-done:after{background:#8ba900}.track-map-shell{background:#0a1712;border:1px solid #315044;border-radius:18px;margin-top:18px;overflow:hidden}.track-map-head{align-items:center;display:flex;gap:12px;justify-content:space-between;padding:15px 17px}.track-map-head strong{display:block;font:600 13px var(--display)}.track-map-head span{color:#8fa397;display:block;font-size:10px;margin-top:4px}.track-map-legend{color:#c8ff00;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}.track-map{background:#102019;min-height:320px;overflow:hidden;position:relative}.track-map.is-live{display:block;padding:0}.track-map-empty{align-items:center;color:#a4b9af;display:flex;flex-direction:column;justify-content:center;min-height:320px;padding:28px;text-align:center}.track-map-empty i{color:#c8ff00;font-size:30px;margin-bottom:14px}.track-map-empty strong{color:#f0f7f3;font:600 15px var(--display);margin-bottom:7px}.track-map-empty span{font-size:11px;line-height:1.7;max-width:430px}.track-map #streetMap{height:360px;width:100%}.track-map-meta{background:#0b1712;border-top:1px solid #315044;color:#a4b9af;font-size:10px;line-height:1.6;padding:11px 15px}.track-map-meta strong{color:#c8ff00}.express-map-marker{align-items:center;background:#c8ff00;border:3px solid #f4ffd2;border-radius:14px;box-shadow:0 5px 18px #0008;color:#07100f;display:flex;font-size:15px;height:34px;justify-content:center;width:40px}.express-map-marker:after{border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid #c8ff00;bottom:-8px;content:"";left:10px;position:absolute}.express-map-marker-wrap{background:transparent;border:0}.track-side-card{align-self:start;background:#0d1b17;padding:24px}.track-side-icon{color:#c8ff00;font-size:20px;margin-bottom:17px}.track-side-card h2{font-size:17px}.track-side-card a{color:#c8ff00;display:inline-block;font-size:11px;font-weight:800;margin-top:17px}.track-side-card a:hover{text-decoration:underline;text-underline-offset:4px}.track-side-stat{border-top:1px solid #294638;margin-top:19px;padding-top:16px}.track-side-stat span{color:#8fa397;display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.track-side-stat strong{color:#f0f7f3;display:block;font:600 14px var(--display);margin-top:5px}.track-disclaimer{color:#82978c;font-size:10px;line-height:1.7;margin-top:14px}.leaflet-container{background:#dfe7df;font-family:var(--font)}.leaflet-control-attribution{font-size:8px!important}@keyframes expressPulse{0%,100%{box-shadow:0 0 0 0 #c8ff0060}50%{box-shadow:0 0 0 5px #c8ff0000}}@media(max-width:800px){.track-layout{grid-template-columns:1fr}.track-side-card{order:2}.track-main{padding:42px 0 72px}}@media(max-width:560px){.track-heading{align-items:flex-start;flex-direction:column}.track-heading h1{font-size:46px}.track-back{margin-top:2px}.track-card{padding:18px}.track-form{flex-direction:column}.track-button{margin-top:0;width:100%}.express-demo-pill{margin-left:0}.express-brandbar{flex-wrap:wrap}.track-map #streetMap{height:300px}.express-timeline{grid-template-columns:repeat(2,1fr);row-gap:15px}.express-step:nth-child(2):after{display:none}.track-map-head{align-items:flex-start;flex-direction:column}}
+    body.track-page { background:#07100f; color:#f0f7f3; }
+    .track-main { padding:64px 0 100px; }
+    .track-heading { align-items:flex-end; border-bottom:1px solid #315044; display:flex; gap:24px; justify-content:space-between; padding-bottom:28px; }
+    .track-kicker { align-items:center; color:#c8ff00; display:flex; font-size:10px; font-weight:700; gap:10px; letter-spacing:.16em; text-transform:uppercase; }
+    .track-kicker:before { background:currentColor; content:""; height:2px; width:22px; }
+    .track-heading h1 { font:700 clamp(42px,6vw,70px)/.98 var(--display); letter-spacing:-.07em; margin:22px 0 12px; }
+    .track-heading h1 span { color:#8b9b76; }
+    .track-heading p { color:#a4b9af; font-size:14px; }
+    .track-back { border:1px solid #52665a; border-radius:999px; flex:0 0 auto; font-size:11px; font-weight:700; margin-bottom:0; padding:11px 16px; transition:.2s; }
+    .track-back:hover { background:#c8ff00; border-color:#c8ff00; color:#07100f; }
+    .track-layout { display:grid; gap:22px; grid-template-columns:minmax(0,1fr) 300px; margin-top:34px; }
+    .track-card,.track-side-card { background:linear-gradient(145deg,#10231b,#0b1712); border:1px solid #315044; border-radius:22px; padding:28px; }
+    .track-card h2,.track-side-card h2 { font:600 21px var(--display); letter-spacing:-.04em; margin-bottom:9px; }
+    .track-intro,.track-side-card p { color:#a4b9af; font-size:13px; line-height:1.75; }
+    .track-form { margin-top:26px; }
+    .track-form label { color:#dce6df; display:block; font-size:11px; font-weight:700; letter-spacing:.08em; margin-bottom:9px; text-transform:uppercase; }
+    .track-input { background:#07100f; border:1px solid #52665a; border-radius:12px; color:#f0f7f3; font:500 14px var(--font); min-height:52px; outline:none; padding:0 16px; transition:.2s; width:100%; }
+    .track-input:focus { border-color:#c8ff00; box-shadow:0 0 0 3px #c8ff0018; }
+    .track-input::placeholder { color:#718178; }
+    .track-button { align-items:center; background:#c8ff00; border:1px solid #c8ff00; border-radius:999px; color:#07100f; display:inline-flex; font-size:12px; font-weight:700; gap:10px; justify-content:center; margin-top:14px; min-height:46px; padding:0 22px; transition:.2s; }
+    .track-button:hover { background:#e0ff72; transform:translateY(-1px); }
+    .track-result { color:#dce6df; font-size:13px; line-height:1.6; margin-top:16px; min-height:0; }
+    .track-result:empty { display:none; }
+    .track-map { align-items:center; background:radial-gradient(ellipse at 50% 40%,#1b3026 0%,#102019 55%,#0b1712 100%); border:1px solid #315044; border-radius:17px; color:#a4b9af; display:flex; flex-direction:column; justify-content:center; margin-top:24px; min-height:260px; padding:28px; text-align:center; }
+    .track-map-icon { align-items:center; border:1px solid #c8ff004d; border-radius:50%; color:#c8ff00; display:grid; font-size:22px; height:58px; margin-bottom:18px; width:58px; }
+    .track-map strong { color:#f0f7f3; font:600 15px var(--display); margin-bottom:7px; }
+    .track-map span { font-size:12px; line-height:1.7; max-width:480px; }
+    .track-side-card { align-self:start; background:#0d1b17; padding:24px; }
+    .track-side-icon { color:#c8ff00; font-size:20px; margin-bottom:18px; }
+    .track-side-card h2 { font-size:17px; }
+    .track-side-card a { color:#c8ff00; display:inline-block; font-size:12px; font-weight:700; margin-top:18px; }
+    .track-side-card a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .track-footnote { border-top:1px solid #315044; color:#82978c; font-size:11px; line-height:1.7; margin-top:20px; padding-top:17px; }
+    @media(max-width:800px) { .track-layout { grid-template-columns:1fr; } .track-side-card { order:2; } .track-main { padding:48px 0 72px; } }
+    @media(max-width:560px) { .track-heading { align-items:flex-start; flex-direction:column; } .track-heading h1 { font-size:46px; } .track-back { margin-top:2px; } .track-card { padding:21px; } .track-map { min-height:230px; padding:22px 16px; } .container { width:min(100% - 32px,1240px); } }
   </style>
 </head>
 <body class="track-page">
@@ -38,63 +71,77 @@
     <div class="container">
       <section class="track-heading">
         <div>
-          <div class="track-kicker">PASSO LABS / LOGÍSTICA INTELIGENTE</div>
-          <h1>Seu próximo passo.<span><br>Está chegando.</span></h1>
-          <p>Uma experiência de entrega criada para acompanhar cada movimento.</p>
-          <div class="express-brandbar"><span class="express-brandmark"><i class="fa-solid fa-truck-fast"></i></span><div class="express-brandcopy"><strong>PASSO EXPRESS</strong><span>Delivery experience by PASSO LABS</span></div><span class="express-demo-pill">RASTREAMENTO DEMONSTRATIVO</span></div>
+          <div class="track-kicker">PASSO LABS / LOGÍSTICA</div>
+          <h1>Rastrear pedido<span>.</span></h1>
+          <p>Acompanhe a jornada do seu pedido até chegar a você.</p>
         </div>
         <a class="track-back" href="/">← Voltar à loja</a>
       </section>
 
       <div class="track-layout">
         <section class="track-card" aria-labelledby="trackTitle">
-          <h2 id="trackTitle">Acompanhe sua entrega</h2>
-          <p class="track-intro">Digite o código do seu pedido para acompanhar a jornada PASSO EXPRESS no mapa.</p>
+          <h2 id="trackTitle">Onde está seu pedido?</h2>
+          <p class="track-intro">Informe o código de 8 caracteres exibido no pedido ou o UUID completo para consultar a atualização mais recente.</p>
           <form class="track-form" id="trackForm">
-            <div class="track-form-field"><label for="orderId">Código de rastreamento</label><input id="orderId" class="track-input" placeholder="Ex.: F67742CF" autocomplete="off" required></div>
-            <button id="trackBtn" class="track-button" type="submit">Rastrear pedido <i class="fa-solid fa-arrow-right"></i></button>
+            <label for="orderId">Número / ID do pedido</label>
+            <input id="orderId" class="track-input" placeholder="Ex.: F67742CF" autocomplete="off" required>
+            <button id="trackBtn" class="track-button" type="submit">Consultar pedido <i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <p id="trackResult" class="track-result" aria-live="polite"></p>
-          <section id="expressOrderPanel" class="express-order-panel" hidden aria-live="polite">
-            <div class="express-order-top"><div class="express-order-id">PEDIDO EM ACOMPANHAMENTO<strong id="expressOrderCode">#—</strong></div><span class="express-live-status" id="expressLiveStatus"><i></i> Aguardando</span></div>
-            <div class="express-progress-wrap"><div class="express-progress-label"><span id="expressStatusText">Preparando sua jornada</span><strong id="expressProgressText">0%</strong></div><div class="express-progress"><span id="expressProgressBar"></span></div></div>
-            <div class="express-timeline" id="expressTimeline"><div class="express-step is-done">Pedido confirmado</div><div class="express-step">Em preparação</div><div class="express-step">Saiu para entrega</div><div class="express-step">Entregue</div></div>
-          </section>
-          <div class="track-map-shell"><div class="track-map-head"><div><strong>Mapa da sua jornada</strong><span id="mapSubtitle">A rota aparece quando a PASSO EXPRESS for ativada.</span></div><span class="track-map-legend">● PASSO EXPRESS</span></div>
-            <div id="map" class="track-map"><div id="mapEmpty" class="track-map-empty"><i class="fa-solid fa-route"></i><strong>Seu caminho começa aqui.</strong><span>Informe o código do pedido. Quando a PASSO EXPRESS for ativada pela equipe, você verá uma rota demonstrativa com o marcador em movimento.</span></div><div id="streetMap" hidden aria-label="Mapa demonstrativo de acompanhamento PASSO EXPRESS"></div></div>
-            <div id="mapMeta" class="track-map-meta" hidden></div>
+          <div id="map" class="track-map">
+            <div class="track-map-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <strong>O acompanhamento começa por aqui</strong>
+            <span>Assim que houver informações de envio disponíveis, os detalhes do transporte serão apresentados nesta área. Não exibimos localizações simuladas.</span>
           </div>
-          <p class="track-disclaimer">A PASSO EXPRESS é uma experiência de rastreamento simulada, criada para demonstração visual. O marcador e a rota não representam a localização real de um entregador nem substituem informações logísticas reais.</p>
+          <p class="track-footnote">O PASSO LABS ainda não possui integração de GPS em tempo real com transportadoras. Quando houver um código de rastreio, você poderá acessar o acompanhamento oficial.</p>
         </section>
 
         <aside class="track-side-card">
           <div class="track-side-icon"><i class="fa-solid fa-box-open"></i></div>
-          <h2>Seu pedido. Um novo caminho.</h2>
-          <p>Acompanhe a experiência PASSO EXPRESS e consulte os detalhes da sua compra na Central do Cliente.</p>
-          <a href="/minha-conta.html">Acessar minha conta <i class="fa-solid fa-arrow-right"></i></a><div class="track-side-stat"><span>Experiência</span><strong>PASSO EXPRESS</strong></div><div class="track-side-stat"><span>Mapa</span><strong>OpenStreetMap</strong></div>
+          <h2>Precisa de mais detalhes?</h2>
+          <p>Na Central do Cliente você encontra seus pedidos, informações da compra e os dados da sua conta em um só lugar.</p>
+          <a href="/minha-conta.html">Acessar minha conta <i class="fa-solid fa-arrow-right"></i></a>
         </aside>
       </div>
     </div>
   </main>
   <script>
-    const menuToggle=document.getElementById('menuToggle');const navLinks=document.getElementById('navLinks');
-    menuToggle?.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
-    navLinks?.addEventListener('click',event=>{if(event.target.closest('a')){navLinks.classList.remove('open');menuToggle?.setAttribute('aria-expanded','false');if(menuToggle)menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';}});
-    const ROUTE=[[-23.55052,-46.633308],[-23.55125,-46.63218],[-23.55205,-46.63105],[-23.55292,-46.63018],[-23.55382,-46.62922],[-23.55472,-46.62830],[-23.55562,-46.62728],[-23.55655,-46.62632],[-23.55755,-46.62535],[-23.55855,-46.62445],[-23.55955,-46.62355],[-23.56045,-46.62255]];
-    let mapInstance=null,routeLine=null,progressLine=null,truckMarker=null,startMarker=null,endMarker=null,pollTimer=null,currentOrderCode='';
-    const $=id=>document.getElementById(id);
-    const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function pointAtProgress(progress){const pct=Math.max(0,Math.min(100,Number(progress)||0))/100;const scaled=pct*(ROUTE.length-1);const index=Math.min(ROUTE.length-2,Math.floor(scaled));const part=scaled-index;return [ROUTE[index][0]+(ROUTE[index+1][0]-ROUTE[index][0])*part,ROUTE[index][1]+(ROUTE[index+1][1]-ROUTE[index][1])*part];}
-    function ensureMap(){if(mapInstance||!window.L)return;const el=$('streetMap');mapInstance=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView(ROUTE[0],15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapInstance);routeLine=L.polyline(ROUTE,{color:'#526b59',weight:6,opacity:.8,dashArray:'8 9'}).addTo(mapInstance);progressLine=L.polyline([ROUTE[0]],{color:'#9bb900',weight:6,opacity:1}).addTo(mapInstance);startMarker=L.circleMarker(ROUTE[0],{radius:7,color:'#07100f',weight:3,fillColor:'#c8ff00',fillOpacity:1}).addTo(mapInstance).bindTooltip('Central PASSO EXPRESS · ponto demonstrativo');endMarker=L.circleMarker(ROUTE[ROUTE.length-1],{radius:8,color:'#07100f',weight:3,fillColor:'#ffffff',fillOpacity:1}).addTo(mapInstance).bindTooltip('Destino demonstrativo');const icon=L.divIcon({className:'express-map-marker-wrap',html:'<div class="express-map-marker"><i class="fa-solid fa-truck-fast"></i></div>',iconSize:[40,42],iconAnchor:[20,36]});truckMarker=L.marker(ROUTE[0],{icon,zIndexOffset:1000}).addTo(mapInstance);mapInstance.fitBounds(routeLine.getBounds(),{padding:[32,32]});setTimeout(()=>mapInstance.invalidateSize(),120);}
-    function setMapProgress(progress){if(!mapInstance)return;const point=pointAtProgress(progress);truckMarker.setLatLng(point);const scaled=Math.max(0,Math.min(100,Number(progress)||0))/100*(ROUTE.length-1);const idx=Math.floor(scaled);const segment=ROUTE.slice(0,Math.min(idx+1,ROUTE.length));if(idx<ROUTE.length-1)segment.push(point);progressLine.setLatLngs(segment.length?segment:[ROUTE[0]]);}
-    function setTimeline(status,progress){const steps=[...$('expressTimeline').children];let done=0;if(status==='delivered')done=4;else if(status==='shipped'||status==='processing')done=progress>=85?3:progress>=5?3:2;else if(['paid','approved'].includes(status))done=1;steps.forEach((step,index)=>step.classList.toggle('is-done',index<done));}
-    function showOrder(data,code){const express=data.passoExpress||{active:false};$('expressOrderPanel').hidden=false;$('expressOrderCode').textContent='#'+(data.trackingCode||code||String(data.orderId||'').replace(/-/g,'').slice(0,8).toUpperCase());const labels={pending:'Pagamento pendente',approved:'Pagamento aprovado',paid:'Pagamento aprovado',processing:'Em preparação',shipped:'Saiu para entrega',delivered:'Pedido entregue',cancelled:'Pedido cancelado',rejected:'Pagamento recusado',creating:'Pedido em processamento',error:'Pedido com pendência'};if(express.active){$('expressLiveStatus').innerHTML='<i></i> '+(data.status==='delivered'?'Concluído':'Rota simulada ativa');$('expressStatusText').textContent=express.statusLabel||'Entregador a caminho';$('expressProgressText').textContent=express.progress+'%';$('expressProgressBar').style.width=express.progress+'%';$('mapSubtitle').textContent='Rota demonstrativa • São Paulo/SP';$('mapEmpty').hidden=true;$('streetMap').hidden=false;$('map').classList.add('is-live');$('mapMeta').hidden=false;$('mapMeta').innerHTML='<strong>PASSO EXPRESS · SIMULAÇÃO</strong> — marcador demonstrativo em movimento. '+(express.etaMinutes>0?'Previsão ilustrativa: '+express.etaMinutes+' min restantes.':(data.status==='delivered'?'Entrega marcada como concluída pela loja.':'Rota demonstrativa concluída; aguardando confirmação da equipe.'));ensureMap();setMapProgress(express.progress);setTimeline(data.status,express.progress);}else{$('expressLiveStatus').innerHTML='<i></i> '+(labels[data.status]||'Atualização do pedido');$('expressStatusText').textContent=labels[data.status]||'Pedido localizado';$('expressProgressText').textContent='—';$('expressProgressBar').style.width=(['paid','approved','processing'].includes(data.status)?'25%':'0%');$('mapSubtitle').textContent='Aguardando ativação da PASSO EXPRESS';$('map').classList.remove('is-live');$('streetMap').hidden=true;$('mapEmpty').hidden=false;$('mapMeta').hidden=true;$('mapEmpty').innerHTML='<i class="fa-solid fa-box-open"></i><strong>'+(data.status==='delivered'?'Pedido entregue!':'Pedido localizado.')+'</strong><span>Seu pedido foi encontrado. A equipe ainda não ativou a rota demonstrativa PASSO EXPRESS para este pedido.</span>';setTimeline(data.status,0);} }
-    async function lookupOrder(code,quiet=false){const out=$('trackResult');if(!quiet)out.textContent='';try{const response=await fetch('/api/order-status/'+encodeURIComponent(code),{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Não foi possível localizar o pedido.');if(data.status==='cancelled'||data.status==='rejected'){}showOrder(data,code);if(!quiet){out.textContent='Pedido localizado com sucesso. Status: '+({pending:'Pendente',approved:'Aprovado',paid:'Pago',processing:'Em preparação',shipped:'Saiu para entrega',delivered:'Entregue',cancelled:'Cancelado',rejected:'Recusado'}[data.status]||data.status)+'.';}return data;}catch(error){if(!quiet)out.textContent=error.message||'Não foi possível consultar o pedido agora.';throw error;}}
-    $('trackForm').addEventListener('submit',async event=>{event.preventDefault();const code=$('orderId').value.trim().toUpperCase();if(!code){$('trackResult').textContent='Informe o código do pedido.';return;}const button=$('trackBtn');button.disabled=true;button.innerHTML='Consultando... <i class="fa-solid fa-spinner fa-spin"></i>';currentOrderCode=code;if(pollTimer){clearInterval(pollTimer);pollTimer=null;}try{await lookupOrder(code);pollTimer=setInterval(()=>{if(currentOrderCode)lookupOrder(currentOrderCode,true).catch(()=>{});},6000);}catch(_){}finally{button.disabled=false;button.innerHTML='Rastrear pedido <i class="fa-solid fa-arrow-right"></i>';}});
-    const params=new URLSearchParams(location.search);const preset=params.get('codigo')||params.get('pedido')||params.get('order');if(preset){$('orderId').value=preset;setTimeout(()=>$('trackForm').requestSubmit(),250);}
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+    });
+    document.getElementById('trackForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const id = document.getElementById('orderId').value.trim();
+      const out = document.getElementById('trackResult');
+      const button = document.getElementById('trackBtn');
+      if (!id) { out.textContent = 'Informe o identificador do pedido.'; return; }
+      button.disabled = true;
+      button.innerHTML = 'Consultando... <i class="fa-solid fa-spinner fa-spin"></i>';
+      out.textContent = '';
+      try {
+        const response = await fetch('/api/order-status/' + encodeURIComponent(id));
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Pedido não encontrado.');
+        out.textContent = 'Status: ' + data.status + ' · Total: ' + Number(data.total || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      } catch (error) {
+        out.textContent = error.message || 'Não foi possível consultar o pedido agora.';
+      } finally {
+        button.disabled = false;
+        button.innerHTML = 'Consultar pedido <i class="fa-solid fa-arrow-right"></i>';
+      }
+    });
   </script>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/js/input-masks.js" defer></script>
 </body>
 </html>

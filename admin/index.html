@@ -17,13 +17,10 @@
 <body>
   <div class="login-screen" id="loginScreen">
     <form class="login-card" id="loginForm">
-      <div class="login-copy">
-        <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span class="dot">.</span></a>
-        <span class="eyebrow">PASSO LABS / ÁREA RESTRITA</span>
-        <h1>Seu negócio.<br>Seu controle.</h1>
-        <p>Acesse o centro de gestão da loja para acompanhar pedidos, produtos e operação.</p>
-      </div>
-      <div class="login-fields">
+      <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span class="dot">.</span></a>
+      <span class="eyebrow">PASSO LABS / ÁREA RESTRITA</span>
+      <h1>Seu negócio.<br>Seu controle.</h1>
+      <p>Acesse o centro de gestão da loja para acompanhar pedidos, produtos e operação.</p>
       <label for="email">E-mail de acesso</label>
       <input id="email" type="email" autocomplete="username" placeholder="admin@sualoja.com.br" required>
       <label for="password">Senha</label>
@@ -38,22 +35,17 @@
       <a class="back-store login-back-store" href="/home"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
       <p class="form-error" id="loginError" role="alert"></p>
       <small><i class="fa-solid fa-shield-halved"></i> Acesso protegido pelo Supabase Auth</small>
-      </div>
     </form>
     <form class="login-card" id="recoveryForm" hidden>
-      <div class="login-copy">
-        <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span class="dot">.</span></a>
-        <span class="eyebrow">RECUPERAÇÃO DE ACESSO</span>
-        <h1>Crie uma nova senha.</h1>
-        <p>Digite uma nova senha para recuperar o acesso ao painel.</p>
-      </div>
-      <div class="login-fields">
-        <label for="newAdminPassword">Nova senha</label>
-        <input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
-        <button class="btn btn-dark" type="submit">Salvar nova senha <i class="fa-solid fa-arrow-right"></i></button>
-        <p class="form-error" id="recoveryError" role="alert"></p>
-        <small>Depois de salvar, você poderá entrar normalmente.</small>
-      </div>
+      <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span class="dot">.</span></a>
+      <span class="eyebrow">RECUPERAÇÃO DE ACESSO</span>
+      <h1>Crie uma nova senha.</h1>
+      <p>Digite uma nova senha para recuperar o acesso ao painel.</p>
+      <label for="newAdminPassword">Nova senha</label>
+      <input id="newAdminPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
+      <button class="btn btn-dark" type="submit">Salvar nova senha <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="form-error" id="recoveryError" role="alert"></p>
+      <small>Depois de salvar, você poderá entrar normalmente.</small>
     </form>
   </div>
 
@@ -109,7 +101,7 @@
 
       <section class="view" id="ordersView">
         <div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="orderSearch" type="search" placeholder="Buscar pedido ou cliente" autocomplete="off"></div><select id="orderFilter" aria-label="Filtrar pedidos"><option value="all">Todos os status</option><option value="pending">Pendente</option><option value="paid">Pago</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option><option value="archived">Arquivados</option><option value="deleted">Ocultados</option></select></div>
-        <div class="panel"><div class="panel-head"><div><span class="eyebrow">VENDAS / FULFILLMENT</span><h3>Todos os pedidos</h3><p class="panel-description">Ative a rota demonstrativa PASSO EXPRESS após a confirmação do pagamento. O cliente acompanha pelo código de 8 caracteres.</p></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th><th>Atualizar status</th><th>PASSO EXPRESS</th><th>Ações</th></tr></thead><tbody id="ordersTable"><tr><td colspan="8" class="empty">Carregando pedidos…</td></tr></tbody></table></div></div>
+        <div class="panel"><div class="panel-head"><div><span class="eyebrow">VENDAS / FULFILLMENT</span><h3>Todos os pedidos</h3></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th><th>Atualizar status</th><th>Ações</th></tr></thead><tbody id="ordersTable"><tr><td colspan="6" class="empty">Carregando pedidos…</td></tr></tbody></table></div></div>
       </section>
     </main>
   </div>

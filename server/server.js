@@ -154,7 +154,7 @@ async function releaseStock(orderId) {
   if (error) throw error;
 }
 async function findOrder(id) {
-  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at,tracking_code,tracking_url,shipped_at,delivered_at,tracking_lat,tracking_lng,tracking_location,tracking_updated_at,tracking_simulation_enabled,tracking_simulation_started_at').eq('id', id).maybeSingle();
+  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at').eq('id', id).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -408,7 +408,6 @@ app.post('/api/orders', async (req, res) => {
 });
 
 app.get('/api/order-status/:id', async (req, res) => {
-  res.set('Cache-Control', 'no-store, max-age=0');
   if (!supabase) return res.status(503).json({ error: 'Banco de dados não configurado.' });
   const identifier = String(req.params.id || '').trim();
   if (!isUuid(identifier) && !/^[a-f0-9]{8}$/i.test(identifier)) {
@@ -423,33 +422,8 @@ app.get('/api/order-status/:id', async (req, res) => {
       try { const status = await updateOrderStatus(row.id, await fetchMpOrder(row.mp_order_id)); if (['rejected','cancelled'].includes(status)) await releaseStock(row.id); row = await findOrder(row.id); }
       catch (error) { console.warn('Order status refresh:', error.message); }
     }
-    const expressActive = Boolean(row.tracking_simulation_enabled) && !['cancelled','rejected'].includes(String(row.status || '').toLowerCase());
-    const expressStartedAt = row.tracking_simulation_started_at || row.shipped_at || null;
-    const expressElapsedMs = expressStartedAt ? Math.max(0, Date.now() - new Date(expressStartedAt).getTime()) : 0;
-    const expressProgress = row.status === 'delivered' ? 100 : Math.min(94, Math.round((expressElapsedMs / (18 * 60 * 1000)) * 94));
-    const passoExpress = expressActive ? {
-      active: true,
-      carrier: 'PASSO EXPRESS',
-      mode: 'simulation',
-      startedAt: expressStartedAt,
-      progress: expressProgress,
-      etaMinutes: row.status === 'delivered' ? 0 : Math.max(0, Math.ceil((18 * 60 * 1000 - expressElapsedMs) / 60000)),
-      statusLabel: row.status === 'delivered' ? 'Entrega concluída' : expressProgress >= 85 ? 'Entregador chegando' : expressProgress >= 35 ? 'Em rota de entrega' : 'Saiu para entrega'
-    } : { active: false, carrier: 'PASSO EXPRESS', mode: 'simulation', startedAt: null, progress: 0, etaMinutes: null, statusLabel: 'Rastreamento ainda não iniciado' };
-    return res.json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, discount: Number(row.discount_cents || 0) / 100, couponCode: row.coupon_code || null, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at, trackingCode: row.tracking_code || null, trackingUrl: row.tracking_url || null, shippedAt: row.shipped_at || null, deliveredAt: row.delivered_at || null, trackingPosition: row.tracking_lat != null && row.tracking_lng != null && Number.isFinite(Number(row.tracking_lat)) && Number.isFinite(Number(row.tracking_lng)) ? { lat: Number(row.tracking_lat), lng: Number(row.tracking_lng), label: row.tracking_location || 'Última localização informada', updatedAt: row.tracking_updated_at || null } : null, passoExpress });
-  } catch (error) {
-    console.error('Order status error:', { message: error?.message, code: error?.code, details: error?.details, hint: error?.hint });
-    const message = String(error?.message || '');
-    const missingLookupFunction = error?.code === 'PGRST202' || /lookup_order_id_by_short_code.*(not find|does not exist)|could not find the function/i.test(message);
-    const schemaIssue = error?.code === '42703' || error?.code === 'PGRST204' || /column .* does not exist|could not find the .* column/i.test(message);
-    if (missingLookupFunction) {
-      return res.status(503).json({ error: 'A consulta por código curto ainda não foi ativada no banco. Execute supabase/order-tracking-short-code.sql no SQL Editor do Supabase e tente novamente.' });
-    }
-    if (schemaIssue) {
-      return res.status(503).json({ error: 'A estrutura do banco está desatualizada. Execute supabase/vercel-production.sql e supabase/ajustes-loja-2026.sql no SQL Editor do Supabase.' });
-    }
-    return res.status(500).json({ error: 'Não foi possível consultar o pedido agora. Verifique os logs da função /api/order-status na Vercel.' });
-  }
+    return res.json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, discount: Number(row.discount_cents || 0) / 100, couponCode: row.coupon_code || null, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at });
+  } catch (error) { console.error('Order status error:', error.message); return res.status(500).json({ error: 'Não foi possível consultar o pedido agora.' }); }
 });
 
 app.post('/api/webhooks/mercadopago', async (req, res) => {
