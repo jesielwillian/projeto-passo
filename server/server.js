@@ -32,6 +32,11 @@ const supabase = supabaseConfigured
 const SHOE_SIZES = new Set([34,35,36,37,38,39,40,41,42,43,44]);
 const SHIPPING_FREE_FROM = 29900;
 const SHIPPING_FEE = 1990;
+const COUPONS = Object.freeze({
+  PASSO2026: { type: 'percent', value: 10, label: '10% de desconto' },
+  BEMVINDO5: { type: 'percent', value: 5, label: '5% de desconto' },
+  FRETEGRATIS: { type: 'shipping', value: 100, label: 'Frete grátis' },
+});
 const STATES = new Set('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '));
 const PRODUCT_IMAGES = {
   1: ['assets/images/produtos/breeze-knit/tenis-01.webp','assets/images/produtos/breeze-knit/tenis-02.webp','assets/images/produtos/breeze-knit/tenis-03.webp'],
@@ -148,7 +153,7 @@ async function releaseStock(orderId) {
   if (error) throw error;
 }
 async function findOrder(id) {
-  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,shipping_cents,total_cents,mp_order_id,checkout_url,created_at').eq('id', id).maybeSingle();
+  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at').eq('id', id).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -190,15 +195,20 @@ app.post('/api/orders', async (req, res) => {
     orderStage = 'validar produtos no Supabase';
     const items = await buildItems(req.body?.items);
     const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
-    const shipping = subtotal >= SHIPPING_FREE_FROM ? 0 : SHIPPING_FEE;
-    const total = subtotal + shipping;
+    const couponCode = safeString(req.body?.couponCode, 32).toUpperCase();
+    const coupon = couponCode ? COUPONS[couponCode] : null;
+    if (couponCode && !coupon) return res.status(400).json({ error: 'Cupom inválido ou expirado.' });
+    const discount = coupon?.type === 'percent' ? Math.round(subtotal * coupon.value / 100) : 0;
+    const baseShipping = subtotal >= SHIPPING_FREE_FROM ? 0 : SHIPPING_FEE;
+    const shipping = coupon?.type === 'shipping' ? 0 : baseShipping;
+    const total = Math.max(0, subtotal - discount) + shipping;
     const id = crypto.randomUUID();
     const itemSnapshot = items.map(({ id: productId, name, category, price, qty, lineTotal, image, colorIndex, size }) => ({ id: productId, name, category, unitPriceCents: price, qty, lineTotalCents: lineTotal, image, colorIndex, size }));
     const timestamp = now();
     const orderPayload = {
       id, order_number: `PASSO-${Date.now().toString(36).toUpperCase()}-${id.slice(0, 6).toUpperCase()}`,
       client_request_id: requestId, customer, items: itemSnapshot,
-      subtotal_cents: subtotal, shipping_cents: shipping, total_cents: total,
+      subtotal_cents: subtotal, discount_cents: discount, coupon_code: couponCode || null, shipping_cents: shipping, total_cents: total,
       status: 'creating', status_detail: null, payment_provider: 'mercado_pago',
       payment_method: paymentMethod, created_at: timestamp, updated_at: timestamp,
     };
@@ -281,7 +291,7 @@ app.get('/api/order-status/:id', async (req, res) => {
       try { const status = await updateOrderStatus(row.id, await fetchMpOrder(row.mp_order_id)); if (['rejected','cancelled'].includes(status)) await releaseStock(row.id); row = await findOrder(row.id); }
       catch (error) { console.warn('Order status refresh:', error.message); }
     }
-    return res.json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at });
+    return res.json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, discount: Number(row.discount_cents || 0) / 100, couponCode: row.coupon_code || null, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at });
   } catch (error) { console.error('Order status error:', error.message); return res.status(500).json({ error: 'Não foi possível consultar o pedido agora.' }); }
 });
 

@@ -4039,3 +4039,12 @@ body {
   transform: none;
 }
 .payment-options.is-disabled { opacity: .42; pointer-events: none; }
+
+
+/* PASSO LABS — cupom no checkout */
+.coupon-box{margin:18px 0 20px;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.025)}
+.coupon-box>label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--text,#f4f5ef)}
+.coupon-entry{display:flex;gap:8px}
+.coupon-entry input{min-width:0;flex:1;padding:11px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:#0b1512;color:#fff;text-transform:uppercase}
+.coupon-entry button{padding:0 15px;border:0;border-radius:9px;background:var(--lime,#c8ff00);color:#08100c;font-weight:800;cursor:pointer}
+.coupon-box small{display:block;margin-top:8px;color:var(--muted,#9aa49a);font-size:11px;line-height:1.5}

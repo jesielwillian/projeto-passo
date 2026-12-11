@@ -69,13 +69,18 @@
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     let subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     let shipping = subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
+    let activeCoupon = "";
+    let discount = 0;
+    const couponRules = { PASSO2026: { type: "percent", value: 10 }, BEMVINDO5: { type: "percent", value: 5 }, FRETEGRATIS: { type: "shipping", value: 100 } };
     const empty = count === 0;
     $("#checkoutYear").textContent = new Date().getFullYear();
     $("#checkoutEmpty").hidden = !empty;
     $("#checkoutLayout").hidden = empty;
     const renderCheckoutSummary = () => {
         subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        shipping = subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
+        const rule = couponRules[activeCoupon];
+        discount = rule?.type === "percent" ? Math.round(subtotal * rule.value) / 100 : 0;
+        shipping = rule?.type === "shipping" ? 0 : subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
         if (empty) return;
         $("#checkoutItemCount").textContent = `(${count})`;
         $("#checkoutProducts").innerHTML = cart.map((item) => `
@@ -86,7 +91,9 @@
   </article>`).join("");
         $("#checkoutSubtotal").textContent = money(subtotal);
         $("#checkoutShipping").textContent = shipping === 0 ? "Grátis" : money(shipping);
-        $("#checkoutTotal").textContent = money(subtotal + shipping);
+        $("#checkoutDiscountRow").hidden = !activeCoupon || discount <= 0;
+        $("#checkoutDiscount").textContent = "− " + money(discount);
+        $("#checkoutTotal").textContent = money(Math.max(0, subtotal - discount) + shipping);
     };
     renderCheckoutSummary();
 
@@ -161,6 +168,20 @@
     setPaymentAvailability(false);
     checkPaymentAvailability();
 
+    // Os cupons são apenas apresentados no navegador; a validação e o cálculo oficiais ocorrem no servidor.
+    $("#applyCoupon").addEventListener("click", () => {
+        const code = $("#couponCode").value.trim().toUpperCase();
+        const rule = couponRules[code];
+        const message = $("#couponMessage");
+        if (!code) { activeCoupon = ""; message.textContent = "Digite um cupom para aplicar."; renderCheckoutSummary(); return; }
+        if (!rule) { activeCoupon = ""; message.textContent = "Cupom inválido. Confira o código e tente novamente."; renderCheckoutSummary(); return; }
+        activeCoupon = code;
+        $("#couponCode").value = code;
+        message.textContent = code === "FRETEGRATIS" ? "Cupom aplicado: frete grátis!" : `Cupom aplicado: ${rule.value}% de desconto!`;
+        renderCheckoutSummary();
+    });
+    $("#couponCode").addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); $("#applyCoupon").click(); } });
+
     // Envia somente os dados necessários; o backend valida valores e itens.
     $("#checkoutForm").addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -208,6 +229,7 @@
                 size,
             })),
             paymentMethod: String(data.get("payment") || "pix"),
+            couponCode: activeCoupon,
         };
         submit.disabled = true;
         submit.innerHTML =

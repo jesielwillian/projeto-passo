@@ -11,9 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon.png?v=3">
-  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico?v=3">
-  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=3">
 </head>
 <body>
   <div class="login-screen" id="loginScreen">
@@ -32,6 +31,7 @@
         </button>
       </div>
       <button class="btn btn-dark" type="submit">Acessar painel <i class="fa-solid fa-arrow-right"></i></button>
+      <a class="back-store login-back-store" href="/home"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
       <p class="form-error" id="loginError" role="alert"></p>
       <small><i class="fa-solid fa-shield-halved"></i> Acesso protegido pelo Supabase Auth</small>
     </form>
@@ -72,7 +72,7 @@
           <article class="stat-card highlight"><span>Receita registrada</span><i class="fa-solid fa-chart-line"></i><strong id="statRevenue">R$ —</strong><small>total de pedidos pagos</small></article>
         </div>
         <div class="overview-grid">
-          <section class="panel"><div class="panel-head"><div><span class="eyebrow">ÚLTIMAS ATIVIDADES</span><h3>Pedidos recentes</h3></div><button class="text-button" data-goto="orders">Ver todos <i class="fa-solid fa-arrow-right"></i></button></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"><tr><td colspan="5" class="empty">Carregando dados…</td></tr></tbody></table></div></section>
+          <section class="panel"><div class="panel-head"><div><span class="eyebrow">ÚLTIMAS ATIVIDADES</span><h3>Pedidos recentes</h3></div><div class="recent-actions"><button class="text-button" id="clearRecentOrders" type="button">Limpar recentes</button><button class="text-button" data-goto="orders">Ver todos <i class="fa-solid fa-arrow-right"></i></button></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"><tr><td colspan="5" class="empty">Carregando dados…</td></tr></tbody></table></div></section>
           <section class="panel"><div class="panel-head"><div><span class="eyebrow">ACOMPANHAMENTO</span><h3>Status da operação</h3></div></div><div class="operation-list"><div class="operation-item"><span class="operation-label"><span class="operation-icon"><i class="fa-regular fa-clock"></i></span> Aguardando pagamento</span><strong id="countPending">0</strong></div><div class="operation-item"><span class="operation-label"><span class="operation-icon"><i class="fa-solid fa-box"></i></span> Em preparação</span><strong id="countProcessing">0</strong></div><div class="operation-item"><span class="operation-label"><span class="operation-icon"><i class="fa-solid fa-truck-fast"></i></span> Enviados</span><strong id="countShipped">0</strong></div><div class="operation-item"><span class="operation-label"><span class="operation-icon"><i class="fa-solid fa-circle-check"></i></span> Entregues</span><strong id="countDelivered">0</strong></div></div></section>
         </div>
       </section>
@@ -88,8 +88,8 @@
       </section>
 
       <section class="view" id="ordersView">
-        <div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="orderSearch" type="search" placeholder="Buscar pedido ou cliente" autocomplete="off"></div><select id="orderFilter" aria-label="Filtrar pedidos"><option value="all">Todos os status</option><option value="pending">Pendente</option><option value="paid">Pago</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option></select></div>
-        <div class="panel"><div class="panel-head"><div><span class="eyebrow">VENDAS / FULFILLMENT</span><h3>Todos os pedidos</h3></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th><th>Atualizar status</th></tr></thead><tbody id="ordersTable"><tr><td colspan="6" class="empty">Carregando pedidos…</td></tr></tbody></table></div></div>
+        <div class="toolbar"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="orderSearch" type="search" placeholder="Buscar pedido ou cliente" autocomplete="off"></div><select id="orderFilter" aria-label="Filtrar pedidos"><option value="all">Todos os status</option><option value="pending">Pendente</option><option value="paid">Pago</option><option value="processing">Em preparação</option><option value="shipped">Enviado</option><option value="delivered">Entregue</option><option value="cancelled">Cancelado</option><option value="archived">Arquivados</option><option value="deleted">Ocultados</option></select></div>
+        <div class="panel"><div class="panel-head"><div><span class="eyebrow">VENDAS / FULFILLMENT</span><h3>Todos os pedidos</h3></div></div><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Total</th><th>Status</th><th>Atualizar status</th><th>Ações</th></tr></thead><tbody id="ordersTable"><tr><td colspan="6" class="empty">Carregando pedidos…</td></tr></tbody></table></div></div>
       </section>
     </main>
   </div>

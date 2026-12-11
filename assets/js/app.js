@@ -343,6 +343,7 @@
     });
     $("#showAll").addEventListener("click", () => {
         showAllProducts = !showAllProducts;
+        favoritesOnly = false;
         activeFilter = "todos";
         $$(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "todos"));
         renderProducts();

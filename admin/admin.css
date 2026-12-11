@@ -2343,3 +2343,9 @@ td .admin-custom-select>.custom-select-trigger {
     min-width: 0;
   }
 }
+.recent-actions{display:flex;gap:14px;align-items:center}
+.login-back-store{display:inline-flex;align-items:center;gap:8px;margin:12px 0;color:inherit;text-decoration:none;font-size:13px;font-weight:700}
+.order-actions{white-space:nowrap;display:flex;gap:8px;align-items:center}
+.danger-text{color:#ff8b80!important}
+#refreshBtn.is-loading i{animation:admin-refresh-spin .8s linear infinite}
+@keyframes admin-refresh-spin{to{transform:rotate(360deg)}}

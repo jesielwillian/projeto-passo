@@ -128,3 +128,15 @@ A loja local abre em `http://localhost:3000`. Para receber webhooks localmente, 
 - Revise políticas de frete, estoque real, textos legais, privacidade/LGPD, domínio e credenciais de produção antes de vender.
 
 **Estado da entrega:** código e estrutura preparados para Vercel. A ativação real depende de executar o SQL no seu Supabase, cadastrar as variáveis secretas na Vercel, configurar o webhook e preencher estoque real. Essas ações exigem acesso às suas contas e não podem ser concluídas apenas editando o ZIP.
+
+
+## Ajustes adicionais da loja (cupons e ações de pedidos)
+
+Antes de publicar esta versão, execute `supabase/ajustes-loja-2026.sql` no SQL Editor do projeto Supabase. A migração adiciona os campos de desconto, arquivamento e exclusão lógica usados pelo checkout e pelo painel administrativo. Ela não apaga nem altera os pedidos existentes.
+
+Cupons disponíveis no checkout:
+- `PASSO2026`: 10% de desconto nos produtos.
+- `BEMVINDO5`: 5% de desconto nos produtos.
+- `FRETEGRATIS`: frete grátis.
+
+Os descontos são recalculados no servidor; o valor exibido no navegador não é considerado fonte confiável.
