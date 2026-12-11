@@ -5772,7 +5772,7 @@ a:focus-visible {
 /* Estrelas dos cards: contorno fino, vazado e brilho suave no hover. */
 .product-rating-stars i {
   color: transparent;
-  -webkit-text-stroke: 0.4px #a5ad9e;
+  -webkit-text-stroke: 0.25px #a5ad9e;
   font-size: 10px;
   font-weight: 300;
   transition:
@@ -5784,13 +5784,13 @@ a:focus-visible {
 
 .product-rating-stars i.is-filled {
   color: #e5b93f;
-  -webkit-text-stroke: 0.4px #e5b93f;
+  -webkit-text-stroke: 0.25px #e5b93f;
 }
 
 .product-rating-stars i.is-hovered {
   color: transparent;
-  -webkit-text-stroke: 0.45px #f0cb70;
-  filter: drop-shadow(0 0 3px rgba(229, 185, 63, .25));
+  -webkit-text-stroke: 0.3px #f0cb70;
+  filter: drop-shadow(0 0 2px rgba(229, 185, 63, .2));
   transform: translateY(-1px);
 }
 
