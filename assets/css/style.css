@@ -5900,169 +5900,46 @@ a:focus-visible {
   }
 }
 
-/* =====================================
-   PASSO COLLECTION — ESPAÇAMENTO DO MODAL
-===================================== */
-
-.product-viewer-panel {
-  gap: 24px;
-}
-
+/* Espaçamento compacto do modal */
 .viewer-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
+  gap: 12px;
+  padding: 18px;
 }
 
 .viewer-info h2,
-.viewer-info h3 {
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-
+.viewer-info h3,
 .viewer-info p {
-  line-height: 1.6;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
-/* Nome e preço */
-.viewer-info .product-name,
-.viewer-info .product-price {
-  margin-bottom: 12px;
-}
-
-/* Avaliação */
 .viewer-rating-card {
-  margin-top: 8px;
-  margin-bottom: 8px;
-  padding: 18px;
-  gap: 14px;
-}
-
-.viewer-rating-main {
-  margin-bottom: 10px;
+  margin: 4px 0;
+  padding: 12px;
+  gap: 8px;
 }
 
 #viewerRatingHint {
-  display: block;
-  margin-top: 12px;
-  line-height: 1.5;
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
-/* Aviso de avaliação salva */
-.viewer-rating-card small,
-.viewer-rating-card .rating-note {
-  display: block;
-  margin-top: 12px;
-  line-height: 1.5;
-}
-
-/* Escolha de tamanho */
 .viewer-size-section,
 .viewer-sizes,
 .viewer-size-selector {
-  margin-top: 10px;
-  margin-bottom: 14px;
-}
-
-.viewer-size-section h3,
-.viewer-size-section label {
-  margin-bottom: 14px;
+  margin-top: 5px;
+  margin-bottom: 8px;
 }
 
 .viewer-sizes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 7px;
 }
 
 .viewer-size-hint,
 .viewer-info .size-hint {
-  display: block;
-  margin-top: 14px;
-  line-height: 1.5;
+  margin-top: 7px;
 }
 
-/* Botão adicionar à sacola */
 .viewer-add {
-  margin-top: 12px;
-  min-height: 52px;
-  padding: 15px 20px;
-}
-
-/* =====================================
-   BOTÃO FECHAR — HOVER E ANIMAÇÃO
-===================================== */
-
-.product-viewer-panel {
-  position: relative;
-}
-
-.product-viewer-close,
-.viewer-close,
-button[aria-label="Fechar"] {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.18);
-  background: rgba(20,20,20,.75);
-  color: #fff;
-  cursor: pointer;
-  transition:
-    transform .3s ease,
-    background .3s ease,
-    color .3s ease,
-    box-shadow .3s ease;
-}
-
-@media (hover:hover) and (pointer:fine) {
-  .product-viewer-close:hover,
-  .viewer-close:hover,
-  button[aria-label="Fechar"]:hover {
-    transform: rotate(90deg) scale(1.12);
-    background: #fff;
-    color: #111;
-    box-shadow: 0 0 0 5px rgba(255,255,255,.12),
-                0 8px 22px rgba(0,0,0,.22);
-  }
-}
-
-.product-viewer-close:active,
-.viewer-close:active,
-button[aria-label="Fechar"]:active {
-  transform: scale(.88);
-}
-
-.product-viewer-close:focus-visible,
-.viewer-close:focus-visible,
-button[aria-label="Fechar"]:focus-visible {
-  outline: 3px solid #d6b36a;
-  outline-offset: 4px;
-}
-
-/* =====================================
-   RESPONSIVIDADE
-===================================== */
-
-@media (max-width: 760px) {
-  .viewer-info {
-    gap: 18px;
-    padding: 20px;
-  }
-
-  .viewer-rating-card {
-    padding: 16px;
-  }
-
-  .viewer-sizes {
-    gap: 9px;
-  }
-
-  .viewer-add {
-    min-height: 50px;
-  }
+  margin-top: 6px;
+  min-height: 48px;
 }
