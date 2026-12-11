@@ -2855,12 +2855,12 @@ td .admin-custom-select>.custom-select-trigger {
 
 /* Login: hierarquia com respiro real entre marca, identificação, título e descrição */
 .login-copy .brand {
-  margin-bottom: 10px !important;
+  margin-bottom: 20px !important;
 }
 
 .login-copy .eyebrow {
   display: block;
-  margin: 0 0 26px !important;
+  margin: 0 0 10px !important;
   line-height: 1.8;
 }
 
