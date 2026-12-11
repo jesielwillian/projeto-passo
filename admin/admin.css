@@ -3281,3 +3281,42 @@ td .admin-custom-select>.custom-select-trigger {
     gap: 10px;
   }
 }
+
+/* Botões de ação personalizados: pedidos, entregadores e mensagens */
+.admin-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.admin-action-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px #00000020; }
+.admin-action-btn:focus-visible, .btn-delete-message:focus-visible { outline: 2px solid var(--admin-lime); outline-offset: 3px; }
+.admin-action-btn.is-neutral { color: #e8eaf0; background: #ffffff0b; border-color: #ffffff20; }
+.admin-action-btn.is-neutral:hover { background: #ffffff16; border-color: #ffffff45; }
+.admin-action-btn.is-success { color: #d9ff9a; background: #a4d94b18; border-color: #a4d94b55; }
+.admin-action-btn.is-success:hover { background: #a4d94b2b; }
+.admin-action-btn.is-warning { color: #ffd995; background: #e9a83b16; border-color: #e9a83b50; }
+.admin-action-btn.is-warning:hover { background: #e9a83b2a; }
+.admin-action-btn.is-danger, .btn-delete-message { color: #ffaaa5; background: #ff625b13; border: 1px solid #ff777744; }
+.admin-action-btn.is-danger:hover, .btn-delete-message:hover { color: #fff; background: #d94b451f; border-color: #ff777799; }
+#ordersView .order-actions { white-space: nowrap; }
+#ordersView .order-actions .admin-action-btn + .admin-action-btn { margin-left: 5px; }
+#driversView .driver-row-actions { gap: 8px; }
+.message-detail-actions .btn-delete-message { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border-radius: 11px; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; transition: .18s ease; }
+@media (max-width: 700px) {
+  #ordersView .order-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ordersView .order-actions .admin-action-btn + .admin-action-btn { margin-left: 0; }
+  #driversView .driver-row-actions .admin-action-btn { min-height: 36px; }
+  .message-detail-actions { flex-wrap: wrap; }
+}
