@@ -8,42 +8,42 @@
     "use strict";
     // Catálogo estático usado para montar os cards e validar o carrinho.
     const products = [
-        { id: 1, name: "Breeze Knit", category: "dia-a-dia", label: "Leve", price: 229.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/breeze-knit/tenis-01.webp", desc: "Respirabilidade o dia todo", bg: "#111", colors: [
+        { id: 1, name: "Breeze Knit", category: "dia-a-dia", label: "Leve", price: 229.9, oldPrice: null, rating: "4.8", reviews: 52, image: "assets/images/produtos/breeze-knit/tenis-01.webp", desc: "Respirabilidade o dia todo", bg: "#111", colors: [
             { name: "Vermelho", hex: "#e51f2a", image: "assets/images/produtos/breeze-knit/tenis-01.webp" },
             { name: "Amarelo", hex: "#f4d51d", image: "assets/images/produtos/breeze-knit/tenis-02.webp" },
             { name: "Cinza", hex: "#8d9197", image: "assets/images/produtos/breeze-knit/tenis-03.webp" }
         ] },
-        { id: 2, name: "Cloud Walk", category: "caminhada", label: "Conforto extra", price: 319.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/cloud-walk/tenis-04.webp", desc: "Amortecimento macio", bg: "#111", colors: [
+        { id: 2, name: "Cloud Walk", category: "caminhada", label: "Conforto extra", price: 319.9, oldPrice: null, rating: "4.8", reviews: 96, image: "assets/images/produtos/cloud-walk/tenis-04.webp", desc: "Amortecimento macio", bg: "#111", colors: [
             { name: "Preto", hex: "#171918", image: "assets/images/produtos/cloud-walk/tenis-04.webp" },
             { name: "Azul", hex: "#1752aa", image: "assets/images/produtos/cloud-walk/tenis-05.webp" },
             { name: "Branco", hex: "#f4f4f1", image: "assets/images/produtos/cloud-walk/tenis-06.webp" }
         ] },
-        { id: 3, name: "Daily Ease", category: "dia-a-dia", label: "Favorito", price: 269.9, oldPrice: 299.9, rating: "0", reviews: 0, image: "assets/images/produtos/daily-ease/tenis-08.webp", desc: "Seu companheiro diário", bg: "#111", colors: [
+        { id: 3, name: "Daily Ease", category: "dia-a-dia", label: "Favorito", price: 269.9, oldPrice: 299.9, rating: "4.8", reviews: 89, image: "assets/images/produtos/daily-ease/tenis-08.webp", desc: "Seu companheiro diário", bg: "#111", colors: [
             { name: "Rosa", hex: "#ef3d9c", image: "assets/images/produtos/daily-ease/tenis-07.webp" },
             { name: "Branco", hex: "#f7f7f4", image: "assets/images/produtos/daily-ease/tenis-08.webp" },
             { name: "Amarelo", hex: "#f2cf19", image: "assets/images/produtos/daily-ease/tenis-09.webp" }
         ] },
-        { id: 4, name: "Move Air", category: "caminhada", label: "Mais vendido", price: 279.9, oldPrice: 329.9, rating: "0", reviews: 0, image: "assets/images/produtos/move-air/tenis-10.webp", desc: "Leveza para ir além", bg: "#111", colors: [
+        { id: 4, name: "Move Air", category: "caminhada", label: "Mais vendido", price: 279.9, oldPrice: 329.9, rating: "4.9", reviews: 128, image: "assets/images/produtos/move-air/tenis-10.webp", desc: "Leveza para ir além", bg: "#111", colors: [
             { name: "Laranja", hex: "#f47716", image: "assets/images/produtos/move-air/tenis-10.webp" },
             { name: "Azul", hex: "#1256c5", image: "assets/images/produtos/move-air/tenis-11.webp" },
             { name: "Vermelho", hex: "#e31d2b", image: "assets/images/produtos/move-air/tenis-12.webp" }
         ] },
-        { id: 5, name: "Pace Pro", category: "performance", label: "Performance", price: 389.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/pace-pro/tenis-13.webp", desc: "Energia para cada meta", bg: "#111", colors: [
+        { id: 5, name: "Pace Pro", category: "performance", label: "Performance", price: 389.9, oldPrice: null, rating: "5.0", reviews: 43, image: "assets/images/produtos/pace-pro/tenis-13.webp", desc: "Energia para cada meta", bg: "#111", colors: [
             { name: "Roxo", hex: "#6f19d8", image: "assets/images/produtos/pace-pro/tenis-13.webp" },
             { name: "Caramelo", hex: "#b9855e", image: "assets/images/produtos/pace-pro/tenis-14.webp" },
             { name: "Lima", hex: "#8ee900", image: "assets/images/produtos/pace-pro/tenis-15.webp" }
         ] },
-        { id: 6, name: "Terra Move", category: "performance", label: "Edição especial", price: 339.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/terra-move/tenis-16.webp", desc: "Feito para novos caminhos", bg: "#111", colors: [
+        { id: 6, name: "Terra Move", category: "performance", label: "Edição especial", price: 339.9, oldPrice: null, rating: "4.9", reviews: 37, image: "assets/images/produtos/terra-move/tenis-16.webp", desc: "Feito para novos caminhos", bg: "#111", colors: [
             { name: "Branco", hex: "#f4f4f2", image: "assets/images/produtos/terra-move/tenis-16.webp" },
             { name: "Preto", hex: "#151716", image: "assets/images/produtos/terra-move/tenis-17.webp" },
             { name: "Vermelho", hex: "#df1e2b", image: "assets/images/produtos/terra-move/tenis-18.webp" }
         ] },
-        { id: 7, name: "Trail Flex", category: "performance", label: "Versátil", price: 359.9, oldPrice: 399.9, rating: "0", reviews: 0, image: "assets/images/produtos/trail-flex/tenis-19.webp", desc: "Aderência e estabilidade", bg: "#111", colors: [
+        { id: 7, name: "Trail Flex", category: "performance", label: "Versátil", price: 359.9, oldPrice: 399.9, rating: "4.7", reviews: 61, image: "assets/images/produtos/trail-flex/tenis-19.webp", desc: "Aderência e estabilidade", bg: "#111", colors: [
             { name: "Lima", hex: "#9cf000", image: "assets/images/produtos/trail-flex/tenis-19.webp" },
             { name: "Azul", hex: "#078cf2", image: "assets/images/produtos/trail-flex/tenis-20.webp" },
             { name: "Rosa", hex: "#f00c8c", image: "assets/images/produtos/trail-flex/tenis-21.webp" }
         ] },
-        { id: 8, name: "Urban Flow", category: "dia-a-dia", label: "Novo", price: 249.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/urban-flow/tenis-22.webp", desc: "Do parque à cidade", bg: "#111", colors: [
+        { id: 8, name: "Urban Flow", category: "dia-a-dia", label: "Novo", price: 249.9, oldPrice: null, rating: "4.9", reviews: 74, image: "assets/images/produtos/urban-flow/tenis-22.webp", desc: "Do parque à cidade", bg: "#111", colors: [
             { name: "Amarelo", hex: "#f0cc12", image: "assets/images/produtos/urban-flow/tenis-22.webp" },
             { name: "Roxo", hex: "#6b20d9", image: "assets/images/produtos/urban-flow/tenis-23.webp" },
             { name: "Verde", hex: "#59f000", image: "assets/images/produtos/urban-flow/tenis-24.webp" }
@@ -98,49 +98,6 @@
     let activeFilter = "todos";
     let showAllProducts = false;
     let toastTimer;
-    let customerSession = null;
-    async function syncCustomerFavorites() {
-        try {
-            const config = await fetch("/api/public-config").then(r => r.ok ? r.json() : null);
-            if (!config || !window.supabase) return;
-            const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-            const { data: { session } } = await client.auth.getSession();
-            customerSession = session;
-            const label = $("#accountHeaderLabel");
-            if (label) label.textContent = session ? `Olá, ${(session.user.user_metadata?.full_name || session.user.email?.split("@")[0] || "cliente").split(" ")[0]}` : "Minha conta";
-            if (session) {
-                const response = await fetch("/api/customer/me", { headers: { Authorization: `Bearer ${session.access_token}` } });
-                if (response.ok) {
-                    const account = await response.json();
-                    const savedOnDevice = [...favorites];
-                    favorites = new Set([...(account.favorites || []).map(Number), ...savedOnDevice]);
-                    await Promise.all(savedOnDevice.filter(id => !(account.favorites || []).map(Number).includes(id)).map(productId =>
-                        fetch("/api/customer/favorites", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ productId }) })
-                    ));
-                    updateFavorites(); renderProducts();
-                }
-            }
-            client.auth.onAuthStateChange(async (_event, nextSession) => {
-                customerSession = nextSession;
-                if (label) label.textContent = nextSession ? `Olá, ${(nextSession.user.user_metadata?.full_name || nextSession.user.email?.split("@")[0] || "cliente").split(" ")[0]}` : "Minha conta";
-                if (nextSession) {
-                    const response = await fetch("/api/customer/me", { headers: { Authorization: `Bearer ${nextSession.access_token}` } });
-                    if (response.ok) { const account = await response.json(); favorites = new Set((account.favorites || []).map(Number)); }
-                } else favorites = new Set();
-                updateFavorites(); renderProducts();
-            });
-        } catch (error) { console.warn("Não foi possível sincronizar favoritos da conta:", error); }
-    }
-    async function persistFavorite(productId, isFavorite) {
-        if (!customerSession?.access_token) return;
-        try {
-            await fetch(isFavorite ? "/api/customer/favorites" : `/api/customer/favorites/${productId}`, {
-                method: isFavorite ? "POST" : "DELETE",
-                headers: { "Content-Type": "application/json", Authorization: `Bearer ${customerSession.access_token}` },
-                ...(isFavorite ? { body: JSON.stringify({ productId }) } : {})
-            });
-        } catch (error) { console.warn("Falha ao sincronizar favorito:", error); }
-    }
     const categoryNames = {
         caminhada: "Caminhada",
         "dia-a-dia": "Dia a dia",
@@ -151,7 +108,7 @@
         const totalReviews = Number(product.reviews || 0) + (personalRating ? 1 : 0);
         const totalScore = (Number(product.rating) * Number(product.reviews || 0)) + personalRating;
         return {
-            average: totalReviews ? totalScore / totalReviews : 0,
+            average: totalReviews ? totalScore / totalReviews : Number(product.rating) || 0,
             count: totalReviews
         };
     }
@@ -370,7 +327,6 @@
             favorites.has(id) ? favorites.delete(id) : favorites.add(id);
             updateFavorites();
             renderProducts();
-            persistFavorite(id, favorites.has(id));
             notify(favorites.has(id)
                 ? "Adicionado aos favoritos"
                 : "Removido dos favoritos");
@@ -582,7 +538,6 @@
     renderProducts();
     updateCart();
     updateFavorites();
-    syncCustomerFavorites();
 
     // O Supabase é a fonte oficial de preço, nome, categoria e disponibilidade.
     fetch("/api/products", { headers: { Accept: "application/json" }, cache: "no-store" })

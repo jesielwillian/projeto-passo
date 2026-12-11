@@ -192,6 +192,19 @@ async function driverFromRequest(req, res) {
   if (!data) { res.status(403).json({ error: 'Esta conta não possui acesso de entregador ativo. Peça à loja para liberar seu cadastro.' }); return null; }
   return { ...user, driver: data };
 }
+async function customerAccountFromRequest(req, res) {
+  const user = await customerFromRequest(req, res);
+  if (!user) return null;
+  // Entregadores usam somente o portal /entregador; nunca a Central do Cliente.
+  const [{ data: driver, error: driverError }, { data: admin, error: adminError }] = await Promise.all([
+    supabase.from('delivery_drivers').select('user_id').eq('user_id', user.id).maybeSingle(),
+    supabase.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle()
+  ]);
+  if (driverError || adminError) { res.status(503).json({ error: 'Não foi possível validar o perfil desta conta.' }); return null; }
+  if (driver) { res.status(403).json({ error: 'O acesso de entregador é exclusivo do portal de entregas.' }); return null; }
+  // Administradores também podem consultar a Central da loja.
+  return user;
+}
 async function adminFromRequest(req, res) {
   const user = await customerFromRequest(req, res);
   if (!user) return null;
@@ -339,7 +352,7 @@ app.get('/api/public-config', (_req, res) => {
   res.set('Cache-Control', 'public, max-age=300').json({ supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_ANON_KEY });
 });
 app.get('/api/customer/me', async (req, res) => {
-  const user = await customerFromRequest(req, res); if (!user) return;
+  const user = await customerAccountFromRequest(req, res); if (!user) return;
   try {
     const [orders, addresses, favorites, points] = await Promise.all([
       supabase.from('orders').select('id,order_number,status,status_detail,items,total_cents,created_at,tracking_code,tracking_url,shipped_at,delivered_at').ilike('customer_email', user.email).is('deleted_at', null).order('created_at', { ascending: false }).limit(50),
@@ -353,7 +366,7 @@ app.get('/api/customer/me', async (req, res) => {
   } catch (error) { console.error('Customer account:', error.message); res.status(500).json({ error: 'Não foi possível carregar sua conta.' }); }
 });
 app.post('/api/customer/addresses', async (req, res) => {
-  const user = await customerFromRequest(req, res); if (!user) return;
+  const user = await customerAccountFromRequest(req, res); if (!user) return;
   const a = req.body || {};
   const required = ['recipient','cep','state','city','neighborhood','address','number'];
   if (required.some(k => !safeString(a[k], 160))) return res.status(400).json({ error: 'Preencha os campos obrigatórios do endereço.' });
@@ -365,7 +378,7 @@ app.post('/api/customer/addresses', async (req, res) => {
   } catch (error) { console.error('Customer address:', error.message); res.status(500).json({ error: 'Não foi possível salvar o endereço.' }); }
 });
 async function deleteCustomerAddress(req, res) {
-  const user = await customerFromRequest(req, res); if (!user) return;
+  const user = await customerAccountFromRequest(req, res); if (!user) return;
   // Aceita ID no corpo (rota exata da Vercel) e na URL (compatibilidade).
   const addressId = String(req.body?.id || req.params?.addressId || '');
   if (!/^[0-9a-f-]{36}$/i.test(addressId)) return res.status(400).json({ error: 'Endereço inválido.' });
@@ -384,7 +397,7 @@ app.delete('/api/customer/addresses', deleteCustomerAddress);
 app.delete('/api/customer/addresses/:addressId', deleteCustomerAddress);
 
 app.post('/api/customer/favorites', async (req, res) => {
-  const user = await customerFromRequest(req, res); if (!user) return;
+  const user = await customerAccountFromRequest(req, res); if (!user) return;
   const productId = Number(req.body?.productId);
   if (!Number.isInteger(productId) || productId < 1) return res.status(400).json({ error: 'Produto inválido.' });
   const { error } = await supabase.from('customer_favorites').upsert({ user_id: user.id, product_id: productId }, { onConflict: 'user_id,product_id' });
@@ -392,7 +405,7 @@ app.post('/api/customer/favorites', async (req, res) => {
   res.json({ ok: true });
 });
 app.delete('/api/customer/favorites/:productId', async (req, res) => {
-  const user = await customerFromRequest(req, res); if (!user) return;
+  const user = await customerAccountFromRequest(req, res); if (!user) return;
   const productId = Number(req.params.productId);
   const { error } = await supabase.from('customer_favorites').delete().eq('user_id', user.id).eq('product_id', productId);
   if (error) return res.status(500).json({ error: 'Não foi possível remover o favorito.' });

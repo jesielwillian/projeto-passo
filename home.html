@@ -58,7 +58,7 @@
 <a href="#newsletter">
       Novidades
      </a>
-<a href="/minha-conta.html" id="accountHeaderLink"><i class="fa-regular fa-user"></i> <span id="accountHeaderLabel">Minha conta</span></a><a href="/rastreio.html">Rastrear pedido</a></nav>
+<a href="/minha-conta.html">Minha conta</a><a href="/rastreio.html">Rastrear pedido</a></nav>
 <div class="nav-actions">
 <button aria-label="Buscar produtos" class="icon-btn search-trigger" id="searchOpen">
 <i class="fa-magnifying-glass fa-solid">
@@ -128,34 +128,19 @@
 </div>
 <div class="hero-metrics">
 <div>
-<strong>
-          01
-          <span>
-           /03
-          </span>
-</strong>
+<strong><span class="metric-counter" data-count="1" data-pad="2">00</span><span>/03</span></strong>
 <small>
           DROP COLLECTION
          </small>
 </div>
 <div>
-<strong>
-          +28
-          <span>
-           %
-          </span>
-</strong>
+<strong>+<span class="metric-counter" data-count="28">0</span><span>%</span></strong>
 <small>
           RETORNO DE ENERGIA*
          </small>
 </div>
 <div>
-<strong>
-          24
-          <span>
-           H
-          </span>
-</strong>
+<strong><span class="metric-counter" data-count="24">0</span><span>H</span></strong>
 <small>
           CONFORTO CONTÍNUO
          </small>
@@ -734,9 +719,38 @@
 </button>
 <!-- ========== SCRIPTS ========== -->
 <!-- Script: Interações da vitrine, catálogo e carrinho -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer="" src="assets/js/app.js">
 </script>
 <script src="assets/js/input-masks.js" defer></script>
+<script>
+(() => {
+  const counters = document.querySelectorAll('.metric-counter[data-count]');
+  if (!counters.length) return;
+  const runCounter = (element) => {
+    if (element.dataset.counted === 'true') return;
+    element.dataset.counted = 'true';
+    const target = Number(element.dataset.count) || 0;
+    const pad = Number(element.dataset.pad) || 0;
+    const duration = 1500;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(target * eased);
+      element.textContent = String(value).padStart(pad, '0');
+      if (progress < 1) requestAnimationFrame(tick);
+      else element.textContent = String(target).padStart(pad, '0');
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => entries.forEach(entry => {
+      if (entry.isIntersecting) { runCounter(entry.target); observer.unobserve(entry.target); }
+    }), { threshold: 0.35 });
+    counters.forEach(counter => observer.observe(counter));
+  } else counters.forEach(runCounter);
+})();
+</script>
+
 </body>
 </html>

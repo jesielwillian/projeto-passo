@@ -2,14 +2,33 @@
   const cfg = window.PASSO_ADMIN_CONFIG || {};
   const $ = (id) => document.getElementById(id);
   const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0));
-  const priceFromInput = value => {
-    let raw = String(value || '').trim().replace(/[^0-9,.-]/g, '');
+  // O campo aceita reais (100 -> 100,00) e centavos explícitos (100,50).
+  const parsePriceCents = (value) => {
+    let raw = String(value ?? '').trim().replace(/R\$\s?/gi, '').replace(/\s/g, '');
     if (!raw) return 0;
-    if (raw.includes(',')) raw = raw.replace(/\./g, '').replace(',', '.');
-    const parsed = Number(raw);
-    return Number.isFinite(parsed) ? parsed : NaN;
+    if (raw.includes(',')) {
+      raw = raw.replace(/\./g, '').replace(',', '.');
+      const amount = Number(raw);
+      return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
+    }
+    if (raw.includes('.')) {
+      const amount = Number(raw);
+      return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
+    }
+    const amount = Number(raw.replace(/\D/g, ''));
+    return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
   };
-  const formatPriceInput = value => (Number(value || 0)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formatPriceInput = (value, finalize = false) => {
+    let raw = String(value ?? '').replace(/[^0-9,]/g, '');
+    const hasComma = raw.includes(',');
+    const parts = raw.split(',');
+    const whole = (parts[0] || '0').replace(/^0+(?=\d)/, '');
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    if (!hasComma) return finalize ? `${grouped || '0'},00` : (grouped || '0');
+    const decimals = (parts.slice(1).join('') || '').slice(0, 2);
+    if (!finalize && raw.endsWith(',')) return `${grouped || '0'},`;
+    return `${grouped || '0'},${finalize ? decimals.padEnd(2, '0') : decimals}`;
+  };
   const date = (value) => value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value)) : '—';
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const statusLabel = (s) => ({ pending:'Pendente', paid:'Pago', processing:'Em preparação', shipped:'Enviado', delivered:'Entregue', cancelled:'Cancelado', creating:'Criando', approved:'Aprovado', aprovedd:'Aprovado', aproved:'Aprovado', rejected:'Recusado' }[s] || s || '—');
@@ -158,8 +177,9 @@
     const item = messages.find(m => String(m.id) === String(id));
     if (!item) return;
     if (!window.confirm(`Excluir a mensagem de ${item.name || 'Visitante'}? Esta ação não pode ser desfeita.`)) return;
-    const { error } = await sb.from('contact_messages').delete().eq('id', id);
+    const { data: deleted, error } = await sb.from('contact_messages').delete().eq('id', id).select('id').maybeSingle();
     if (error) { showToast('error', 'Não foi possível excluir a mensagem', error.message); return; }
+    if (!deleted) { showToast('error', 'Mensagem não excluída', 'O Supabase não confirmou a exclusão. Execute a atualização de permissões contact-messages-delete.sql no SQL Editor.'); return; }
     messages = messages.filter(m => String(m.id) !== String(id));
     selectedMessageId = null;
     renderMessages();
@@ -228,7 +248,7 @@
   function openProduct(p = null) {
     $('productError').textContent = ''; $('dialogTitle').textContent = p ? 'Editar produto' : 'Novo produto';
     selectedProductImage = null; if (imagePreviewObjectUrl) { URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = null; } $('pImageFile').value = '';
-    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? formatPriceInput(p.price_cents != null ? p.price_cents/100 : p.price || 0) : ''; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
+    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? formatPriceInput(String((p.price_cents != null ? p.price_cents : Math.round(Number(p.price || 0) * 100)) / 100).replace('.', ','), true) : ''; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
   }
   async function uploadProductImage() {
     const file = selectedProductImage;
@@ -245,7 +265,7 @@
     const payload = {
       name: $('pName').value.trim(),
       category: $('pCategory').value.trim(),
-      price_cents: Math.round(priceFromInput($('pPrice').value) * 100),
+      price_cents: parsePriceCents($('pPrice').value),
       stock: Number($('pStock').value),
       image_url: $('pImage').value.trim() || null,
       active: $('pActive').checked,
@@ -392,19 +412,16 @@
 
     const input = stockStep ? $('pStock') : $('pPrice');
     const delta = Number(stockStep ? stockStep.dataset.stockStep : priceStep.dataset.priceStep);
-    const current = stockStep ? (Number(input.value) || 0) : priceFromInput(input.value);
+    const current = stockStep ? (Number(input.value) || 0) : (Number.isFinite(parsePriceCents(input.value)) ? parsePriceCents(input.value) / 100 : 0);
     const next = Math.max(0, current + delta);
-    input.value = stockStep ? String(Math.round(next)) : formatPriceInput(next);
+    input.value = stockStep ? String(Math.round(next)) : formatPriceInput(next.toFixed(2).replace('.', ','), true);
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  $('pPrice')?.addEventListener('input', e => {
-    e.target.value = e.target.value.replace(/[^0-9,.-]/g, '').slice(0, 16);
-  });
-  $('pPrice')?.addEventListener('blur', e => {
-    const value = priceFromInput(e.target.value);
-    e.target.value = Number.isFinite(value) && e.target.value.trim() ? formatPriceInput(value) : '';
-  });
+  const priceInput = $('pPrice');
+  priceInput?.addEventListener('input', () => { const start = priceInput.selectionStart; const formatted = formatPriceInput(priceInput.value, false); priceInput.value = formatted; try { priceInput.setSelectionRange(formatted.length, formatted.length); } catch (_) {} });
+  priceInput?.addEventListener('blur', () => { if (priceInput.value.trim()) priceInput.value = formatPriceInput(priceInput.value, true); });
+  priceInput?.addEventListener('change', () => { if (priceInput.value.trim()) priceInput.value = formatPriceInput(priceInput.value, true); });
   $('clearRecentOrders')?.addEventListener('click', () => {
     if (!confirm('Limpar a lista de pedidos recentes desta tela? Os pedidos continuam salvos na seção Pedidos.')) return;
     $('recentOrders').innerHTML = '<tr><td colspan="5" class="empty">Lista de recentes limpa. Os registros continuam em Pedidos.</td></tr>';
