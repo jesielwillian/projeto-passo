@@ -1,453 +1,62 @@
 <!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#07100f">
-    <title>Minha conta | PASSO LABS</title>
-    <link rel="icon" href="/favicon.ico?v=5">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        /* Central do cliente integrada à identidade visual PASSO LABS */
-        .account-shell {
-            width: min(1240px, calc(100% - 48px));
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 58px 0 100px;
-            color: var(--ink)
-        }
-
-        .account-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 24px;
-            margin-bottom: 34px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid #315044
-        }
-
-        .account-head .eyebrow,
-        .eyebrow {
-            color: var(--lime);
-            letter-spacing: .18em;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase
-        }
-
-        .account-title {
-            font: 700 clamp(42px, 6vw, 72px)/.98 var(--display);
-            letter-spacing: -.075em;
-            margin: 16px 0 12px;
-            color: #f0f7f3
-        }
-
-        .account-head .muted {
-            font-size: 14px;
-            color: #a4b9af;
-            line-height: 1.7
-        }
-
-        .account-head>.pill {
-            border: 1px solid #315044;
-            color: #f0f7f3;
-            padding: 12px 17px;
-            border-radius: 999px;
-            white-space: nowrap;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .04em;
-            transition: .2s
-        }
-
-        .account-head>.pill:hover {
-            background: var(--lime);
-            border-color: var(--lime);
-            color: #07100f
-        }
-
-        .login-card {
-            max-width: none;
-            min-height: 340px;
-            margin: 0 auto;
-            background: radial-gradient(ellipse at 12% 0%, #c8ff0010, transparent 48%), linear-gradient(120deg, #0c1915, #09110f 70%);
-            border: 1px solid #315044;
-            border-radius: 20px;
-            padding: clamp(28px, 5vw, 58px);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
-            align-items: center;
-            gap: 50px;
-            position: relative;
-            overflow: hidden
-        }
-
-        .login-card:after {
-            content: "PASSO / ACCESS 001";
-            position: absolute;
-            right: 24px;
-            top: 20px;
-            color: #718078;
-            font: 600 9px var(--display);
-            letter-spacing: .18em
-        }
-
-        .login-intro h2 {
-            font: 700 clamp(32px, 4vw, 48px)/1 var(--display);
-            letter-spacing: -.06em;
-            margin: 18px 0 14px;
-            max-width: 440px
-        }
-
-        .login-intro h2 span {
-            color: var(--lime)
-        }
-
-        .login-intro p {
-            color: #a4b9af;
-            font-size: 14px;
-            line-height: 1.8;
-            max-width: 420px
-        }
-
-        .login-form-wrap {
-            border: 1px solid #315044;
-            background: #07100fbb;
-            padding: 26px;
-            border-radius: 20px;
-            position: relative;
-            z-index: 1
-        }
-
-        .login-form-wrap label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #dce7df;
-            margin-bottom: 8px;
-            letter-spacing: .04em
-        }
-
-        .field {
-            display: block;
-            width: 100%;
-            padding: 14px 15px;
-            border-radius: 10px;
-            border: 1px solid #315044;
-            background: #091512;
-            color: #f0f7f3;
-            margin: 7px 0 16px;
-            outline: none;
-            font-size: 13px
-        }
-
-        .field:focus {
-            border-color: var(--lime);
-            box-shadow: 0 0 0 2px #c8ff0018
-        }
-
-        .field::placeholder {
-            color: #718078
-        }
-
-        .action {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: var(--lime);
-            color: #07100f;
-            border: 1px solid var(--lime);
-            padding: 14px 20px;
-            border-radius: 50px;
-            font: 700 12px var(--display);
-            letter-spacing: .02em;
-            cursor: pointer;
-            transition: .2s
-        }
-
-        .action:hover {
-            background: #e2ff7c;
-            border-color: #e2ff7c;
-            transform: translateY(-2px)
-        }
-
-        .notice {
-            color: var(--lime);
-            min-height: 24px;
-            font-size: 12px;
-            margin-top: 12px
-        }
-
-        .account-grid {
-            display: grid;
-            grid-template-columns: 250px minmax(0, 1fr);
-            gap: 22px
-        }
-
-        .account-nav,
-        .account-panel,
-        .club-card {
-            background: #0b1713;
-            border: 1px solid #315044;
-            border-radius: 3px;
-            padding: 22px
-        }
-
-        .account-nav {
-            align-self: start;
-            position: sticky;
-            top: 100px
-        }
-
-        .account-nav button {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            text-align: left;
-            background: transparent;
-            color: #a4b9af;
-            border: 0;
-            border-left: 2px solid transparent;
-            padding: 14px 13px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s
-        }
-
-        .account-nav button.active,
-        .account-nav button:hover {
-            background: #c8ff0010;
-            border-left-color: var(--lime);
-            color: var(--lime)
-        }
-
-        .account-panel h2,
-        .club-card h2 {
-            font: 700 24px var(--display);
-            letter-spacing: -.04em;
-            margin: 0 0 20px;
-            color: #f0f7f3
-        }
-
-        .account-panel[hidden],
-        #accountApp[hidden],
-        #loginPanel[hidden] {
-            display: none
-        }
-
-        .club-card {
-            background: radial-gradient(ellipse at 90% 10%, #c8ff0015, transparent 40%), linear-gradient(110deg, #10231b, #09120f);
-            margin-bottom: 22px;
-            position: relative;
-            overflow: hidden
-        }
-
-        .club-points {
-            font: 700 clamp(38px, 5vw, 56px) var(--display);
-            margin: 12px 0;
-            color: var(--lime);
-            letter-spacing: -.05em
-        }
-
-        .muted {
-            color: #a4b9af;
-            line-height: 1.7
-        }
-
-        .item-row {
-            padding: 16px 0;
-            border-bottom: 1px solid #243b30;
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            color: #dce7df;
-            font-size: 13px
-        }
-
-        .pill {
-            display: inline-block;
-            border: 1px solid #52702c;
-            border-radius: 2px;
-            padding: 6px 10px;
-            font-size: 10px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--lime)
-        }
-
-        .account-panel .field {
-            margin-bottom: 12px
-        }
-
-        .account-panel label {
-            color: #dce7df;
-            font-size: 12px
-        }
-
-        @media(max-width:800px) {
-            .account-shell {
-                width: min(100% - 32px, 1240px);
-                padding-top: 36px
-            }
-
-            .login-card {
-                grid-template-columns: 1fr;
-                gap: 24px;
-                padding: 28px 22px
-            }
-
-            .account-grid {
-                grid-template-columns: 1fr
-            }
-
-            .account-nav {
-                position: static;
-                display: flex;
-                overflow: auto;
-                gap: 4px;
-                padding: 8px
-            }
-
-            .account-nav button {
-                white-space: nowrap;
-                width: auto;
-                border-left: 0;
-                border-bottom: 2px solid transparent
-            }
-
-            .account-nav button.active,
-            .account-nav button:hover {
-                border-bottom-color: var(--lime)
-            }
-
-            .account-head {
-                align-items: flex-start;
-                flex-direction: column
-            }
-
-            .account-head>.pill {
-                align-self: flex-start
-            }
-        }
-
-        @media(max-width:520px) {
-            .account-shell {
-                width: calc(100% - 24px)
-            }
-
-            .login-form-wrap {
-                padding: 20px
-            }
-
-            .account-panel,
-            .club-card {
-                padding: 18px
-            }
-
-            .account-title {
-                font-size: 44px
-            }
-        }
-    </style>
-</head>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100f"><title>Minha conta | PASSO LABS</title>
+<link rel="icon" href="/favicon.ico?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* Central do cliente integrada à identidade visual PASSO LABS */
+.account-shell{width:min(1240px,calc(100% - 48px));max-width:1240px;margin:0 auto;padding:58px 0 100px;color:var(--ink)}
+.account-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #315044}
+.account-head .eyebrow,.eyebrow{color:var(--lime);letter-spacing:.18em;font-size:10px;font-weight:700;text-transform:uppercase}
+.account-title{font:700 clamp(42px,6vw,72px)/.98 var(--display);letter-spacing:-.075em;margin:16px 0 12px;color:#f0f7f3}
+.account-head .muted{font-size:14px;color:#a4b9af;line-height:1.7}
+.account-head>.pill{border:1px solid #315044;color:#f0f7f3;padding:12px 17px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.04em;transition:.2s}
+.account-head>.pill:hover{background:var(--lime);border-color:var(--lime);color:#07100f}
+.login-card{max-width:none;min-height:340px;margin:0 auto;background:radial-gradient(ellipse at 12% 0%,#c8ff0010,transparent 48%),linear-gradient(120deg,#0c1915,#09110f 70%);border:1px solid #315044;border-radius:4px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);align-items:center;gap:50px;position:relative;overflow:hidden}
+.login-card:after{content:"PASSO / ACCESS 001";position:absolute;right:24px;top:20px;color:#718078;font:600 9px var(--display);letter-spacing:.18em}
+.login-intro h2{font:700 clamp(32px,4vw,48px)/1 var(--display);letter-spacing:-.06em;margin:18px 0 14px;max-width:440px}
+.login-intro h2 span{color:var(--lime)}
+.login-intro p{color:#a4b9af;font-size:14px;line-height:1.8;max-width:420px}
+.login-form-wrap{border:1px solid #315044;background:#07100fbb;padding:26px;border-radius:3px;position:relative;z-index:1}
+.login-form-wrap label{display:block;font-size:11px;font-weight:700;color:#dce7df;margin-bottom:8px;letter-spacing:.04em}
+.field{display:block;width:100%;padding:14px 15px;border-radius:2px;border:1px solid #315044;background:#091512;color:#f0f7f3;margin:7px 0 16px;outline:none;font-size:13px}
+.field:focus{border-color:var(--lime);box-shadow:0 0 0 2px #c8ff0018}
+.field::placeholder{color:#718078}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:#07100f;border:1px solid var(--lime);padding:14px 20px;border-radius:2px;font:700 12px var(--display);letter-spacing:.02em;cursor:pointer;transition:.2s}
+.action:hover{background:#e2ff7c;border-color:#e2ff7c;transform:translateY(-2px)}
+.notice{color:var(--lime);min-height:24px;font-size:12px;margin-top:12px}
+.account-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+.account-nav,.account-panel,.club-card{background:#0b1713;border:1px solid #315044;border-radius:3px;padding:22px}
+.account-nav{align-self:start;position:sticky;top:100px}
+.account-nav button{display:flex;align-items:center;width:100%;text-align:left;background:transparent;color:#a4b9af;border:0;border-left:2px solid transparent;padding:14px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.account-nav button.active,.account-nav button:hover{background:#c8ff0010;border-left-color:var(--lime);color:var(--lime)}
+.account-panel h2,.club-card h2{font:700 24px var(--display);letter-spacing:-.04em;margin:0 0 20px;color:#f0f7f3}
+.account-panel[hidden],#accountApp[hidden],#loginPanel[hidden]{display:none}
+.club-card{background:radial-gradient(ellipse at 90% 10%,#c8ff0015,transparent 40%),linear-gradient(110deg,#10231b,#09120f);margin-bottom:22px;position:relative;overflow:hidden}
+.club-points{font:700 clamp(38px,5vw,56px) var(--display);margin:12px 0;color:var(--lime);letter-spacing:-.05em}
+.muted{color:#a4b9af;line-height:1.7}
+.item-row{padding:16px 0;border-bottom:1px solid #243b30;display:flex;justify-content:space-between;gap:15px;color:#dce7df;font-size:13px}
+.pill{display:inline-block;border:1px solid #52702c;border-radius:2px;padding:6px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.account-panel .field{margin-bottom:12px}
+.account-panel label{color:#dce7df;font-size:12px}
+@media(max-width:800px){.account-shell{width:min(100% - 32px,1240px);padding-top:36px}.login-card{grid-template-columns:1fr;gap:24px;padding:28px 22px}.account-grid{grid-template-columns:1fr}.account-nav{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.account-nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:2px solid transparent}.account-nav button.active,.account-nav button:hover{border-bottom-color:var(--lime)}.account-head{align-items:flex-start;flex-direction:column}.account-head>.pill{align-self:flex-start}}
+@media(max-width:520px){.account-shell{width:calc(100% - 24px)}.login-form-wrap{padding:20px}.account-panel,.club-card{padding:18px}.account-title{font-size:44px}}
+</style></head>
 <body>
-    <div class="announcement">SEU PRIMEIRO PASSO PARA O CONFORTO <strong>• FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
-    <header class="header">
-        <div class="container nav"><a aria-label="Passo, início" class="logo" href="/"><span class="logo-mark"><i
-                        class="fa-solid fa-arrow-right"></i></span> passo<span style="color:#8b9b76">.</span></a>
-            <nav class="nav-links"><a href="/#colecao">Tênis</a><a href="/#beneficios">Por que Passo?</a><a
-                    href="/#historia">Nossa essência</a><a href="/#newsletter">Novidades</a><a href="/minha-conta.html"
-                    aria-current="page">Minha conta</a><a href="/rastreio.html">Rastrear pedido</a></nav>
-            <div class="nav-actions"><a class="icon-btn" href="/#colecao" aria-label="Explorar tênis"><i
-                        class="fa-solid fa-magnifying-glass"></i></a><a class="icon-btn" href="/#favoritos"
-                    aria-label="Favoritos"><i class="fa-regular fa-heart"></i></a><a class="icon-btn"
-                    href="/checkout.html" aria-label="Sacola"><i class="fa-solid fa-bag-shopping"></i></a></div>
-        </div>
-    </header>
-    <main class="account-shell">
-        <div class="account-head">
-            <div>
-                <div class="eyebrow">PASSO LABS / ÁREA EXCLUSIVA</div>
-                <h1 class="account-title">Minha conta<span style="color:#9bad80">.</span></h1>
-                <p class="muted">Seus pedidos, favoritos e benefícios em um só lugar.</p>
-            </div><a class="pill" href="/">← Voltar à loja</a>
-        </div>
-        <section id="loginPanel" class="login-card">
-            <div class="login-intro">
-                <div class="eyebrow">BEM-VINDO À PASSO LABS / MEMBER ACCESS</div>
-                <h2>SEU PRÓXIMO <span>PASSO.</span></h2>
-                <p>Entre para acompanhar seus pedidos, salvar seus favoritos, gerenciar seus endereços e aproveitar os
-                    benefícios exclusivos do PASSO CLUB.</p>
-            </div>
-            <div class="login-form-wrap">
-                <form id="loginForm"><label for="email">E-MAIL DE ACESSO</label><input class="field" id="email"
-                        type="email" required placeholder="voce@email.com"><button class="action" type="submit">Enviar
-                        link de acesso <i class="fa-solid fa-arrow-right"></i></button></form>
-                <p id="loginMessage" class="notice" aria-live="polite"></p>
-            </div>
-        </section>
-        <section id="accountApp" hidden>
-            <div class="club-card">
-                <div class="eyebrow">PROGRAMA DE FIDELIDADE</div>
-                <h2>PASSO CLUB <span class="pill">MEMBRO</span></h2>
-                <div class="club-points"><span id="points">0</span> pts</div>
-                <p class="muted">Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam disponíveis após a
-                    confirmação do pagamento.</p>
-                <p id="clubLevel" class="pill">Nível START</p>
-            </div>
-            <div class="account-grid">
-                <aside class="account-nav"><button class="active" data-tab="orders">Meus pedidos</button><button
-                        data-tab="favorites">Favoritos</button><button data-tab="addresses">Endereços</button><button
-                        data-tab="rewards">PASSO CLUB</button><button id="logout">Sair da conta</button></aside>
-                <div>
-                    <section class="account-panel" id="tab-orders">
-                        <h2>Meus pedidos</h2>
-                        <div id="ordersList" class="muted">Carregando...</div>
-                    </section>
-                    <section class="account-panel" id="tab-favorites" hidden>
-                        <h2>Meus favoritos</h2>
-                        <div id="favoritesList" class="muted">Seus produtos favoritos sincronizados aparecerão aqui.
-                        </div><a class="pill" href="/#produtos">Explorar coleção completa</a>
-                    </section>
-                    <section class="account-panel" id="tab-addresses" hidden>
-                        <h2>Endereços de entrega</h2>
-                        <form id="addressForm"><input class="field" name="label"
-                                placeholder="Identificação: Casa, Trabalho"><input class="field" name="recipient"
-                                required placeholder="Nome de quem recebe"><input class="field" name="cep" required
-                                placeholder="CEP"><input class="field" name="state" required placeholder="UF"><input
-                                class="field" name="city" required placeholder="Cidade"><input class="field"
-                                name="neighborhood" required placeholder="Bairro"><input class="field" name="address"
-                                required placeholder="Rua / Avenida"><input class="field" name="number" required
-                                placeholder="Número"><input class="field" name="complement"
-                                placeholder="Complemento"><label><input type="checkbox" name="is_default"> Definir como
-                                principal</label>
-                            <p><button class="action">Salvar endereço</button></p>
-                        </form>
-                        <div id="addressesList"></div>
-                    </section>
-                    <section class="account-panel" id="tab-rewards" hidden>
-                        <h2>Seu PASSO CLUB</h2>
-                        <p class="muted">Troque pontos por vantagens. Em breve, recompensas e cupons poderão ser
-                            resgatados diretamente aqui.</p>
-                        <div id="pointsHistory"></div>
-                    </section>
-                </div>
-            </div>
-        </section>
-    </main>
-    <script src="assets/js/customer-account.js"></script>
-</body>
-
-</html>
+<div class="announcement">SEU PRIMEIRO PASSO PARA O CONFORTO <strong>• FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
+<header class="header"><div class="container nav"><a aria-label="Passo, início" class="logo" href="/"><span class="logo-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span style="color:#8b9b76">.</span></a><nav class="nav-links"><a href="/#colecao">Tênis</a><a href="/#beneficios">Por que Passo?</a><a href="/#historia">Nossa essência</a><a href="/#newsletter">Novidades</a><a href="/minha-conta.html" aria-current="page">Minha conta</a><a href="/rastreio.html">Rastrear pedido</a></nav><div class="nav-actions"><a class="icon-btn" href="/#colecao" aria-label="Explorar tênis"><i class="fa-solid fa-magnifying-glass"></i></a><a class="icon-btn" href="/#favoritos" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></a><a class="icon-btn" href="/checkout.html" aria-label="Sacola"><i class="fa-solid fa-bag-shopping"></i></a></div></div></header>
+<main class="account-shell">
+<div class="account-head"><div><div class="eyebrow">PASSO LABS / ÁREA EXCLUSIVA</div><h1 class="account-title">Minha conta<span style="color:#9bad80">.</span></h1><p class="muted">Seus pedidos, favoritos e benefícios em um só lugar.</p></div><a class="pill" href="/">← Voltar à loja</a></div>
+<section id="loginPanel" class="login-card"><div class="login-intro"><div class="eyebrow">BEM-VINDO À PASSO LABS / MEMBER ACCESS</div><h2>SEU PRÓXIMO <span>PASSO.</span></h2><p>Entre para acompanhar seus pedidos, salvar seus favoritos, gerenciar seus endereços e aproveitar os benefícios exclusivos do PASSO CLUB.</p></div><div class="login-form-wrap"><form id="loginForm"><label for="email">E-MAIL DE ACESSO</label><input class="field" id="email" type="email" required placeholder="voce@email.com"><button class="action" type="submit">Enviar link de acesso <i class="fa-solid fa-arrow-right"></i></button></form><p id="loginMessage" class="notice" aria-live="polite"></p></div></section>
+<section id="accountApp" hidden><div class="club-card"><div class="eyebrow">PROGRAMA DE FIDELIDADE</div><h2>PASSO CLUB <span class="pill">MEMBRO</span></h2><div class="club-points"><span id="points">0</span> pts</div><p class="muted">Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam disponíveis após a confirmação do pagamento.</p><p id="clubLevel" class="pill">Nível START</p></div>
+<div class="account-grid"><aside class="account-nav"><button class="active" data-tab="orders">Meus pedidos</button><button data-tab="favorites">Favoritos</button><button data-tab="addresses">Endereços</button><button data-tab="rewards">PASSO CLUB</button><button id="logout">Sair da conta</button></aside>
+<div>
+<section class="account-panel" id="tab-orders"><h2>Meus pedidos</h2><div id="ordersList" class="muted">Carregando...</div></section>
+<section class="account-panel" id="tab-favorites" hidden><h2>Meus favoritos</h2><div id="favoritesList" class="muted">Seus produtos favoritos sincronizados aparecerão aqui.</div><a class="pill" href="/#produtos">Explorar coleção completa</a></section>
+<section class="account-panel" id="tab-addresses" hidden><h2>Endereços de entrega</h2><form id="addressForm"><input class="field" name="label" placeholder="Identificação: Casa, Trabalho"><input class="field" name="recipient" required placeholder="Nome de quem recebe"><input class="field" name="cep" required placeholder="CEP"><input class="field" name="state" required placeholder="UF"><input class="field" name="city" required placeholder="Cidade"><input class="field" name="neighborhood" required placeholder="Bairro"><input class="field" name="address" required placeholder="Rua / Avenida"><input class="field" name="number" required placeholder="Número"><input class="field" name="complement" placeholder="Complemento"><label><input type="checkbox" name="is_default"> Definir como principal</label><p><button class="action">Salvar endereço</button></p></form><div id="addressesList"></div></section>
+<section class="account-panel" id="tab-rewards" hidden><h2>Seu PASSO CLUB</h2><p class="muted">Troque pontos por vantagens. Em breve, recompensas e cupons poderão ser resgatados diretamente aqui.</p><div id="pointsHistory"></div></section>
+</div></div></section></main>
+<script src="assets/js/customer-account.js"></script></body></html>
