@@ -5811,3 +5811,91 @@ a:focus-visible {
     white-space: normal
   }
 }
+
+
+/* ==========================================
+   PASSO LABS — INTERAÇÕES PREMIUM
+   ========================================== */
+
+/* ESTRELAS */
+.rating-stars {
+  perspective: 500px;
+}
+
+.rating-stars .rating-star {
+  position: relative;
+  transform-origin: center;
+  transition:
+    transform .22s ease,
+    filter .22s ease,
+    color .22s ease,
+    text-shadow .22s ease;
+  cursor: pointer;
+}
+
+/* Brilho ao passar o mouse */
+@media (hover: hover) and (pointer: fine) {
+  .rating-stars .rating-star:hover {
+    transform: translateY(-4px) scale(1.22) rotate(-5deg);
+    color: #ffd85a;
+    filter: drop-shadow(0 0 5px #ffc928)
+            drop-shadow(0 0 12px #ffb700);
+    text-shadow: 0 0 12px #ffc928;
+  }
+
+  .rating-stars .rating-star:hover ~ .rating-star {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 3px #ffc928);
+  }
+}
+
+/* Estrelas selecionadas */
+.rating-stars .rating-star.active,
+.rating-stars .rating-star.selected,
+.rating-stars .rating-star[aria-pressed="true"] {
+  color: #ffd447;
+  filter: drop-shadow(0 0 4px #e9ae25);
+}
+
+/* TÊNIS FLUTUANDO */
+.viewer-media img {
+  transform-origin: center center;
+  animation: passoTenisFlutuando 4s ease-in-out infinite;
+  will-change: transform, filter;
+  transition: filter .35s ease;
+}
+
+@keyframes passoTenisFlutuando {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+    filter: drop-shadow(0 15px 12px #0005);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+    filter: drop-shadow(0 25px 15px #0007);
+  }
+}
+
+/* Hover do tênis: inclinação mais perceptível */
+@media (hover: hover) and (pointer: fine) {
+  .viewer-media:hover img {
+    animation-play-state: paused;
+    transform: translateY(-13px) rotate(-4deg) scale(1.045);
+    filter: drop-shadow(0 27px 18px #0008);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                filter .4s ease;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .viewer-media img {
+    animation: none;
+    transition: none;
+  }
+
+  .rating-stars .rating-star {
+    transition: none;
+  }
+}
