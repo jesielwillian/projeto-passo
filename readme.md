@@ -359,3 +359,7 @@ Para manter o projeto previsível e fácil de evoluir:
 O formulário de produtos do painel agora permite selecionar uma imagem diretamente do computador (JPG, PNG, WEBP ou AVIF, até 5 MB), com prévia antes de salvar. O arquivo é enviado para o bucket público `products-images` do Supabase Storage e a URL pública é gravada em `products.image_url`.
 
 Para habilitar o recurso no projeto Supabase, execute no SQL Editor o bloco **“Armazenamento público das imagens do catálogo”** que está no final de `supabase/admin-schema.sql` (ou execute o arquivo completo caso ainda não tenha aplicado o schema). O upload exige uma sessão autenticada cujo usuário esteja cadastrado em `public.admin_users`; a leitura das imagens é pública para exibição na loja.
+
+
+### Banco de dados e checkout
+Para habilitar a criação de pedidos, execute `supabase/vercel-production.sql` no SQL Editor do Supabase. Se o projeto já estava instalado antes desta versão, execute também `supabase/ajustes-loja-2026.sql` para adicionar os campos de desconto e metadados dos pedidos. O estoque de cada produto precisa estar cadastrado no painel antes da venda; os registros iniciais são criados com estoque zero por segurança.

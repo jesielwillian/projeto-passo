@@ -308,13 +308,33 @@ app.post('/api/orders', async (req, res) => {
     const nameParts = customer.name.split(/\s+/);
     const firstName = nameParts.shift();
     const lastName = nameParts.join(' ') || firstName;
-    const payloadItems = items.map((item) => ({
-      external_code: `PASSO-${item.id}-${item.colorIndex}-${item.size}`,
-      title: `${item.name} — Tamanho ${item.size}`,
-      description: `Tênis Passo — ${item.category} — tamanho ${item.size} — cor ${item.colorIndex + 1}`,
-      picture_url: BASE_URL.startsWith('https://') ? new URL(item.image, `${BASE_URL}/`).href : undefined,
-      quantity: item.qty, unit_price: money(item.price).toFixed(2),
-    }));
+    // O Checkout Pro exige que a soma dos itens seja idêntica a total_amount.
+    // Distribui o desconto em centavos entre os produtos e divide uma linha em
+    // duas quando necessário, evitando divergência de arredondamento por quantidade.
+    const discountShares = items.map((item) => {
+      const exact = subtotal > 0 ? (discount * item.lineTotal) / subtotal : 0;
+      return { cents: Math.floor(exact), remainder: exact - Math.floor(exact) };
+    });
+    let centsLeft = discount - discountShares.reduce((sum, share) => sum + share.cents, 0);
+    discountShares.map((share, index) => ({ ...share, index }))
+      .sort((a, b) => b.remainder - a.remainder)
+      .slice(0, centsLeft)
+      .forEach(({ index }) => { discountShares[index].cents += 1; });
+
+    const payloadItems = [];
+    items.forEach((item, index) => {
+      const lineTotalAfterDiscount = item.lineTotal - discountShares[index].cents;
+      const baseUnitPrice = Math.floor(lineTotalAfterDiscount / item.qty);
+      const higherPriceQty = lineTotalAfterDiscount - (baseUnitPrice * item.qty);
+      const common = {
+        external_code: `PASSO-${item.id}-${item.colorIndex}-${item.size}`,
+        title: `${item.name} — Tamanho ${item.size}`,
+        description: `Tênis Passo — ${item.category} — tamanho ${item.size} — cor ${item.colorIndex + 1}`,
+        picture_url: BASE_URL.startsWith('https://') ? new URL(item.image, `${BASE_URL}/`).href : undefined,
+      };
+      if (item.qty - higherPriceQty > 0) payloadItems.push({ ...common, quantity: item.qty - higherPriceQty, unit_price: money(baseUnitPrice).toFixed(2) });
+      if (higherPriceQty > 0) payloadItems.push({ ...common, quantity: higherPriceQty, unit_price: money(baseUnitPrice + 1).toFixed(2) });
+    });
     if (shipping > 0) payloadItems.push({ external_code: 'PASSO-FRETE', title: 'Frete', description: 'Entrega do pedido Passo', quantity: 1, unit_price: money(shipping).toFixed(2) });
     const phoneDigits = customer.phone;
     const mpPayload = {
@@ -337,8 +357,16 @@ app.post('/api/orders', async (req, res) => {
     if (!mpResponse.ok || !mpData.checkout_url || !mpData.id) {
       await supabase.from('orders').update({ status: 'error', status_detail: safeString(mpData.message || mpData.cause?.[0]?.description || 'Falha ao criar checkout no Mercado Pago', 200), updated_at: now() }).eq('id', id);
       await releaseStock(id);
-      console.error('Mercado Pago order creation failed:', mpResponse.status, JSON.stringify(mpData).slice(0, 700));
-      return res.status(502).json({ error: 'Não foi possível iniciar o pagamento. Confira as credenciais e a configuração do Mercado Pago.' });
+      const providerDetails = [mpData.message, ...(Array.isArray(mpData.cause) ? mpData.cause.map((cause) => cause?.description || cause?.code) : [])]
+        .filter((value) => typeof value === 'string' && value.trim())
+        .map((value) => safeString(value, 180));
+      console.error('Mercado Pago order creation failed:', mpResponse.status, JSON.stringify({ error: mpData.error, message: mpData.message, cause: mpData.cause }).slice(0, 1200));
+      return res.status(502).json({
+        code: 'MERCADOPAGO_ORDER_FAILED',
+        error: providerDetails.length
+          ? `O Mercado Pago recusou a criação do pagamento: ${[...new Set(providerDetails)].join(' — ')}`
+          : 'Não foi possível iniciar o pagamento. Confira o Access Token e as configurações da aplicação no Mercado Pago.',
+      });
     }
     orderStage = 'salvar retorno do Mercado Pago no Supabase';
     const { error: updateError } = await supabase.from('orders').update({ mp_order_id: String(mpData.id), payment_reference: String(mpData.id), checkout_url: String(mpData.checkout_url), status: normalizeStatus(mpData), status_detail: safeString(mpData.status_detail || '', 120), updated_at: now() }).eq('id', id);
@@ -350,8 +378,20 @@ app.post('/api/orders', async (req, res) => {
       try { await releaseStock(reservedOrderId); } catch (releaseError) { console.error('Stock release error:', releaseError.message); }
       await supabase.from('orders').update({ status: 'error', status_detail: 'Falha ao preparar o pagamento.', updated_at: now() }).eq('id', reservedOrderId);
     }
+    const message = String(error?.message || '');
+    const schemaOutdated = error?.code === '42703' || error?.code === 'PGRST204' || /column .* does not exist|could not find the .* column/i.test(message);
+    const missingStockRpc = error?.code === 'PGRST202' || /function .*reserve_product_stock.* does not exist|could not find the function.*reserve_product_stock/i.test(message);
     const statusCode = error.status || (error.code ? 500 : 400);
-    return res.status(statusCode).json({ error: error.status ? 'O serviço de pagamento está indisponível no momento.' : error.code ? 'Não foi possível registrar o pedido. Tente novamente.' : error.message || 'Não foi possível criar o pedido.' });
+    const publicMessage = schemaOutdated
+      ? 'O banco está com a estrutura antiga. Execute o arquivo supabase/ajustes-loja-2026.sql no SQL Editor do Supabase e tente novamente.'
+      : missingStockRpc
+        ? 'A função de estoque não está instalada. Execute o arquivo supabase/vercel-production.sql no SQL Editor do Supabase.'
+        : error.status
+          ? 'O serviço de pagamento está indisponível no momento. Tente novamente em instantes.'
+          : error.code
+            ? 'Não foi possível registrar o pedido no banco de dados. Verifique as migrações do Supabase.'
+            : error.message || 'Não foi possível criar o pedido.';
+    return res.status(statusCode).json({ error: publicMessage });
   }
 });
 

@@ -30,6 +30,8 @@ create table if not exists public.orders (
   customer_email text generated always as (nullif(customer->>'email','')) stored,
   items jsonb not null default '[]'::jsonb,
   subtotal_cents integer not null default 0 check (subtotal_cents >= 0),
+  discount_cents integer not null default 0 check (discount_cents >= 0),
+  coupon_code text,
   shipping_cents integer not null default 0 check (shipping_cents >= 0),
   total_cents integer not null default 0 check (total_cents >= 0),
   status text not null default 'pending',
@@ -52,6 +54,8 @@ alter table public.orders add column if not exists mp_order_id text;
 alter table public.orders add column if not exists checkout_url text;
 alter table public.orders add column if not exists payment_provider text;
 alter table public.orders add column if not exists payment_reference text;
+alter table public.orders add column if not exists discount_cents integer not null default 0 check (discount_cents >= 0);
+alter table public.orders add column if not exists coupon_code text;
 
 -- O servidor e o painel usam estes estados.
 alter table public.orders drop constraint if exists orders_status_check;
