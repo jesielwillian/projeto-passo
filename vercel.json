@@ -29,6 +29,14 @@
     {
       "source": "/home.html",
       "destination": "/index.html"
+    },
+    {
+      "source": "/entregador",
+      "destination": "/entregador/index.html"
+    },
+    {
+      "source": "/entregador/",
+      "destination": "/entregador/index.html"
     }
   ]
 }

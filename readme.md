@@ -363,3 +363,8 @@ Para habilitar o recurso no projeto Supabase, execute no SQL Editor o bloco **�
 
 ### Banco de dados e checkout
 Para habilitar a criação de pedidos, execute `supabase/vercel-production.sql` no SQL Editor do Supabase. Se o projeto já estava instalado antes desta versão, execute também `supabase/ajustes-loja-2026.sql` para adicionar os campos de desconto e metadados dos pedidos. O estoque de cada produto precisa estar cadastrado no painel antes da venda; os registros iniciais são criados com estoque zero por segurança.
+
+
+### Rastreamento por código curto
+
+A migração `supabase/delivery-drivers-live-gps.sql` instala também a função `lookup_order_id_by_short_code`, utilizada por `GET /api/order-status/:id` para resolver o código público de 8 caracteres. Se a API responder 503 informando que a função não existe, execute novamente a migração atualizada no SQL Editor do Supabase e aguarde o reload do schema.

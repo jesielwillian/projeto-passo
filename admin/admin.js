@@ -4,8 +4,8 @@
   const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0));
   const date = (value) => value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value)) : '—';
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const statusLabel = (s) => ({ pending:'Pendente', paid:'Pago', processing:'Em preparação', shipped:'Enviado', delivered:'Entregue', cancelled:'Cancelado', creating:'Criando', approved:'Pago', rejected:'Recusado' }[s] || s || '—');
-  let sb, products = [], orders = [], messages = [], selectedMessageId = null, currentView = 'overview';
+  const statusLabel = (s) => ({ pending:'Pendente', paid:'Pago', processing:'Em preparação', shipped:'Enviado', delivered:'Entregue', cancelled:'Cancelado', creating:'Criando', approved:'Aprovado', aprovedd:'Aprovado', aproved:'Aprovado', rejected:'Recusado' }[s] || s || '—');
+  let sb, products = [], orders = [], messages = [], drivers = [], selectedMessageId = null, currentView = 'overview';
   const loginScreen = $('loginScreen'), app = $('app');
   function showLogin() { loginScreen.hidden = false; app.hidden = true; $('loginForm').hidden = false; $('recoveryForm').hidden = true; }
   function showRecovery() { loginScreen.hidden = false; app.hidden = true; $('loginForm').hidden = true; $('recoveryForm').hidden = false; }
@@ -104,6 +104,7 @@
     else orders = o.data || [];
     if (m.error) { console.warn('Mensagens ainda não configuradas:', m.error.message); messages = []; } else messages = m.data || [];
     renderProducts(); renderOrders(); renderMessages(); renderOverview();
+    await loadDrivers();
     return [p.error, o.error, m.error].filter(Boolean);
   }
   function renderOverview() {
@@ -154,9 +155,37 @@
   }
   function renderOrders() {
     const q = $('orderSearch')?.value?.trim().toLowerCase() || '', filter = $('orderFilter')?.value || 'all';
-    const rows = orders.filter(o => { const customer = typeof o.customer === 'object' ? (o.customer.name || o.customer.email || '') : (o.customer_name || o.customer_email || ''); const matches = `${o.id} ${o.order_number || ''} ${customer}`.toLowerCase().includes(q); return matches && (filter === 'all' ? !o.archived_at && !o.deleted_at : filter === 'archived' ? !!o.archived_at && !o.deleted_at : filter === 'deleted' ? !!o.deleted_at : !o.archived_at && !o.deleted_at && o.status === filter); });
-    $('ordersTable').innerHTML = rows.map(o => { const customer = typeof o.customer === 'object' ? (o.customer.name || o.customer.email || 'Cliente') : (o.customer_name || o.customer_email || 'Cliente'); const amount = o.total_cents != null ? Number(o.total_cents)/100 : Number(o.total||0); return `<tr><td><strong>#${escapeHtml(String(o.order_number || o.id).slice(0,12))}</strong></td><td>${date(o.created_at)}</td><td>${escapeHtml(customer)}</td><td>${money(amount)}</td><td><span class="badge ${escapeHtml(o.status)}">${escapeHtml(statusLabel(o.status))}</span></td><td><select class="status-select" data-status="${escapeHtml(o.id)}"><option value="pending" ${o.status==='pending'?'selected':''}>Pendente</option><option value="paid" ${['paid','approved'].includes(o.status)?'selected':''}>Pago</option><option value="processing" ${o.status==='processing'?'selected':''}>Em preparação</option><option value="shipped" ${o.status==='shipped'?'selected':''}>Enviado</option><option value="delivered" ${o.status==='delivered'?'selected':''}>Entregue</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelado</option></select></td><td class="order-actions">${!o.archived_at && !o.deleted_at ? `<button type="button" class="text-button" data-archive-order="${escapeHtml(o.id)}">Arquivar</button>` : ''}${!o.deleted_at ? `<button type="button" class="text-button danger-text" data-delete-order="${escapeHtml(o.id)}">Excluir</button>` : '<span class="badge inactive">Ocultado</span>'}</td></tr>`; }).join('') || `<tr><td colspan="7" class="empty">Nenhum pedido encontrado. Os pedidos aparecerão aqui quando a loja receber compras.</td></tr>`;
+    const rows = orders.filter(o => { const customer = typeof o.customer === 'object' ? (o.customer.name || o.customer.email || '') : (o.customer_name || o.customer_email || ''); const matches = `${o.id} ${o.order_number || ''} ${o.tracking_code || ''} ${customer}`.toLowerCase().includes(q); return matches && (filter === 'all' ? !o.archived_at && !o.deleted_at : filter === 'archived' ? !!o.archived_at && !o.deleted_at : filter === 'deleted' ? !!o.deleted_at : !o.archived_at && !o.deleted_at && o.status === filter); });
+    $('ordersTable').innerHTML = rows.map(o => {
+      const customer = typeof o.customer === 'object' ? (o.customer.name || o.customer.email || 'Cliente') : (o.customer_name || o.customer_email || 'Cliente');
+      const amount = o.total_cents != null ? Number(o.total_cents)/100 : Number(o.total||0);
+      const driverOptions = `<option value="">Sem entregador</option>` + drivers.filter(d=>d.active).map(d=>`<option value="${escapeHtml(d.user_id)}" ${o.assigned_driver_id===d.user_id?'selected':''}>${escapeHtml(d.display_name)}</option>`).join('');
+      const code = o.tracking_code || String(o.id).replace(/-/g,'').slice(0,8).toUpperCase();
+      return `<tr><td><strong>#${escapeHtml(String(o.order_number || code).slice(0,12))}</strong><small class="order-code-hint">Rastreio: ${escapeHtml(code)}</small></td><td>${date(o.created_at)}</td><td>${escapeHtml(customer)}</td><td>${money(amount)}</td><td><span class="badge ${escapeHtml(o.status)}">${escapeHtml(statusLabel(o.status))}</span></td><td><select class="status-select" data-status="${escapeHtml(o.id)}"><option value="pending" ${o.status==='pending'?'selected':''}>Pendente</option><option value="paid" ${['paid','approved'].includes(o.status)?'selected':''}>Pago</option><option value="processing" ${o.status==='processing'?'selected':''}>Em preparação</option><option value="shipped" ${o.status==='shipped'?'selected':''}>Saiu para entrega</option><option value="delivered" ${o.status==='delivered'?'selected':''}>Entregue</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelado</option></select></td><td><select class="driver-select" data-driver-order="${escapeHtml(o.id)}" aria-label="Entregador do pedido">${driverOptions}</select>${o.status==='shipped'?`<small class="express-state">${o.tracking_sharing_active?'GPS compartilhado':'Aguardando GPS do entregador'}</small>`:''}<a class="express-preview-link" href="/rastreio.html?codigo=${encodeURIComponent(code)}" target="_blank" rel="noopener">Abrir rastreio ↗</a></td><td class="order-actions">${!o.archived_at && !o.deleted_at ? `<button type="button" class="text-button" data-archive-order="${escapeHtml(o.id)}">Arquivar</button>` : ''}${!o.deleted_at ? `<button type="button" class="text-button danger-text" data-delete-order="${escapeHtml(o.id)}">Excluir</button>` : '<span class="badge inactive">Ocultado</span>'}</td></tr>`;
+    }).join('') || `<tr><td colspan="8" class="empty">Nenhum pedido encontrado. Os pedidos aparecerão aqui quando a loja receber compras.</td></tr>`;
   }
+  async function adminApi(path, options={}) {
+    const { data: { session } } = await sb.auth.getSession();
+    const response = await fetch(path, { ...options, headers: { 'Content-Type':'application/json', Authorization:`Bearer ${session?.access_token || ''}`, ...(options.headers||{}) }, cache:'no-store' });
+    const payload = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(payload.error || 'Não foi possível concluir a operação.');
+    return payload;
+  }
+  async function loadDrivers() {
+    try { const result = await adminApi('/api/admin/drivers'); drivers = result.drivers || []; }
+    catch (error) { drivers = []; console.warn('Equipe de entregadores:', error.message); }
+    renderOrders(); renderDrivers();
+  }
+  function renderDrivers() {
+    const table = $('driversTable'); if (!table) return;
+    table.innerHTML = drivers.map(d=>`<tr><td><strong>${escapeHtml(d.display_name)}</strong></td><td>${escapeHtml(d.email)}</td><td>${escapeHtml(d.phone||'—')}</td><td><span class="badge ${d.active?'approved':'inactive'}">${d.active?'Ativo':'Inativo'}</span></td><td><button class="text-button ${d.active?'danger-text':''}" data-toggle-driver="${escapeHtml(d.user_id)}" data-active="${d.active?'false':'true'}">${d.active?'Desativar':'Ativar'}</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nenhum entregador cadastrado. Crie o primeiro acesso acima.</td></tr>';
+  }
+  async function createDriver(event) {
+    event.preventDefault(); const button=$('createDriverButton'), msg=$('driverFormMessage'); msg.textContent=''; button.disabled=true;
+    try { await adminApi('/api/admin/drivers',{method:'POST',body:JSON.stringify({displayName:$('driverNameInput').value.trim(),email:$('driverEmailInput').value.trim(),phone:$('driverPhoneInput').value,password:$('driverPasswordInput').value})}); $('driverCreateForm').reset(); msg.textContent='Acesso criado. O entregador já pode entrar no portal.'; showToast('success','Entregador cadastrado','Envie o endereço /entregador/ e os dados de acesso ao profissional.'); await loadDrivers(); }
+    catch(error){msg.textContent=error.message;showToast('error','Não foi possível cadastrar',error.message)} finally {button.disabled=false;}
+  }
+  async function toggleDriver(userId,active) { try { await adminApi(`/api/admin/drivers/${encodeURIComponent(userId)}`,{method:'PATCH',body:JSON.stringify({active})}); await loadDrivers(); showToast('success','Cadastro atualizado',active?'Acesso do entregador ativado.':'Acesso do entregador desativado.'); } catch(error){showToast('error','Falha ao atualizar entregador',error.message)} }
   let selectedProductImage = null;
   let imagePreviewObjectUrl = null;
   function setImagePreview(url = '') {
@@ -226,7 +255,44 @@
     }
   }
   async function deleteProduct(id) { if (!confirm('Excluir este produto?')) return; const { error } = await sb.from('products').delete().eq('id', id); if (error) alert(error.message); else await loadAll(); }
-  async function updateOrder(id, status) { const { error } = await sb.from('orders').update({ status, updated_at: new Date().toISOString() }).eq('id', id); if (error) { alert('Não foi possível atualizar o pedido: ' + error.message); await loadAll(); } else await loadAll(); }
+  async function updateOrder(id, status) {
+    const order = orders.find(item => String(item.id) === String(id));
+    if (status === 'shipped' && !order?.assigned_driver_id) { showToast('error','Escolha um entregador primeiro','Atribua um entregador ao pedido antes de marcar como enviado.'); await loadAll(); return; }
+    if (status === 'shipped' && ['pending','creating','error','cancelled','rejected'].includes(order?.status)) { showToast('error','Pedido ainda não liberado','Confirme o pagamento e deixe o pedido em preparação antes de enviá-lo.'); await loadAll(); return; }
+    const now = new Date().toISOString();
+    const payload = { status, updated_at: now };
+    if (status === 'shipped') { payload.shipped_at = order?.shipped_at || now; payload.tracking_code = order?.tracking_code || String(order.id).replace(/-/g,'').slice(0,8).toUpperCase(); payload.tracking_sharing_active = false; payload.tracking_simulation_enabled = false; payload.tracking_lat = null; payload.tracking_lng = null; payload.tracking_location = null; payload.tracking_updated_at = null; payload.tracking_accuracy = null; payload.tracking_heading = null; payload.tracking_speed = null; }
+    if (status === 'delivered') { payload.delivered_at = now; payload.tracking_sharing_active = false; }
+    if (['cancelled','rejected'].includes(status)) { payload.tracking_sharing_active = false; payload.tracking_simulation_enabled = false; payload.tracking_lat = null; payload.tracking_lng = null; payload.tracking_location = null; payload.tracking_updated_at = null; payload.tracking_accuracy = null; payload.tracking_heading = null; payload.tracking_speed = null; }
+    const { error } = await sb.from('orders').update(payload).eq('id', id);
+    if (error) { showToast('error', 'Não foi possível atualizar o pedido', error.message); await loadAll(); }
+    else { showToast('success', 'Status atualizado', status==='shipped'?'Pedido enviado. O entregador já pode ativar o GPS no portal.':`Pedido atualizado para ${statusLabel(status)}.`); await loadAll(); }
+  }
+  async function assignDriver(orderId, driverId) {
+    const { error } = await sb.from('orders').update({ assigned_driver_id: driverId || null, tracking_sharing_active: false, tracking_lat:null, tracking_lng:null, tracking_location:null, tracking_updated_at:null, tracking_accuracy:null, tracking_heading:null, tracking_speed:null, updated_at:new Date().toISOString() }).eq('id',orderId);
+    if(error){showToast('error','Não foi possível atribuir o entregador',error.message);await loadAll();return;}
+    showToast('success','Entregador atribuído',driverId?'O pedido foi vinculado ao entregador selecionado.':'A atribuição do entregador foi removida.');await loadAll();
+  }
+  async function toggleExpressTracking(id) {
+    const order = orders.find(item => String(item.id) === String(id));
+    if (!order) return;
+    const active = Boolean(order.tracking_simulation_enabled);
+    if (!active && ['pending','creating','error','cancelled','rejected'].includes(order.status)) {
+      showToast('error', 'Entrega não iniciada', 'Confirme o pagamento do pedido antes de ativar a PASSO EXPRESS.');
+      return;
+    }
+    const now = new Date().toISOString();
+    const payload = active
+      ? { tracking_simulation_enabled: false, tracking_simulation_started_at: null, updated_at: now }
+      : { tracking_simulation_enabled: true, tracking_simulation_started_at: now, status: 'shipped', shipped_at: order.shipped_at || now, tracking_code: order.tracking_code || String(order.id).replace(/-/g, '').slice(0, 8).toUpperCase(), updated_at: now };
+    const { error } = await sb.from('orders').update(payload).eq('id', id);
+    if (error) {
+      showToast('error', 'Não foi possível atualizar a PASSO EXPRESS', `${error.message}. Execute supabase/passo-express-tracking.sql no Supabase e tente novamente.`);
+      return;
+    }
+    showToast('success', active ? 'PASSO EXPRESS pausada' : 'PASSO EXPRESS ativada', active ? 'O marcador deixou de se movimentar para este pedido.' : 'O cliente já pode acompanhar a rota demonstrativa usando o código do pedido.');
+    await loadAll();
+  }
   async function archiveOrder(id) {
     if (!confirm('Arquivar este pedido? Ele sairá da lista ativa, mas continuará salvo no banco.')) return;
     const { error } = await sb.from('orders').update({ archived_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', id);
@@ -239,7 +305,8 @@
     if (error) { showToast('error', 'Não foi possível excluir', error.message); return; }
     showToast('success', 'Pedido ocultado', 'O registro financeiro foi preservado.'); await loadAll();
   }
-  function setView(view) { currentView = view; document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `${view}View`)); const names = { overview:'Visão geral', products:'Produtos', messages:'Mensagens', orders:'Pedidos' }; $('pageTitle').textContent = names[view]; }
+  function setView(view) { currentView = view; document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `${view}View`)); const names = { overview:'Visão geral', products:'Produtos', messages:'Mensagens', orders:'Pedidos', drivers:'Entregadores' }; $('pageTitle').textContent = names[view]; }
+  $('driverCreateForm')?.addEventListener('submit', createDriver);
   $('loginForm').addEventListener('submit', async e => {
     e.preventDefault(); message('loginError', ''); if (!sb) return;
     const button = $('loginSubmit'); button.disabled = true; button.textContent = 'Verificando acesso...';
@@ -285,8 +352,8 @@
     finally { button.disabled = false; }
   });
   $('logoutBtn').addEventListener('click', () => sb?.auth.signOut()); $('refreshBtn').addEventListener('click', async () => { const b = $('refreshBtn'); b.classList.add('is-loading'); try { const errors = await loadAll(); if (errors.length) throw new Error(errors.map(error => error.message).join(' · ')); showToast('success', 'Dados atualizados', 'As informações foram recarregadas do Supabase.'); } catch (error) { showToast('error', 'Falha ao atualizar', error.message || 'Tente novamente.'); } finally { b.classList.remove('is-loading'); } }); $('newProduct').addEventListener('click', () => openProduct()); $('saveProduct').addEventListener('click', saveProduct); $('chooseProductImage').addEventListener('click', () => $('pImageFile').click()); $('imagePicker').addEventListener('click', e => { if (!e.target.closest('button')) $('pImageFile').click(); }); $('pImageFile').addEventListener('change', () => { const file = $('pImageFile').files?.[0]; if (!file) return; if (!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 5 * 1024 * 1024) { $('pImageFile').value = ''; message('productError', 'Escolha uma imagem JPG, PNG, WEBP ou AVIF de até 5 MB.'); return; } selectedProductImage = file; if (imagePreviewObjectUrl) URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = URL.createObjectURL(file); setImagePreview(imagePreviewObjectUrl); }); $('removeProductImage').addEventListener('click', () => { selectedProductImage = null; $('pImageFile').value = ''; $('pImage').value = ''; if (imagePreviewObjectUrl) { URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = null; } setImagePreview(''); }); $('productSearch').addEventListener('input', renderProducts); $('orderSearch').addEventListener('input', renderOrders); $('orderFilter').addEventListener('change', renderOrders); $('messageSearch').addEventListener('input', renderMessages); $('messageFilter').addEventListener('change', renderMessages);
-  document.addEventListener('click', e => { const nav = e.target.closest('[data-view]'); if (nav) setView(nav.dataset.view); const goto = e.target.closest('[data-goto]'); if (goto) setView(goto.dataset.goto); const edit = e.target.closest('[data-edit]'); if (edit) openProduct(products.find(p => String(p.id) === edit.dataset.edit)); const del = e.target.closest('[data-delete]'); if (del) deleteProduct(del.dataset.delete); const archive = e.target.closest('[data-archive-order]'); if (archive) archiveOrder(archive.dataset.archiveOrder); const deleteOrder = e.target.closest('[data-delete-order]'); if (deleteOrder) softDeleteOrder(deleteOrder.dataset.deleteOrder); const msg = e.target.closest('[data-message]'); if (msg) openMessage(msg.dataset.message); const mark = e.target.closest('[data-mark-replied]'); if (mark) toggleReplied(mark.dataset.markReplied); });
-  document.addEventListener('change', e => { const select = e.target.closest('[data-status]'); if (select) updateOrder(select.dataset.status, select.value); });
+  document.addEventListener('click', e => { const nav = e.target.closest('[data-view]'); if (nav) setView(nav.dataset.view); const goto = e.target.closest('[data-goto]'); if (goto) setView(goto.dataset.goto); const edit = e.target.closest('[data-edit]'); if (edit) openProduct(products.find(p => String(p.id) === edit.dataset.edit)); const del = e.target.closest('[data-delete]'); if (del) deleteProduct(del.dataset.delete); const archive = e.target.closest('[data-archive-order]'); if (archive) archiveOrder(archive.dataset.archiveOrder); const deleteOrder = e.target.closest('[data-delete-order]'); if (deleteOrder) softDeleteOrder(deleteOrder.dataset.deleteOrder); const express = e.target.closest('[data-express-order]'); if (express) toggleExpressTracking(express.dataset.expressOrder); const driverToggle=e.target.closest('[data-toggle-driver]'); if(driverToggle) toggleDriver(driverToggle.dataset.toggleDriver,driverToggle.dataset.active==='true'); const msg = e.target.closest('[data-message]'); if (msg) openMessage(msg.dataset.message); const mark = e.target.closest('[data-mark-replied]'); if (mark) toggleReplied(mark.dataset.markReplied); });
+  document.addEventListener('change', e => { const select = e.target.closest('[data-status]'); if (select) updateOrder(select.dataset.status, select.value); const driverSelect=e.target.closest('[data-driver-order]'); if(driverSelect) assignDriver(driverSelect.dataset.driverOrder,driverSelect.value); });
   document.addEventListener('click', e => {
     const stockStep = e.target.closest('[data-stock-step]');
     const priceStep = e.target.closest('[data-price-step]');

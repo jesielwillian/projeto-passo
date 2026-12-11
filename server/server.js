@@ -58,6 +58,8 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, contentS
 app.use(express.json({ limit: '32kb', type: 'application/json' }));
 app.use('/api/orders', rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: true, legacyHeaders: false }));
 app.use('/api/order-status', rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }));
+app.use('/api/driver', rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: true, legacyHeaders: false }));
+app.use('/api/admin/drivers', rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 
 const now = () => new Date().toISOString();
 const money = (cents) => Number((cents / 100).toFixed(2));
@@ -154,7 +156,7 @@ async function releaseStock(orderId) {
   if (error) throw error;
 }
 async function findOrder(id) {
-  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at').eq('id', id).maybeSingle();
+  const { data, error } = await supabase.from('orders').select('id,order_number,status,status_detail,subtotal_cents,discount_cents,coupon_code,shipping_cents,total_cents,mp_order_id,checkout_url,created_at,tracking_code,tracking_url,shipped_at,delivered_at,tracking_lat,tracking_lng,tracking_location,tracking_updated_at,tracking_simulation_enabled,tracking_simulation_started_at,assigned_driver_id,tracking_sharing_active,tracking_accuracy,tracking_heading,tracking_speed').eq('id', id).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -179,6 +181,137 @@ async function customerFromRequest(req, res) {
   if (error || !data?.user?.email) { res.status(401).json({ error: 'Sessão inválida. Entre novamente.' }); return null; }
   return { id: data.user.id, email: String(data.user.email).toLowerCase() };
 }
+
+// Autorização específica para entregadores. O service role nunca é enviado ao navegador.
+async function driverFromRequest(req, res) {
+  const user = await customerFromRequest(req, res);
+  if (!user) return null;
+  const { data, error } = await supabase.from('delivery_drivers')
+    .select('user_id,display_name,email,phone,active').eq('user_id', user.id).eq('active', true).maybeSingle();
+  if (error) { console.error('Driver profile lookup:', error.message); res.status(503).json({ error: 'Não foi possível validar o perfil de entregador. Verifique a migração PASSO LABS.' }); return null; }
+  if (!data) { res.status(403).json({ error: 'Esta conta não possui acesso de entregador ativo. Peça à loja para liberar seu cadastro.' }); return null; }
+  return { ...user, driver: data };
+}
+async function adminFromRequest(req, res) {
+  const user = await customerFromRequest(req, res);
+  if (!user) return null;
+  const { data, error } = await supabase.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
+  if (error || !data) { res.status(403).json({ error: 'Acesso restrito ao administrador da loja.' }); return null; }
+  return user;
+}
+async function driverOrderForUser(orderId, driverId) {
+  if (!isUuid(orderId)) return null;
+  const { data, error } = await supabase.from('orders')
+    .select('id,status,assigned_driver_id,tracking_code,tracking_sharing_active')
+    .eq('id', orderId).eq('assigned_driver_id', driverId).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+app.get('/api/admin/drivers', async (req, res) => {
+  if (!await adminFromRequest(req, res)) return;
+  const { data, error } = await supabase.from('delivery_drivers')
+    .select('user_id,display_name,email,phone,active,created_at').order('created_at', { ascending: false });
+  if (error) { console.error('Admin drivers list:', error.message); return res.status(500).json({ error: 'Não foi possível carregar os entregadores.' }); }
+  res.set('Cache-Control', 'no-store').json({ drivers: data || [] });
+});
+app.post('/api/admin/drivers', async (req, res) => {
+  if (!await adminFromRequest(req, res)) return;
+  const email = safeString(req.body?.email, 180).toLowerCase();
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  const displayName = safeString(req.body?.displayName, 120);
+  const phone = String(req.body?.phone || '').replace(/\D/g, '').slice(0, 11);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8 || displayName.length < 2) {
+    return res.status(400).json({ error: 'Informe nome, e-mail válido e senha com pelo menos 8 caracteres.' });
+  }
+  try {
+    const { data: created, error: createError } = await supabase.auth.admin.createUser({
+      email, password, email_confirm: true,
+      user_metadata: { full_name: displayName, role: 'delivery_driver' }
+    });
+    if (createError) throw createError;
+    const { data, error } = await supabase.from('delivery_drivers').insert({
+      user_id: created.user.id, display_name: displayName, email, phone, active: true
+    }).select('user_id,display_name,email,phone,active,created_at').single();
+    if (error) {
+      await supabase.auth.admin.deleteUser(created.user.id).catch(() => {});
+      throw error;
+    }
+    return res.status(201).json({ driver: data });
+  } catch (error) {
+    console.error('Create delivery driver:', { message: error.message, code: error.code });
+    const duplicate = /already|registered|exists/i.test(error.message || '');
+    return res.status(duplicate ? 409 : 500).json({ error: duplicate ? 'Este e-mail já possui uma conta no Supabase.' : 'Não foi possível criar o acesso do entregador. Verifique os logs da Vercel.' });
+  }
+});
+app.patch('/api/admin/drivers/:id', async (req, res) => {
+  if (!await adminFromRequest(req, res)) return;
+  if (!isUuid(req.params.id)) return res.status(400).json({ error: 'Identificador de entregador inválido.' });
+  const active = Boolean(req.body?.active);
+  const { error } = await supabase.from('delivery_drivers').update({ active }).eq('user_id', req.params.id);
+  if (error) { console.error('Update driver:', error.message); return res.status(500).json({ error: 'Não foi possível atualizar o entregador.' }); }
+  res.json({ success: true, active });
+});
+app.get('/api/driver/orders', async (req, res) => {
+  const user = await driverFromRequest(req, res); if (!user) return;
+  const { data, error } = await supabase.from('orders')
+    .select('id,order_number,status,customer,items,total_cents,tracking_code,shipped_at,tracking_lat,tracking_lng,tracking_updated_at,tracking_sharing_active,tracking_accuracy')
+    .eq('assigned_driver_id', user.id).in('status', ['shipped','delivered'])
+    .order('shipped_at', { ascending: false }).limit(30);
+  if (error) { console.error('Driver orders:', error.message); return res.status(500).json({ error: 'Não foi possível carregar suas entregas.' }); }
+  const orders = (data || []).map(o => ({
+    id: o.id, code: o.tracking_code || String(o.id).replace(/-/g,'').slice(0,8).toUpperCase(),
+    status: o.status, customerName: o.customer?.name || 'Cliente',
+    city: o.customer?.city || '', state: o.customer?.state || '', phone: o.customer?.phone || '',
+    deliveryAddress: { address: o.customer?.address || '', number: o.customer?.number || '', complement: o.customer?.complement || '', neighborhood: o.customer?.neighborhood || '', cep: o.customer?.cep || '', city: o.customer?.city || '', state: o.customer?.state || '' },
+    itemCount: Array.isArray(o.items) ? o.items.reduce((n, item) => n + Number(item.qty || 1), 0) : 0,
+    shippedAt: o.shipped_at, trackingSharingActive: Boolean(o.tracking_sharing_active),
+    trackingUpdatedAt: o.tracking_updated_at, hasLocation: o.tracking_lat != null && o.tracking_lng != null
+  }));
+  res.set('Cache-Control','no-store').json({ driver: user.driver, orders });
+});
+app.post('/api/driver/location', async (req, res) => {
+  const user = await driverFromRequest(req, res); if (!user) return;
+  const { orderId } = req.body || {};
+  const lat = Number(req.body?.lat), lng = Number(req.body?.lng);
+  const accuracy = Number(req.body?.accuracy), heading = req.body?.heading == null ? null : Number(req.body.heading);
+  const speed = req.body?.speed == null ? null : Number(req.body.speed);
+  if (!isUuid(orderId) || !Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return res.status(400).json({ error: 'Localização inválida. Tente atualizar o GPS.' });
+  try {
+    const order = await driverOrderForUser(orderId, user.id);
+    if (!order || order.status !== 'shipped') return res.status(403).json({ error: 'Este pedido não está atribuído a você ou não está em rota.' });
+    const payload = { tracking_lat: lat, tracking_lng: lng, tracking_location: 'GPS do entregador', tracking_updated_at: now(), tracking_sharing_active: true,
+      tracking_accuracy: Number.isFinite(accuracy) ? Math.max(0, Math.min(accuracy, 10000)) : null,
+      tracking_heading: Number.isFinite(heading) ? heading : null,
+      tracking_speed: Number.isFinite(speed) ? Math.max(0, speed) : null,
+      tracking_simulation_enabled: false, updated_at: now() };
+    const { error } = await supabase.from('orders').update(payload).eq('id', orderId).eq('assigned_driver_id', user.id);
+    if (error) throw error;
+    res.set('Cache-Control','no-store').json({ success: true, updatedAt: payload.tracking_updated_at });
+  } catch (error) { console.error('Driver GPS update:', error.message); res.status(500).json({ error: 'Não foi possível enviar a localização. Verifique a conexão e tente novamente.' }); }
+});
+app.post('/api/driver/location/stop', async (req, res) => {
+  const user = await driverFromRequest(req, res); if (!user) return;
+  const orderId = String(req.body?.orderId || '');
+  try {
+    const order = await driverOrderForUser(orderId, user.id);
+    if (!order) return res.status(403).json({ error: 'Pedido não atribuído a esta conta.' });
+    const { error } = await supabase.from('orders').update({ tracking_sharing_active: false, updated_at: now() }).eq('id', orderId).eq('assigned_driver_id', user.id);
+    if (error) throw error;
+    res.json({ success: true });
+  } catch (error) { console.error('Stop driver GPS:', error.message); res.status(500).json({ error: 'Não foi possível pausar o compartilhamento.' }); }
+});
+app.post('/api/driver/complete', async (req, res) => {
+  const user = await driverFromRequest(req, res); if (!user) return;
+  const orderId = String(req.body?.orderId || '');
+  try {
+    const order = await driverOrderForUser(orderId, user.id);
+    if (!order || order.status !== 'shipped') return res.status(403).json({ error: 'Pedido não atribuído ou fora de rota.' });
+    const { error } = await supabase.from('orders').update({ status: 'delivered', delivered_at: now(), tracking_sharing_active: false, updated_at: now() }).eq('id', orderId).eq('assigned_driver_id', user.id);
+    if (error) throw error;
+    res.json({ success: true });
+  } catch (error) { console.error('Driver complete delivery:', error.message); res.status(500).json({ error: 'Não foi possível concluir a entrega.' }); }
+});
 app.get('/api/public-config', (_req, res) => {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return res.status(503).json({ error: 'Configure SUPABASE_ANON_KEY na Vercel para ativar a conta do cliente.' });
   res.set('Cache-Control', 'public, max-age=300').json({ supabaseUrl: SUPABASE_URL, supabaseAnonKey: SUPABASE_ANON_KEY });
@@ -408,6 +541,7 @@ app.post('/api/orders', async (req, res) => {
 });
 
 app.get('/api/order-status/:id', async (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
   if (!supabase) return res.status(503).json({ error: 'Banco de dados não configurado.' });
   const identifier = String(req.params.id || '').trim();
   if (!isUuid(identifier) && !/^[a-f0-9]{8}$/i.test(identifier)) {
@@ -422,8 +556,22 @@ app.get('/api/order-status/:id', async (req, res) => {
       try { const status = await updateOrderStatus(row.id, await fetchMpOrder(row.mp_order_id)); if (['rejected','cancelled'].includes(status)) await releaseStock(row.id); row = await findOrder(row.id); }
       catch (error) { console.warn('Order status refresh:', error.message); }
     }
-    return res.json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, discount: Number(row.discount_cents || 0) / 100, couponCode: row.coupon_code || null, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at });
-  } catch (error) { console.error('Order status error:', error.message); return res.status(500).json({ error: 'Não foi possível consultar o pedido agora.' }); }
+    const hasGps = row.tracking_lat != null && row.tracking_lng != null && Number.isFinite(Number(row.tracking_lat)) && Number.isFinite(Number(row.tracking_lng));
+    const trackingPosition = hasGps ? { lat: Number(row.tracking_lat), lng: Number(row.tracking_lng), label: row.tracking_location || 'Última localização informada', updatedAt: row.tracking_updated_at || null, accuracy: row.tracking_accuracy == null ? null : Number(row.tracking_accuracy), heading: row.tracking_heading == null ? null : Number(row.tracking_heading), speed: row.tracking_speed == null ? null : Number(row.tracking_speed) } : null;
+    return res.set('Cache-Control','no-store').json({ orderId: row.id, status: row.status, statusDetail: row.status_detail, subtotal: Number(row.subtotal_cents) / 100, discount: Number(row.discount_cents || 0) / 100, couponCode: row.coupon_code || null, shipping: Number(row.shipping_cents) / 100, total: Number(row.total_cents) / 100, createdAt: row.created_at, trackingCode: row.tracking_code || null, trackingUrl: row.tracking_url || null, shippedAt: row.shipped_at || null, deliveredAt: row.delivered_at || null, trackingPosition, trackingSharingActive: Boolean(row.tracking_sharing_active) && row.status === 'shipped', trackingUpdatedAt: row.tracking_updated_at || null, trackingMode: hasGps ? 'live_gps' : 'waiting' });
+  } catch (error) {
+    console.error('Order status error:', { message: error?.message, code: error?.code, details: error?.details, hint: error?.hint });
+    const message = String(error?.message || '');
+    const missingLookupFunction = error?.code === 'PGRST202' || /lookup_order_id_by_short_code.*(not find|does not exist)|could not find the function/i.test(message);
+    const schemaIssue = error?.code === '42703' || error?.code === 'PGRST204' || /column .* does not exist|could not find the .* column/i.test(message);
+    if (missingLookupFunction) {
+      return res.status(503).json({ error: 'A consulta por código curto ainda não foi ativada no banco. Execute supabase/order-tracking-short-code.sql no SQL Editor do Supabase e tente novamente.' });
+    }
+    if (schemaIssue) {
+      return res.status(503).json({ error: 'A estrutura do banco está desatualizada. Execute supabase/vercel-production.sql e supabase/ajustes-loja-2026.sql no SQL Editor do Supabase.' });
+    }
+    return res.status(500).json({ error: 'Não foi possível consultar o pedido agora. Verifique os logs da função /api/order-status na Vercel.' });
+  }
 });
 
 app.post('/api/webhooks/mercadopago', async (req, res) => {
