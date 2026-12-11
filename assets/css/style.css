@@ -5396,3 +5396,49 @@ body {
 .viewer-info .viewer-rating-card {
   padding-bottom: 18px;
 }
+
+/* PASSO LABS — texto da avaliação abaixo das estrelas */
+.viewer-rating-card .viewer-rating-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 9px;
+}
+
+.viewer-rating-card #viewerRatingStars {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  width: max-content;
+  min-height: 30px;
+}
+
+.viewer-rating-card #viewerRatingHint {
+  display: block;
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #aeb8ae;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.viewer-rating-card {
+  padding-bottom: 18px;
+}
