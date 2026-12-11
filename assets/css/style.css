@@ -5417,3 +5417,42 @@ body {
     font-size: 9px !important;
   }
 }
+
+
+/* FIX DEFINITIVO: a dica fica abaixo das estrelas em qualquer largura de tela.
+   O seletor considera também a largura do modal, não apenas a viewport. */
+.viewer-rating-main {
+  align-items: flex-start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  min-width: 0;
+  width: 100%;
+}
+
+.viewer-rating-main > .rating-stars,
+.viewer-rating-main > #viewerRatingStars {
+  align-items: center;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  width: max-content !important;
+  max-width: 100%;
+}
+
+.viewer-rating-main > span,
+.viewer-rating-main > #viewerRatingHint {
+  display: block !important;
+  flex: 0 0 auto !important;
+  line-height: 1.45 !important;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  width: 100% !important;
+}
