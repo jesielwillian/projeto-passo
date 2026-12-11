@@ -137,7 +137,6 @@ a {
 
 .login-copy h1 {
   margin: 0 0 18px;
-  margin-bottom: 10px;
   line-height: 1.18;
 }
 
@@ -2856,7 +2855,7 @@ td .admin-custom-select>.custom-select-trigger {
 
 /* Login: hierarquia com respiro real entre marca, identificação, título e descrição */
 .login-copy .brand {
-  margin-bottom: 34px !important;
+  margin-bottom: 10px !important;
 }
 
 .login-copy .eyebrow {
