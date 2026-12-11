@@ -183,7 +183,7 @@
   async function createDriver(event) {
     event.preventDefault(); const button=$('createDriverButton'), msg=$('driverFormMessage'); msg.textContent=''; button.disabled=true;
     try { await adminApi('/api/admin/drivers',{method:'POST',body:JSON.stringify({displayName:$('driverNameInput').value.trim(),email:$('driverEmailInput').value.trim(),phone:$('driverPhoneInput').value,password:$('driverPasswordInput').value})}); $('driverCreateForm').reset(); msg.textContent='Acesso criado. O entregador já pode entrar no portal.'; showToast('success','Entregador cadastrado','Envie o endereço /entregador/ e os dados de acesso ao profissional.'); await loadDrivers(); }
-    catch(error){msg.textContent=error.message || 'Não foi possível cadastrar o entregador. Confira a configuração do Supabase e tente novamente.';showToast('error','Não foi possível cadastrar',msg.textContent)} finally {button.disabled=false;}
+    catch(error){msg.textContent=error.message;showToast('error','Não foi possível cadastrar',error.message)} finally {button.disabled=false;}
   }
   async function toggleDriver(userId,active) { try { await adminApi(`/api/admin/drivers/${encodeURIComponent(userId)}`,{method:'PATCH',body:JSON.stringify({active})}); await loadDrivers(); showToast('success','Cadastro atualizado',active?'Acesso do entregador ativado.':'Acesso do entregador desativado.'); } catch(error){showToast('error','Falha ao atualizar entregador',error.message)} }
   let selectedProductImage = null;
