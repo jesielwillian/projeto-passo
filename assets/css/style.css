@@ -5772,7 +5772,7 @@ a:focus-visible {
 /* Estrelas dos cards: contorno fino, vazado e brilho suave no hover. */
 .product-rating-stars i {
   color: transparent;
-  -webkit-text-stroke: .85px #a5ad9e;
+  -webkit-text-stroke: 0.6px #a5ad9e;
   font-size: 11px;
   transition:
     color .24s ease,
