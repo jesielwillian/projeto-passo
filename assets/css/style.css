@@ -4262,18 +4262,18 @@ a:focus-visible {
   align-self: center;
   background: linear-gradient(145deg, #18271f, #0a120e 72%);
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 30px;
+  border-radius: 26px;
   box-shadow: 0 40px 100px rgba(0, 0, 0, .55), inset 0 1px rgba(255, 255, 255, .06);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
-  height: min(760px, calc(100vh - 16px));
+  height: min(660px, calc(100vh - 30px));
   justify-self: center;
-  max-height: calc(100vh - 16px);
+  max-height: calc(100vh - 30px);
   overflow: hidden;
   position: relative;
   transform: translateY(24px) scale(.97);
   transition: transform .35s cubic-bezier(.2, .8, .2, 1);
-  width: min(1080px, calc(100vw - 40px));
+  width: min(960px, calc(100vw - 40px));
 }
 
 .product-viewer.active .product-viewer-panel {
@@ -4325,13 +4325,10 @@ a:focus-visible {
 }
 
 .viewer-media img {
-  filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .55));
-  max-height: 82%;
-  max-width: 88%;
+  width: 88%;
+  height: 88%;
   object-fit: contain;
-  position: relative;
-  transform: scale(1.02);
-  z-index: 2;
+  object-position: center;
 }
 
 .viewer-glow {
