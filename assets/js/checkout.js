@@ -139,18 +139,24 @@
     }
 
     // Os cupons são apenas apresentados no navegador; a validação e o cálculo oficiais ocorrem no servidor.
-    $("#applyCoupon").addEventListener("click", () => {
-        const code = $("#couponCode").value.trim().toUpperCase();
-        const rule = couponRules[code];
-        const message = $("#couponMessage");
-        if (!code) { activeCoupon = ""; message.textContent = "Digite um cupom para aplicar."; renderCheckoutSummary(); return; }
-        if (!rule) { activeCoupon = ""; message.textContent = "Cupom inválido. Confira o código e tente novamente."; renderCheckoutSummary(); return; }
-        activeCoupon = code;
-        $("#couponCode").value = code;
-        message.textContent = code === "FRETEGRATIS" ? "Cupom aplicado: frete grátis!" : `Cupom aplicado: ${rule.value}% de desconto!`;
-        renderCheckoutSummary();
-    });
-    $("#couponCode").addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); $("#applyCoupon").click(); } });
+    // Os controles de cupom são opcionais nesta versão do HTML.
+    // Só registra os eventos quando os três elementos existem.
+    const applyCoupon = $("#applyCoupon");
+    const couponCode = $("#couponCode");
+    const couponMessage = $("#couponMessage");
+    if (applyCoupon && couponCode && couponMessage) {
+        applyCoupon.addEventListener("click", () => {
+            const code = couponCode.value.trim().toUpperCase();
+            const rule = couponRules[code];
+            if (!code) { activeCoupon = ""; couponMessage.textContent = "Digite um cupom para aplicar."; renderCheckoutSummary(); return; }
+            if (!rule) { activeCoupon = ""; couponMessage.textContent = "Cupom inválido. Confira o código e tente novamente."; renderCheckoutSummary(); return; }
+            activeCoupon = code;
+            couponCode.value = code;
+            couponMessage.textContent = code === "FRETEGRATIS" ? "Cupom aplicado: frete grátis!" : `Cupom aplicado: ${rule.value}% de desconto!`;
+            renderCheckoutSummary();
+        });
+        couponCode.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); applyCoupon.click(); } });
+    }
 
     // Envia somente os dados necessários; o backend valida valores e itens.
     $("#checkoutForm").addEventListener("submit", async (event) => {
