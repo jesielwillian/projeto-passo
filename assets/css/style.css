@@ -4080,3 +4080,56 @@ body {
 #checkoutSubmit:disabled {
   cursor: not-allowed;
 }
+
+
+/* CHECKOUT — estado vazio integrado à página */
+.checkout-empty[hidden],
+.checkout-intro[hidden],
+.checkout-layout[hidden] {
+  display: none !important;
+}
+.checkout-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: clamp(34px, 6vw, 56px) 24px;
+}
+.checkout-empty > i {
+  color: #a9c95b;
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+.checkout-empty h2 {
+  max-width: 100%;
+  font-size: clamp(21px, 3vw, 26px);
+  letter-spacing: -.035em;
+}
+.checkout-empty p {
+  max-width: 360px;
+  margin: 0 0 24px;
+}
+.checkout-empty .checkout-empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--lime, #c8ff00);
+  color: #08100c;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.checkout-empty .checkout-empty-cta:hover {
+  background: #d9ff53;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkout-empty .checkout-empty-cta { transition: none; }
+}

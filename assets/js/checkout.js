@@ -75,6 +75,7 @@
     const empty = count === 0;
     $("#checkoutYear").textContent = new Date().getFullYear();
     $("#checkoutEmpty").hidden = !empty;
+    $("#checkoutIntro").hidden = empty;
     $("#checkoutLayout").hidden = empty;
     const renderCheckoutSummary = () => {
         subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
