@@ -5350,109 +5350,41 @@ body {
 }
 
 
-/* PASSO LABS — correção definitiva do texto da avaliação no seletor de tênis */
-@media (max-width: 760px) {
-  .viewer-rating-main {
-    align-items: flex-start !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
-    gap: 7px !important;
-    width: 100% !important;
-  }
-
-  .viewer-rating-main .rating-stars {
-    align-items: center;
-    display: flex;
-    flex: 0 0 auto !important;
-    gap: 7px !important;
-    max-width: 100%;
-    width: auto;
-  }
-
-  .viewer-rating-main .rating-star {
-    flex: 0 0 29px;
-    height: 30px;
-    width: 29px;
-  }
-
-  .viewer-rating-main .rating-star i {
-    font-size: 21px;
-  }
-
-  .viewer-rating-main > span {
-    display: block;
-    flex: 0 0 auto !important;
-    font-size: 10px !important;
-    line-height: 1.4 !important;
-    max-width: 100%;
-    min-width: 0;
-    overflow-wrap: normal !important;
-    text-align: left !important;
-    white-space: normal !important;
-    width: 100%;
-  }
-}
-
-@media (max-width: 390px) {
-  .viewer-rating-main {
-    gap: 6px !important;
-  }
-
-  .viewer-rating-main .rating-stars {
-    gap: 6px !important;
-  }
-
-  .viewer-rating-main .rating-star {
-    flex-basis: 28px;
-    height: 29px;
-    width: 28px;
-  }
-
-  .viewer-rating-main .rating-star i {
-    font-size: 20px;
-  }
-
-  .viewer-rating-main > span {
-    font-size: 9px !important;
-  }
-}
-
-
-/* FIX DEFINITIVO: a dica fica abaixo das estrelas em qualquer largura de tela.
-   O seletor considera também a largura do modal, não apenas a viewport. */
-.viewer-rating-main {
-  align-items: flex-start !important;
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  justify-content: flex-start !important;
-  gap: 7px !important;
+/* PASSO LABS — avaliação: estrelas e texto com espaçamento confortável */
+.viewer-info .viewer-rating-card .viewer-rating-main {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 16px;
   min-width: 0;
   width: 100%;
 }
 
-.viewer-rating-main > .rating-stars,
-.viewer-rating-main > #viewerRatingStars {
+.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingStars {
   align-items: center;
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  gap: 7px !important;
-  width: max-content !important;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 7px;
+  width: max-content;
   max-width: 100%;
 }
 
-.viewer-rating-main > span,
-.viewer-rating-main > #viewerRatingHint {
-  display: block !important;
-  flex: 0 0 auto !important;
-  line-height: 1.45 !important;
-  min-width: 0;
+.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+  display: block;
+  flex: 0 0 auto;
+  line-height: 1.5;
+  margin: 0;
   max-width: 100%;
-  text-align: left !important;
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
-  width: 100% !important;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+}
+
+.viewer-info .viewer-rating-card {
+  padding-bottom: 18px;
 }
