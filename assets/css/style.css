@@ -1503,8 +1503,9 @@ img {
 }
 
 .hero-metrics strong {
-  color: #fff;
-  font-size: 42px;
+  color: #f0f8f3;
+  font: 600 24px var(--display);
+  letter-spacing: -0.05em;
 }
 
 .hero-metrics strong span {
