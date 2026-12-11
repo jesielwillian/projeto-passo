@@ -5943,3 +5943,11 @@ a:focus-visible {
   margin-top: 6px;
   min-height: 48px;
 }
+
+#loginMessage:empty {
+  display: none !important;
+}
+
+#loginMessage:not(:empty) {
+  display: block;
+}
