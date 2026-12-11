@@ -4321,8 +4321,8 @@ body {
 .viewer-size-head {
   align-items: center;
   display: flex;
-  justify-content: space-between;
   gap: 12px;
+  justify-content: space-between;
   margin-bottom: 12px;
 }
 
@@ -4347,8 +4347,8 @@ body {
 
 .viewer-size-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .size-option {
@@ -4512,8 +4512,8 @@ body {
 .rating-star:hover,
 .rating-star:active {
   color: #e4bd59;
-  transform: none !important;
   filter: none;
+  transform: none !important;
 }
 
 .rating-star.active,
@@ -5195,11 +5195,11 @@ body {
 }
 
 .hero-metrics > div {
-  min-width: 0;
+  align-items: flex-start;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 9px;
+  min-width: 0;
 }
 
 .hero-metrics strong {
@@ -5239,8 +5239,8 @@ body {
 
 @media (max-width: 380px) {
   .hero-metrics {
-    padding-right: 12px;
     padding-left: 12px;
+    padding-right: 12px;
   }
   .hero-metrics strong {
     font-size: 20px;
@@ -5355,8 +5355,8 @@ body {
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  justify-content: flex-start;
   gap: 12px;
+  justify-content: flex-start;
   min-width: 0;
   width: 100%;
 }

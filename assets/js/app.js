@@ -3,51 +3,50 @@
  *
  * Interações da vitrine, catálogo, favoritos, busca e carrinho.
  */
-
 (() => {
     "use strict";
     // Catálogo estático usado para montar os cards e validar o carrinho.
     const products = [
         { id: 1, name: "Breeze Knit", category: "dia-a-dia", label: "Leve", price: 229.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/breeze-knit/tenis-01.webp", desc: "Respirabilidade o dia todo", bg: "#111", colors: [
-            { name: "Vermelho", hex: "#e51f2a", image: "assets/images/produtos/breeze-knit/tenis-01.webp" },
-            { name: "Amarelo", hex: "#f4d51d", image: "assets/images/produtos/breeze-knit/tenis-02.webp" },
-            { name: "Cinza", hex: "#8d9197", image: "assets/images/produtos/breeze-knit/tenis-03.webp" }
-        ] },
+                { name: "Vermelho", hex: "#e51f2a", image: "assets/images/produtos/breeze-knit/tenis-01.webp" },
+                { name: "Amarelo", hex: "#f4d51d", image: "assets/images/produtos/breeze-knit/tenis-02.webp" },
+                { name: "Cinza", hex: "#8d9197", image: "assets/images/produtos/breeze-knit/tenis-03.webp" }
+            ] },
         { id: 2, name: "Cloud Walk", category: "caminhada", label: "Conforto extra", price: 319.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/cloud-walk/tenis-04.webp", desc: "Amortecimento macio", bg: "#111", colors: [
-            { name: "Preto", hex: "#171918", image: "assets/images/produtos/cloud-walk/tenis-04.webp" },
-            { name: "Azul", hex: "#1752aa", image: "assets/images/produtos/cloud-walk/tenis-05.webp" },
-            { name: "Branco", hex: "#f4f4f1", image: "assets/images/produtos/cloud-walk/tenis-06.webp" }
-        ] },
+                { name: "Preto", hex: "#171918", image: "assets/images/produtos/cloud-walk/tenis-04.webp" },
+                { name: "Azul", hex: "#1752aa", image: "assets/images/produtos/cloud-walk/tenis-05.webp" },
+                { name: "Branco", hex: "#f4f4f1", image: "assets/images/produtos/cloud-walk/tenis-06.webp" }
+            ] },
         { id: 3, name: "Daily Ease", category: "dia-a-dia", label: "Favorito", price: 269.9, oldPrice: 299.9, rating: "0", reviews: 0, image: "assets/images/produtos/daily-ease/tenis-08.webp", desc: "Seu companheiro diário", bg: "#111", colors: [
-            { name: "Rosa", hex: "#ef3d9c", image: "assets/images/produtos/daily-ease/tenis-07.webp" },
-            { name: "Branco", hex: "#f7f7f4", image: "assets/images/produtos/daily-ease/tenis-08.webp" },
-            { name: "Amarelo", hex: "#f2cf19", image: "assets/images/produtos/daily-ease/tenis-09.webp" }
-        ] },
+                { name: "Rosa", hex: "#ef3d9c", image: "assets/images/produtos/daily-ease/tenis-07.webp" },
+                { name: "Branco", hex: "#f7f7f4", image: "assets/images/produtos/daily-ease/tenis-08.webp" },
+                { name: "Amarelo", hex: "#f2cf19", image: "assets/images/produtos/daily-ease/tenis-09.webp" }
+            ] },
         { id: 4, name: "Move Air", category: "caminhada", label: "Mais vendido", price: 279.9, oldPrice: 329.9, rating: "0", reviews: 0, image: "assets/images/produtos/move-air/tenis-10.webp", desc: "Leveza para ir além", bg: "#111", colors: [
-            { name: "Laranja", hex: "#f47716", image: "assets/images/produtos/move-air/tenis-10.webp" },
-            { name: "Azul", hex: "#1256c5", image: "assets/images/produtos/move-air/tenis-11.webp" },
-            { name: "Vermelho", hex: "#e31d2b", image: "assets/images/produtos/move-air/tenis-12.webp" }
-        ] },
+                { name: "Laranja", hex: "#f47716", image: "assets/images/produtos/move-air/tenis-10.webp" },
+                { name: "Azul", hex: "#1256c5", image: "assets/images/produtos/move-air/tenis-11.webp" },
+                { name: "Vermelho", hex: "#e31d2b", image: "assets/images/produtos/move-air/tenis-12.webp" }
+            ] },
         { id: 5, name: "Pace Pro", category: "performance", label: "Performance", price: 389.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/pace-pro/tenis-13.webp", desc: "Energia para cada meta", bg: "#111", colors: [
-            { name: "Roxo", hex: "#6f19d8", image: "assets/images/produtos/pace-pro/tenis-13.webp" },
-            { name: "Caramelo", hex: "#b9855e", image: "assets/images/produtos/pace-pro/tenis-14.webp" },
-            { name: "Lima", hex: "#8ee900", image: "assets/images/produtos/pace-pro/tenis-15.webp" }
-        ] },
+                { name: "Roxo", hex: "#6f19d8", image: "assets/images/produtos/pace-pro/tenis-13.webp" },
+                { name: "Caramelo", hex: "#b9855e", image: "assets/images/produtos/pace-pro/tenis-14.webp" },
+                { name: "Lima", hex: "#8ee900", image: "assets/images/produtos/pace-pro/tenis-15.webp" }
+            ] },
         { id: 6, name: "Terra Move", category: "performance", label: "Edição especial", price: 339.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/terra-move/tenis-16.webp", desc: "Feito para novos caminhos", bg: "#111", colors: [
-            { name: "Branco", hex: "#f4f4f2", image: "assets/images/produtos/terra-move/tenis-16.webp" },
-            { name: "Preto", hex: "#151716", image: "assets/images/produtos/terra-move/tenis-17.webp" },
-            { name: "Vermelho", hex: "#df1e2b", image: "assets/images/produtos/terra-move/tenis-18.webp" }
-        ] },
+                { name: "Branco", hex: "#f4f4f2", image: "assets/images/produtos/terra-move/tenis-16.webp" },
+                { name: "Preto", hex: "#151716", image: "assets/images/produtos/terra-move/tenis-17.webp" },
+                { name: "Vermelho", hex: "#df1e2b", image: "assets/images/produtos/terra-move/tenis-18.webp" }
+            ] },
         { id: 7, name: "Trail Flex", category: "performance", label: "Versátil", price: 359.9, oldPrice: 399.9, rating: "0", reviews: 0, image: "assets/images/produtos/trail-flex/tenis-19.webp", desc: "Aderência e estabilidade", bg: "#111", colors: [
-            { name: "Lima", hex: "#9cf000", image: "assets/images/produtos/trail-flex/tenis-19.webp" },
-            { name: "Azul", hex: "#078cf2", image: "assets/images/produtos/trail-flex/tenis-20.webp" },
-            { name: "Rosa", hex: "#f00c8c", image: "assets/images/produtos/trail-flex/tenis-21.webp" }
-        ] },
+                { name: "Lima", hex: "#9cf000", image: "assets/images/produtos/trail-flex/tenis-19.webp" },
+                { name: "Azul", hex: "#078cf2", image: "assets/images/produtos/trail-flex/tenis-20.webp" },
+                { name: "Rosa", hex: "#f00c8c", image: "assets/images/produtos/trail-flex/tenis-21.webp" }
+            ] },
         { id: 8, name: "Urban Flow", category: "dia-a-dia", label: "Novo", price: 249.9, oldPrice: null, rating: "0", reviews: 0, image: "assets/images/produtos/urban-flow/tenis-22.webp", desc: "Do parque à cidade", bg: "#111", colors: [
-            { name: "Amarelo", hex: "#f0cc12", image: "assets/images/produtos/urban-flow/tenis-22.webp" },
-            { name: "Roxo", hex: "#6b20d9", image: "assets/images/produtos/urban-flow/tenis-23.webp" },
-            { name: "Verde", hex: "#59f000", image: "assets/images/produtos/urban-flow/tenis-24.webp" }
-        ] }
+                { name: "Amarelo", hex: "#f0cc12", image: "assets/images/produtos/urban-flow/tenis-22.webp" },
+                { name: "Roxo", hex: "#6b20d9", image: "assets/images/produtos/urban-flow/tenis-23.webp" },
+                { name: "Verde", hex: "#59f000", image: "assets/images/produtos/urban-flow/tenis-24.webp" }
+            ] }
     ];
     const sizes = [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44];
     // Utilitários de consulta ao DOM e formatação monetária.
@@ -63,16 +62,19 @@
     const readCart = () => {
         try {
             const saved = JSON.parse(localStorage.getItem("passo:cart") || "[]");
-            if (!Array.isArray(saved)) return [];
+            if (!Array.isArray(saved))
+                return [];
             return saved.map((item) => {
                 const product = products.find((p) => p.id === Number(item.id));
-                if (!product || !Number.isInteger(Number(item.qty)) || Number(item.qty) <= 0) return null;
+                if (!product || !Number.isInteger(Number(item.qty)) || Number(item.qty) <= 0)
+                    return null;
                 const colorIndex = Number.isInteger(Number(item.colorIndex)) ? Number(item.colorIndex) : 0;
                 const selectedColor = product.colors[colorIndex] || product.colors[0];
                 const size = sizes.includes(Number(item.size)) ? Number(item.size) : null;
                 return { ...product, colorIndex: product.colors.indexOf(selectedColor), selectedColor: selectedColor.name, selectedImage: selectedColor.image, size, qty: Math.min(99, Number(item.qty)) };
             }).filter(Boolean);
-        } catch {
+        }
+        catch {
             return [];
         }
     };
@@ -96,7 +98,10 @@
         try {
             const saved = JSON.parse(localStorage.getItem("passo:ratings") || "{}");
             return saved && typeof saved === "object" ? saved : {};
-        } catch { return {}; }
+        }
+        catch {
+            return {};
+        }
     })();
     let favoritesOnly = false;
     let activeFilter = "todos";
@@ -128,7 +133,7 @@
     </div>
     <button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button>
   </div>
-  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[1,2,3,4,5].map((n) => `<i class="fa-solid fa-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}"></i>`).join("")}</span><span class="product-rating-value">${rating.count ? rating.average.toFixed(1) : "Avaliar"}</span><span class="product-rating-count">(${rating.count})</span></button></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
+  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i class="fa-solid fa-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}"></i>`).join("")}</span><span class="product-rating-value">${rating.count ? rating.average.toFixed(1) : "Avaliar"}</span><span class="product-rating-count">(${rating.count})</span></button></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
  </article>`;
     }
     function updateFavorites() {
@@ -150,39 +155,50 @@
     let favoriteSyncClientPromise;
     async function syncFavoriteWithAccount(productId, shouldSave) {
         try {
-            if (!favoriteSyncClientPromise) favoriteSyncClientPromise = (async () => {
-                const config = await fetch('/api/public-config').then(r => r.ok ? r.json() : null);
-                if (!config?.supabaseUrl || !config?.supabaseAnonKey || !window.supabase) return null;
-                return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-            })();
+            if (!favoriteSyncClientPromise)
+                favoriteSyncClientPromise = (async () => {
+                    const config = await fetch('/api/public-config').then(r => r.ok ? r.json() : null);
+                    if (!config?.supabaseUrl || !config?.supabaseAnonKey || !window.supabase)
+                        return null;
+                    return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+                })();
             const client = await favoriteSyncClientPromise;
-            if (!client) return;
+            if (!client)
+                return;
             const { data: { session } } = await client.auth.getSession();
-            if (!session?.access_token) return;
+            if (!session?.access_token)
+                return;
             await fetch(shouldSave ? '/api/customer/favorites' : `/api/customer/favorites/${productId}`, {
                 method: shouldSave ? 'POST' : 'DELETE',
                 headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
                 ...(shouldSave ? { body: JSON.stringify({ productId }) } : {})
             });
-        } catch (_) { /* Favoritos locais continuam funcionando se a sincronização estiver indisponível. */ }
+        }
+        catch (_) { /* Favoritos locais continuam funcionando se a sincronização estiver indisponível. */ }
     }
     async function hydrateAccountFavorites() {
         try {
             const client = await (favoriteSyncClientPromise ||= (async () => {
                 const config = await fetch('/api/public-config').then(r => r.ok ? r.json() : null);
-                if (!config?.supabaseUrl || !config?.supabaseAnonKey || !window.supabase) return null;
+                if (!config?.supabaseUrl || !config?.supabaseAnonKey || !window.supabase)
+                    return null;
                 return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
             })());
-            if (!client) return;
+            if (!client)
+                return;
             const { data: { session } } = await client.auth.getSession();
-            if (!session?.access_token) return;
+            if (!session?.access_token)
+                return;
             const headers = { Authorization: `Bearer ${session.access_token}` };
             const response = await fetch('/api/customer/me', { headers });
-            if (!response.ok) return;
+            if (!response.ok)
+                return;
             const data = await response.json();
             (data.favorites || []).map(Number).filter(id => products.some(p => p.id === id)).forEach(id => favorites.add(id));
-            updateFavorites(); renderProducts();
-        } catch (_) { /* A vitrine permanece disponível sem autenticação. */ }
+            updateFavorites();
+            renderProducts();
+        }
+        catch (_) { /* A vitrine permanece disponível sem autenticação. */ }
     }
     function renderProducts() {
         let list = products.filter((p) => (activeFilter === "todos" || p.category === activeFilter) &&
@@ -202,8 +218,12 @@
     }
     function addToCart(id, colorIndex = 0, size = null) {
         const p = products.find((x) => x.id === Number(id));
-        if (!p) return;
-        if (p.stock === 0) { notify("Este produto está temporariamente sem estoque"); return; }
+        if (!p)
+            return;
+        if (p.stock === 0) {
+            notify("Este produto está temporariamente sem estoque");
+            return;
+        }
         const selected = p.colors[Number(colorIndex)] || p.colors[0];
         const normalizedSize = Number(size);
         if (!sizes.includes(normalizedSize)) {
@@ -212,8 +232,10 @@
             return;
         }
         const item = cart.find((x) => x.id === p.id && x.colorIndex === Number(colorIndex) && x.size === normalizedSize);
-        if (item) item.qty = Math.min(99, item.qty + 1);
-        else cart.push({ ...p, colorIndex: Number(colorIndex), selectedColor: selected.name, selectedImage: selected.image, size: normalizedSize, qty: 1 });
+        if (item)
+            item.qty = Math.min(99, item.qty + 1);
+        else
+            cart.push({ ...p, colorIndex: Number(colorIndex), selectedColor: selected.name, selectedImage: selected.image, size: normalizedSize, qty: 1 });
         updateCart();
         notify(`${p.name} · ${selected.name} · ${normalizedSize} adicionado à sacola`);
     }
@@ -284,12 +306,15 @@
         $("#colecao").scrollIntoView({ behavior: "smooth" });
     }
     function saveRatings() {
-        try { localStorage.setItem("passo:ratings", JSON.stringify(userRatings)); } catch {}
+        try {
+            localStorage.setItem("passo:ratings", JSON.stringify(userRatings));
+        }
+        catch { }
     }
     function renderViewerRating(product) {
         const saved = Number(userRatings[product.id] || 0);
         const rating = getProductRating(product);
-        const stars = [1,2,3,4,5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i></button>`).join("");
+        const stars = [1, 2, 3, 4, 5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i></button>`).join("");
         $("#viewerRatingStars").innerHTML = stars;
         $("#viewerRatingValue").textContent = rating.average.toFixed(1);
         $("#viewerRatingHint").textContent = saved ? "Sua avaliação está salva neste dispositivo." : "Toque em uma estrela para avaliar";
@@ -298,7 +323,8 @@
     let viewerSelection = { id: null, colorIndex: 0, size: null };
     function openProductViewer(id, colorIndex = 0) {
         const product = products.find((p) => p.id === Number(id));
-        if (!product) return;
+        if (!product)
+            return;
         const color = product.colors[colorIndex] || product.colors[0];
         viewerSelection = { id: product.id, colorIndex: product.colors.indexOf(color), size: null };
         const viewerImage = $("#viewerImage");
@@ -322,7 +348,6 @@
         $("#productViewer").setAttribute("aria-hidden", "true");
         document.body.classList.remove("locked");
     }
-
     $("#productGrid").addEventListener("click", (e) => {
         const add = e.target.closest("[data-add]"), fav = e.target.closest("[data-favorite]"), view = e.target.closest("[data-view-product]");
         const color = e.target.closest("[data-color-index]");
@@ -338,7 +363,6 @@
             const colorIndex = Number(color.dataset.colorIndex);
             const selectedColor = product?.colors[colorIndex];
             const image = card?.querySelector("[data-product-image]");
-
             if (product && selectedColor && image) {
                 // Atualiza a imagem pela fonte oficial do catálogo, não pelo estado visual do botão.
                 image.style.display = "";
@@ -347,13 +371,11 @@
                 image.alt = `${product.name} — ${selectedColor.name}`;
                 image.dataset.selectedColorIndex = String(colorIndex);
                 card.querySelector(".product-image")?.classList.remove("image-missing");
-
                 card.querySelectorAll("[data-color-index]").forEach((button) => {
                     const selected = Number(button.dataset.colorIndex) === colorIndex;
                     button.classList.toggle("active", selected);
                     button.setAttribute("aria-pressed", String(selected));
                 });
-
             }
             return;
         }
@@ -404,7 +426,6 @@
         const qty = target.closest?.("[data-qty]");
         const remove = target.closest?.("[data-remove]");
         const keyFor = (p) => `${p.id}-${Number(p.colorIndex ?? 0)}-${p.size ?? ""}`;
-
         if (remove) {
             e.preventDefault();
             e.stopPropagation();
@@ -417,21 +438,22 @@
             }
             return;
         }
-
         if (qty) {
             e.preventDefault();
             const key = String(qty.dataset.qty || "");
             const item = cart.find((p) => keyFor(p) === key);
             if (item) {
                 item.qty += Number(qty.dataset.delta);
-                if (item.qty <= 0) cart = cart.filter((p) => keyFor(p) !== key);
+                if (item.qty <= 0)
+                    cart = cart.filter((p) => keyFor(p) !== key);
                 updateCart();
             }
         }
     });
     $("#viewerClose").addEventListener("click", closeProductViewer);
     $("#productViewer").addEventListener("click", (e) => {
-        if (e.target.matches("[data-viewer-close]")) closeProductViewer();
+        if (e.target.matches("[data-viewer-close]"))
+            closeProductViewer();
         const ratingButton = e.target.closest("[data-rating-star]");
         if (ratingButton) {
             const value = Number(ratingButton.dataset.ratingStar);
@@ -462,7 +484,6 @@
         addToCart(viewerSelection.id, viewerSelection.colorIndex, viewerSelection.size);
         closeProductViewer();
     });
-
     $("#checkoutBtn").addEventListener("click", () => {
         if (!cart.length)
             return;
@@ -583,27 +604,27 @@
     updateCart();
     updateFavorites();
     hydrateAccountFavorites();
-
     // O Supabase é a fonte oficial de preço, nome, categoria e disponibilidade.
     fetch("/api/products", { headers: { Accept: "application/json" }, cache: "no-store" })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error("Catálogo indisponível")))
         .then((remoteProducts) => {
-            const categoryMap = { "Dia a dia": "dia-a-dia", "Caminhada": "caminhada", "Performance": "performance" };
-            remoteProducts.forEach((remote) => {
-                const local = products.find((item) => item.id === Number(remote.id));
-                if (!local) return;
-                local.name = remote.name || local.name;
-                local.price = Number(remote.price);
-                local.stock = Number(remote.stock || 0);
-                local.category = categoryMap[remote.category] || remote.category || local.category;
-                if (remote.image && /^https:\/\//i.test(remote.image)) {
-                    local.image = remote.image;
-                    local.colors[0] = { ...local.colors[0], image: remote.image };
-                }
-            });
-            cart = readCart();
-            renderProducts();
-            updateCart();
-        })
-        .catch(() => { /* Mantém o catálogo local como fallback visual. */ });
+        const categoryMap = { "Dia a dia": "dia-a-dia", "Caminhada": "caminhada", "Performance": "performance" };
+        remoteProducts.forEach((remote) => {
+            const local = products.find((item) => item.id === Number(remote.id));
+            if (!local)
+                return;
+            local.name = remote.name || local.name;
+            local.price = Number(remote.price);
+            local.stock = Number(remote.stock || 0);
+            local.category = categoryMap[remote.category] || remote.category || local.category;
+            if (remote.image && /^https:\/\//i.test(remote.image)) {
+                local.image = remote.image;
+                local.colors[0] = { ...local.colors[0], image: remote.image };
+            }
+        });
+        cart = readCart();
+        renderProducts();
+        updateCart();
+    })
+        .catch(() => { });
 })();

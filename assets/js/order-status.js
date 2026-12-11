@@ -3,7 +3,6 @@
  *
  * Consulta e atualização visual do status do pedido.
  */
-
 (() => {
     "use strict";
     // Identificação do pedido e utilitários de apresentação.

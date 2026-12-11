@@ -185,12 +185,12 @@ a {
 
 .login-card label,
 .product-form label {
+  color: #dce9df;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  color: #dce9df;
   font-size: 12px;
   font-weight: 700;
+  gap: 8px;
 }
 
 .login-card input,
@@ -387,8 +387,8 @@ a {
 
 .user-chip>div {
   display: grid;
-  min-width: 0;
   gap: 4px;
+  min-width: 0;
 }
 
 .user-chip strong {
@@ -435,10 +435,10 @@ a {
 }
 
 .topbar {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
+  display: flex;
   gap: 20px;
+  justify-content: space-between;
   margin-bottom: 30px;
 }
 
@@ -449,18 +449,18 @@ a {
 }
 
 .top-actions {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: 13px;
 }
 
 .live {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
   color: var(--admin-muted);
+  display: inline-flex;
   font-size: 11px;
   font-weight: 600;
+  gap: 8px;
 }
 
 .live i {
@@ -600,8 +600,8 @@ a {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 19px;
 }
 
@@ -668,8 +668,8 @@ a {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr);
   gap: 15px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr);
 }
 
 .panel {
@@ -761,12 +761,12 @@ td strong {
 }
 
 .operation-label {
-  display: flex;
   align-items: center;
-  gap: 10px;
   color: #b8c9bd;
+  display: flex;
   font-size: 11px;
   font-weight: 600;
+  gap: 10px;
 }
 
 .operation-icon {
@@ -787,10 +787,10 @@ td strong {
 /* Tables and filters */
 
 .toolbar {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
+  display: flex;
   gap: 12px;
+  justify-content: space-between;
   margin-bottom: 17px;
 }
 
@@ -833,8 +833,8 @@ td strong {
 }
 
 .product-cell {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: 11px;
 }
 
@@ -976,13 +976,13 @@ dialog::backdrop {
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 13px;
+  grid-template-columns: 1fr 1fr;
 }
 
 .product-form .check {
-  flex-direction: row;
   align-items: center;
+  flex-direction: row;
   gap: 9px;
 }
 
@@ -994,8 +994,8 @@ dialog::backdrop {
 
 .dialog-actions {
   display: flex;
-  justify-content: flex-end;
   gap: 9px;
+  justify-content: flex-end;
   margin-top: 5px;
 }
 
@@ -1005,9 +1005,9 @@ dialog::backdrop {
   }
 
   .main {
-    width: calc(100% - 225px);
     margin-left: 225px;
     padding-inline: 28px;
+    width: calc(100% - 225px);
   }
 
   .stats-grid {
@@ -1213,8 +1213,8 @@ dialog::backdrop {
 
 @media (max-width: 390px) {
   .nav-item {
-    padding-inline: 9px;
     font-size: 10px;
+    padding-inline: 9px;
   }
 
   .nav-item i {
@@ -1295,10 +1295,10 @@ dialog::backdrop {
 /* Controles compactos de preço e estoque */
 
 .stock-stepper {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 30px;
-  gap: 5px;
   align-items: center;
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
 }
 
 .stock-stepper input[type="number"] {
@@ -1395,14 +1395,14 @@ html {
 /* Feedback de ações administrativas */
 
 .admin-toast-region {
-  position: fixed;
-  z-index: 1000;
-  top: 22px;
-  right: 22px;
   display: grid;
-  width: min(390px, calc(100vw - 32px));
   gap: 10px;
   pointer-events: none;
+  position: fixed;
+  right: 22px;
+  top: 22px;
+  width: min(390px, calc(100vw - 32px));
+  z-index: 1000;
 }
 
 .admin-toast {
@@ -1550,8 +1550,8 @@ html {
 }
 
 .image-picker-actions {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: 12px;
   margin-top: 3px;
 }
@@ -1772,10 +1772,10 @@ html {
 /* Caixa de entrada */
 
 .messages-layout {
-  display: grid;
-  grid-template-columns: minmax(300px, .9fr) minmax(0, 1.35fr);
-  gap: 18px;
   align-items: stretch;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(300px, .9fr) minmax(0, 1.35fr);
 }
 
 .inbox-panel,
@@ -1836,10 +1836,10 @@ html {
 }
 
 .message-item-top {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
+  display: flex;
   gap: 8px;
+  justify-content: space-between;
 }
 
 .message-item-top strong {
@@ -1928,8 +1928,8 @@ html {
 }
 
 .message-sender {
-  display: flex;
   align-items: center;
+  display: flex;
   gap: 11px;
 }
 
@@ -2363,9 +2363,9 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .recent-actions {
+  align-items: center;
   display: flex;
   gap: 14px;
-  align-items: center;
 }
 
 .login-back-store {
@@ -2380,10 +2380,10 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .order-actions {
-  white-space: nowrap;
+  align-items: center;
   display: flex;
   gap: 8px;
-  align-items: center;
+  white-space: nowrap;
 }
 
 .danger-text {
@@ -2483,11 +2483,11 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .driver-create-form label {
-  display: grid;
-  gap: 7px;
   color: var(--admin-muted);
+  display: grid;
   font-size: 10px;
   font-weight: 800;
+  gap: 7px;
   letter-spacing: .06em;
 }
 
@@ -2632,8 +2632,8 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .driver-create-form label {
-  min-width: 0;
   gap: 8px;
+  min-width: 0;
 }
 
 .driver-password-field {
@@ -2888,8 +2888,8 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 #driversView .driver-form-message:not(:empty) {
-  display: flex;
   align-items: flex-start;
+  display: flex;
   gap: 10px;
 }
 
@@ -3171,18 +3171,18 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .delivery-panel-controls {
-  display: grid;
-  grid-template-columns: minmax(190px, 1fr) minmax(240px, 1.25fr) minmax(190px, auto);
   align-items: end;
+  display: grid;
   gap: 14px;
+  grid-template-columns: minmax(190px, 1fr) minmax(240px, 1.25fr) minmax(190px, auto);
 }
 
 .delivery-panel-controls>label {
-  display: grid;
-  gap: 7px;
   color: var(--admin-muted);
+  display: grid;
   font-size: 10px;
   font-weight: 700;
+  gap: 7px;
 }
 
 .delivery-panel-controls .driver-select {
@@ -3219,8 +3219,8 @@ td .admin-custom-select>.custom-select-trigger {
 /* Ações da equipe de entregadores */
 
 #driversView .driver-row-actions {
-  display: flex;
   align-items: center;
+  display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }

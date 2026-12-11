@@ -3,7 +3,6 @@
  *
  * Validação e envio seguro dos dados de checkout para a API.
  */
-
 (() => {
     "use strict";
     // Referências e utilitários compartilhados pela tela de checkout.
@@ -15,29 +14,29 @@
     // Catálogo de referência: o servidor recalcula preços e frete.
     const catalog = [
         { id: 1, name: "Breeze Knit", category: "Dia a dia", price: 229.9, colors: [
-            "assets/images/produtos/breeze-knit/tenis-01.webp", "assets/images/produtos/breeze-knit/tenis-02.webp", "assets/images/produtos/breeze-knit/tenis-03.webp"
-        ] },
+                "assets/images/produtos/breeze-knit/tenis-01.webp", "assets/images/produtos/breeze-knit/tenis-02.webp", "assets/images/produtos/breeze-knit/tenis-03.webp"
+            ] },
         { id: 2, name: "Cloud Walk", category: "Caminhada", price: 319.9, colors: [
-            "assets/images/produtos/cloud-walk/tenis-04.webp", "assets/images/produtos/cloud-walk/tenis-05.webp", "assets/images/produtos/cloud-walk/tenis-06.webp"
-        ] },
+                "assets/images/produtos/cloud-walk/tenis-04.webp", "assets/images/produtos/cloud-walk/tenis-05.webp", "assets/images/produtos/cloud-walk/tenis-06.webp"
+            ] },
         { id: 3, name: "Daily Ease", category: "Dia a dia", price: 269.9, colors: [
-            "assets/images/produtos/daily-ease/tenis-07.webp", "assets/images/produtos/daily-ease/tenis-08.webp", "assets/images/produtos/daily-ease/tenis-09.webp"
-        ] },
+                "assets/images/produtos/daily-ease/tenis-07.webp", "assets/images/produtos/daily-ease/tenis-08.webp", "assets/images/produtos/daily-ease/tenis-09.webp"
+            ] },
         { id: 4, name: "Move Air", category: "Caminhada", price: 279.9, colors: [
-            "assets/images/produtos/move-air/tenis-10.webp", "assets/images/produtos/move-air/tenis-11.webp", "assets/images/produtos/move-air/tenis-12.webp"
-        ] },
+                "assets/images/produtos/move-air/tenis-10.webp", "assets/images/produtos/move-air/tenis-11.webp", "assets/images/produtos/move-air/tenis-12.webp"
+            ] },
         { id: 5, name: "Pace Pro", category: "Performance", price: 389.9, colors: [
-            "assets/images/produtos/pace-pro/tenis-13.webp", "assets/images/produtos/pace-pro/tenis-14.webp", "assets/images/produtos/pace-pro/tenis-15.webp"
-        ] },
+                "assets/images/produtos/pace-pro/tenis-13.webp", "assets/images/produtos/pace-pro/tenis-14.webp", "assets/images/produtos/pace-pro/tenis-15.webp"
+            ] },
         { id: 6, name: "Terra Move", category: "Performance", price: 339.9, colors: [
-            "assets/images/produtos/terra-move/tenis-16.webp", "assets/images/produtos/terra-move/tenis-17.webp", "assets/images/produtos/terra-move/tenis-18.webp"
-        ] },
+                "assets/images/produtos/terra-move/tenis-16.webp", "assets/images/produtos/terra-move/tenis-17.webp", "assets/images/produtos/terra-move/tenis-18.webp"
+            ] },
         { id: 7, name: "Trail Flex", category: "Performance", price: 359.9, colors: [
-            "assets/images/produtos/trail-flex/tenis-19.webp", "assets/images/produtos/trail-flex/tenis-20.webp", "assets/images/produtos/trail-flex/tenis-21.webp"
-        ] },
+                "assets/images/produtos/trail-flex/tenis-19.webp", "assets/images/produtos/trail-flex/tenis-20.webp", "assets/images/produtos/trail-flex/tenis-21.webp"
+            ] },
         { id: 8, name: "Urban Flow", category: "Dia a dia", price: 249.9, colors: [
-            "assets/images/produtos/urban-flow/tenis-22.webp", "assets/images/produtos/urban-flow/tenis-23.webp", "assets/images/produtos/urban-flow/tenis-24.webp"
-        ] },
+                "assets/images/produtos/urban-flow/tenis-22.webp", "assets/images/produtos/urban-flow/tenis-23.webp", "assets/images/produtos/urban-flow/tenis-24.webp"
+            ] },
     ];
     // Recupera o carrinho local e prepara o resumo do pedido.
     const notice = $("#checkoutNotice");
@@ -79,7 +78,8 @@
         const rule = couponRules[activeCoupon];
         discount = rule?.type === "percent" ? Math.round(subtotal * rule.value) / 100 : 0;
         shipping = rule?.type === "shipping" ? 0 : subtotal >= 299 ? 0 : subtotal > 0 ? 19.9 : 0;
-        if (empty) return;
+        if (empty)
+            return;
         $("#checkoutItemCount").textContent = `(${count})`;
         $("#checkoutProducts").innerHTML = cart.map((item) => `
   <article class="checkout-product">
@@ -94,28 +94,30 @@
         $("#checkoutTotal").textContent = money(Math.max(0, subtotal - discount) + shipping);
     };
     renderCheckoutSummary();
-
     // O Supabase é a fonte oficial dos preços exibidos no resumo do checkout.
     fetch("/api/products", { headers: { Accept: "application/json" }, cache: "no-store" })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error("Catálogo indisponível")))
         .then((remoteProducts) => {
-            remoteProducts.forEach((remote) => {
-                const product = catalog.find((item) => item.id === Number(remote.id));
-                if (!product) return;
-                product.name = remote.name || product.name;
-                product.category = remote.category || product.category;
-                product.price = Number(remote.price);
-                if (remote.image && /^https:\/\//i.test(remote.image)) product.colors[0] = remote.image;
-            });
-            cart = cart.map((item) => {
-                const product = catalog.find((entry) => entry.id === item.id);
-                if (!product) return item;
-                const colorIndex = Math.max(0, Math.min(2, Number(item.colorIndex) || 0));
-                return { ...product, colorIndex, image: product.colors[colorIndex], qty: item.qty, size: item.size };
-            });
-            renderCheckoutSummary();
-        })
-        .catch(() => { /* Mantém o catálogo local como fallback visual. */ });
+        remoteProducts.forEach((remote) => {
+            const product = catalog.find((item) => item.id === Number(remote.id));
+            if (!product)
+                return;
+            product.name = remote.name || product.name;
+            product.category = remote.category || product.category;
+            product.price = Number(remote.price);
+            if (remote.image && /^https:\/\//i.test(remote.image))
+                product.colors[0] = remote.image;
+        });
+        cart = cart.map((item) => {
+            const product = catalog.find((entry) => entry.id === item.id);
+            if (!product)
+                return item;
+            const colorIndex = Math.max(0, Math.min(2, Number(item.colorIndex) || 0));
+            return { ...product, colorIndex, image: product.colors[colorIndex], qty: item.qty, size: item.size };
+        });
+        renderCheckoutSummary();
+    })
+        .catch(() => { });
     // Feedback de validação e envio do pedido.
     const showNotice = (message) => {
         notice.textContent = message;
@@ -133,11 +135,11 @@
     if (!empty) {
         submit.disabled = false;
         submit.innerHTML = 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>';
-    } else {
+    }
+    else {
         submit.disabled = true;
         submit.innerHTML = 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>';
     }
-
     // Os cupons são apenas apresentados no navegador; a validação e o cálculo oficiais ocorrem no servidor.
     // Os controles de cupom são opcionais nesta versão do HTML.
     // Só registra os eventos quando os três elementos existem.
@@ -148,16 +150,28 @@
         applyCoupon.addEventListener("click", () => {
             const code = couponCode.value.trim().toUpperCase();
             const rule = couponRules[code];
-            if (!code) { activeCoupon = ""; couponMessage.textContent = "Digite um cupom para aplicar."; renderCheckoutSummary(); return; }
-            if (!rule) { activeCoupon = ""; couponMessage.textContent = "Cupom inválido. Confira o código e tente novamente."; renderCheckoutSummary(); return; }
+            if (!code) {
+                activeCoupon = "";
+                couponMessage.textContent = "Digite um cupom para aplicar.";
+                renderCheckoutSummary();
+                return;
+            }
+            if (!rule) {
+                activeCoupon = "";
+                couponMessage.textContent = "Cupom inválido. Confira o código e tente novamente.";
+                renderCheckoutSummary();
+                return;
+            }
             activeCoupon = code;
             couponCode.value = code;
             couponMessage.textContent = code === "FRETEGRATIS" ? "Cupom aplicado: frete grátis!" : `Cupom aplicado: ${rule.value}% de desconto!`;
             renderCheckoutSummary();
         });
-        couponCode.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); applyCoupon.click(); } });
+        couponCode.addEventListener("keydown", (event) => { if (event.key === "Enter") {
+            event.preventDefault();
+            applyCoupon.click();
+        } });
     }
-
     // Envia somente os dados necessários; o backend valida valores e itens.
     $("#checkoutForm").addEventListener("submit", async (event) => {
         event.preventDefault();
