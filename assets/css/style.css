@@ -5236,3 +5236,101 @@ body {
     letter-spacing: 0.08em;
   }
 }
+
+
+/* NAVEGAÇÃO — acesso personalizado à conta */
+.nav-links a.account-auth-link {
+  align-items: center;
+  background: rgba(186, 255, 0, .08);
+  border: 1px solid rgba(186, 255, 0, .34);
+  border-radius: 999px;
+  color: #dce9e1;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 9px 15px;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a.account-auth-link i {
+  color: #baff00;
+  font-size: 13px;
+}
+
+.nav-links a.account-auth-link:hover,
+.nav-links a.account-auth-link:focus-visible {
+  background: rgba(186, 255, 0, .16);
+  border-color: #baff00;
+  color: #baff00;
+  transform: translateY(-1px);
+}
+
+/* AVALIAÇÃO — cinco estrelas visíveis nos cards */
+.product-name-row .rating.rating-trigger {
+  align-items: center;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #92998f;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+
+.product-rating-stars {
+  align-items: center;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.product-rating-stars i {
+  color: #59635c;
+  font-size: 10px;
+  transition: color .18s ease, transform .18s ease;
+}
+
+.product-rating-stars i.is-filled {
+  color: #ffd166;
+}
+
+.product-name-row .rating.rating-trigger:hover .product-rating-stars i.is-filled {
+  transform: translateY(-1px);
+}
+
+.product-rating-value {
+  color: #ffd166;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.product-rating-count {
+  color: #92998f;
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .nav-links a.account-auth-link {
+    align-self: flex-start;
+    padding: 9px 13px;
+  }
+
+  .product-name-row .rating.rating-trigger {
+    gap: 4px;
+  }
+
+  .product-rating-stars {
+    gap: 1px;
+  }
+
+  .product-rating-stars i {
+    font-size: 9px;
+  }
+}
