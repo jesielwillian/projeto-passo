@@ -127,7 +127,22 @@ a {
 }
 
 .login-copy .brand {
-  margin-bottom: 34px;
+  margin-bottom: 40px;
+}
+
+/* Respiro e hierarquia da apresentação do login administrativo */
+.login-copy .eyebrow {
+  margin-bottom: 16px;
+}
+
+.login-copy h1 {
+  margin: 0 0 18px;
+  line-height: 1.18;
+}
+
+.login-copy > p {
+  margin: 0;
+  line-height: 1.75;
 }
 
 .login-fields {
