@@ -159,6 +159,18 @@ async function findOrder(id) {
   return data;
 }
 
+// Aceita o UUID completo ou o código público de 8 caracteres exibido ao cliente.
+async function resolveOrderIdentifier(identifier) {
+  const value = String(identifier || '').trim();
+  if (isUuid(value)) return value;
+  if (!/^[a-f0-9]{8}$/i.test(value)) return null;
+  const { data, error } = await supabase.rpc('lookup_order_id_by_short_code', {
+    p_code: value.toUpperCase(),
+  });
+  if (error) throw error;
+  return typeof data === 'string' && isUuid(data) ? data : null;
+}
+
 
 async function customerFromRequest(req, res) {
   const token = String(req.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -397,9 +409,14 @@ app.post('/api/orders', async (req, res) => {
 
 app.get('/api/order-status/:id', async (req, res) => {
   if (!supabase) return res.status(503).json({ error: 'Banco de dados não configurado.' });
-  if (!isUuid(req.params.id)) return res.status(400).json({ error: 'Identificador de pedido inválido.' });
+  const identifier = String(req.params.id || '').trim();
+  if (!isUuid(identifier) && !/^[a-f0-9]{8}$/i.test(identifier)) {
+    return res.status(400).json({ error: 'Informe o código de 8 caracteres ou o UUID completo do pedido.' });
+  }
   try {
-    let row = await findOrder(req.params.id);
+    const orderId = await resolveOrderIdentifier(identifier);
+    if (!orderId) return res.status(404).json({ error: 'Pedido não encontrado. Confira o código informado.' });
+    let row = await findOrder(orderId);
     if (!row) return res.status(404).json({ error: 'Pedido não encontrado.' });
     if (row.mp_order_id && MP_ACCESS_TOKEN && ['pending','creating'].includes(row.status)) {
       try { const status = await updateOrderStatus(row.id, await fetchMpOrder(row.mp_order_id)); if (['rejected','cancelled'].includes(status)) await releaseStock(row.id); row = await findOrder(row.id); }

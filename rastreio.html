@@ -81,10 +81,10 @@
       <div class="track-layout">
         <section class="track-card" aria-labelledby="trackTitle">
           <h2 id="trackTitle">Onde está seu pedido?</h2>
-          <p class="track-intro">Informe o número ou identificador do pedido para consultar a atualização mais recente.</p>
+          <p class="track-intro">Informe o código de 8 caracteres exibido no pedido ou o UUID completo para consultar a atualização mais recente.</p>
           <form class="track-form" id="trackForm">
             <label for="orderId">Número / ID do pedido</label>
-            <input id="orderId" class="track-input" placeholder="Ex.: #PL-000123" autocomplete="off" required>
+            <input id="orderId" class="track-input" placeholder="Ex.: F67742CF" autocomplete="off" required>
             <button id="trackBtn" class="track-button" type="submit">Consultar pedido <i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <p id="trackResult" class="track-result" aria-live="polite"></p>
