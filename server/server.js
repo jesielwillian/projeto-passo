@@ -229,12 +229,12 @@ app.post('/api/orders', async (req, res) => {
       title: `${item.name} — Tamanho ${item.size}`,
       description: `Tênis Passo — ${item.category} — tamanho ${item.size} — cor ${item.colorIndex + 1}`,
       picture_url: BASE_URL.startsWith('https://') ? new URL(item.image, `${BASE_URL}/`).href : undefined,
-      quantity: item.qty, unit_price: money(item.price),
+      quantity: item.qty, unit_price: money(item.price).toFixed(2),
     }));
-    if (shipping > 0) payloadItems.push({ external_code: 'PASSO-FRETE', title: 'Frete', description: 'Entrega do pedido Passo', quantity: 1, unit_price: money(shipping) });
+    if (shipping > 0) payloadItems.push({ external_code: 'PASSO-FRETE', title: 'Frete', description: 'Entrega do pedido Passo', quantity: 1, unit_price: money(shipping).toFixed(2) });
     const phoneDigits = customer.phone;
     const mpPayload = {
-      type: 'online', total_amount: money(total), external_reference: id,
+      type: 'online', total_amount: money(total).toFixed(2), external_reference: id,
       processing_mode: 'manual', capture_mode: 'automatic_async', expiration_time: 'P1D',
       payer: { email: customer.email, first_name: firstName, last_name: lastName,
         phone: { area_code: phoneDigits.slice(0, 2), number: phoneDigits.slice(2) },
