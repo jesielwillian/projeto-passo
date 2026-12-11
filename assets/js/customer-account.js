@@ -1,12 +1,18 @@
 (() => {
   const $ = s => document.querySelector(s);
   let client, session, account;
-  const msg = (s, t) => { $(s).textContent = t; };
+  const msg = (s, t) => { const el=$(s); if(el) el.textContent=t; };
   const api = async (url, options={}) => {
     const r = await fetch(url, {...options, headers:{'Content-Type':'application/json', Authorization:`Bearer ${session.access_token}`, ...(options.headers||{})}});
     const data = await r.json().catch(()=>({}));
     if (!r.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
     return data;
+  };
+  const escapeHtml = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const escapeAttr = v => escapeHtml(v);
+  const setMode = mode => {
+    document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));
+    $('#loginForm').hidden=mode!=='login'; $('#signupForm').hidden=mode!=='signup'; msg('#loginMessage','');
   };
   const load = async () => {
     account = await api('/api/customer/me');
@@ -23,31 +29,37 @@
     $('#favoritesList').innerHTML = account.favorites.length ? `<p>${account.favorites.length} produto(s) salvo(s).</p>` : '<p class="muted">Nenhum favorito sincronizado ainda.</p>';
     $('#pointsHistory').innerHTML = account.loyalty.history.map(x=>`<div class="item-row"><span>${escapeHtml(x.description)}</span><b>${x.points>0?'+':''}${x.points} pts</b></div>`).join('') || '<p class="muted">Seus pontos aparecerão aqui após a primeira compra aprovada.</p>';
   };
-  const escapeHtml = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const escapeAttr = v => escapeHtml(v);
-  async function init() {
-    try {
-      const cfg = await fetch('/api/public-config').then(r=>r.json());
-      if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) throw new Error(cfg.error || 'Configuração de login indisponível.');
-      client = window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-      const {data:{session:s}} = await client.auth.getSession(); session=s;
-      if (session) await load();
-      client.auth.onAuthStateChange(async (_event,s) => { session=s; if(s) { try { await load(); } catch(e){ msg('#loginMessage',e.message); } } else { $('#loginPanel').hidden=false; $('#accountApp').hidden=true; } });
-    } catch(e) { msg('#loginMessage',e.message); }
-  }
-  $('#loginForm').addEventListener('submit',async e=>{
-    e.preventDefault(); msg('#loginMessage','Enviando link seguro...');
-    try { const {error}=await client.auth.signInWithOtp({email:$('#email').value.trim(),options:{emailRedirectTo:location.origin+'/minha-conta.html'}}); if(error) throw error; msg('#loginMessage','Confira seu e-mail. Enviamos um link para entrar na sua conta.'); }
-    catch(err){ msg('#loginMessage',err.message); }
-  });
-  $('#logout').addEventListener('click',()=>client.auth.signOut());
-  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
-    ['orders','favorites','addresses','rewards'].forEach(t=>$('#tab-'+t).hidden=t!==b.dataset.tab);
+  document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.authMode)));
+  document.querySelectorAll('[data-toggle-password]').forEach(b=>b.addEventListener('click',()=>{
+    const input=$('#'+b.dataset.togglePassword); const visible=input.type==='password'; input.type=visible?'text':'password';
+    b.innerHTML=visible?'<i class="fa-regular fa-eye-slash"></i>':'<i class="fa-regular fa-eye"></i>'; b.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');
   }));
-  $('#addressForm').addEventListener('submit',async e=>{
-    e.preventDefault(); const data=Object.fromEntries(new FormData(e.currentTarget).entries()); data.is_default=!!e.currentTarget.is_default.checked;
-    try { await api('/api/customer/addresses',{method:'POST',body:JSON.stringify(data)}); e.currentTarget.reset(); await load(); alert('Endereço salvo com sucesso.'); } catch(err){alert(err.message);}
+  $('#loginForm').addEventListener('submit',async e=>{
+    e.preventDefault(); msg('#loginMessage','Verificando seus dados...');
+    try { const {data,error}=await client.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#loginPassword').value}); if(error) throw error; session=data.session; await load(); }
+    catch(err){msg('#loginMessage',err.message==='Invalid login credentials'?'E-mail ou senha incorretos. Confira os dados ou recupere sua senha.':err.message);}
   });
+  $('#signupForm').addEventListener('submit',async e=>{
+    e.preventDefault(); const password=$('#signupPassword').value;
+    if(password!==$('#signupPasswordConfirm').value){msg('#loginMessage','As senhas não coincidem.');return;}
+    msg('#loginMessage','Criando sua conta...');
+    try { const {data,error}=await client.auth.signUp({email:$('#signupEmail').value.trim(),password,options:{data:{full_name:$('#signupName').value.trim()},emailRedirectTo:location.origin+'/minha-conta.html'}}); if(error) throw error;
+      if(data.session){session=data.session; await load();} else {msg('#loginMessage','Cadastro iniciado! Confira seu e-mail para confirmar a conta e depois entre com sua senha.');setMode('login');$('#email').value=$('#signupEmail').value.trim();}
+    } catch(err){msg('#loginMessage',err.message);}
+  });
+  $('#forgotPassword').addEventListener('click',()=>{$('#resetEmail').value=$('#email').value.trim();$('#resetMessage').textContent='';$('#resetMessage').classList.remove('error');$('#resetModal').hidden=false;setTimeout(()=>$('#resetEmail').focus(),80);});
+  $('#closeReset').addEventListener('click',()=>$('#resetModal').hidden=true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#resetModal').hidden)$('#resetModal').hidden=true;});
+  $('#resetModal').addEventListener('click',e=>{if(e.target===$('#resetModal'))$('#resetModal').hidden=true;});
+  $('#resetForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#resetEmail').value.trim();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Enviando mensagem...';msg('#resetMessage','');$('#resetMessage').classList.remove('error');try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/minha-conta.html'});if(error)throw error;msg('#resetMessage',`Pronto! Se ${email} estiver cadastrado, você receberá um e-mail com o link para criar uma nova senha. Confira também o spam e as promoções.`);$('#resetMessage').classList.remove('error');}catch(err){msg('#resetMessage',err.message==='Email rate limit exceeded'?'Aguarde alguns minutos antes de solicitar outro link.':err.message);$('#resetMessage').classList.add('error');}finally{button.disabled=false;button.innerHTML='<i class="fa-regular fa-paper-plane"></i> Enviar link para meu e-mail';}});
+  $('#newPasswordForm').addEventListener('submit',async e=>{e.preventDefault();if($('#newPassword').value!==$('#newPasswordConfirm').value){msg('#newPasswordMessage','As senhas não coincidem.');return;}msg('#newPasswordMessage','Salvando...');try{const {error}=await client.auth.updateUser({password:$('#newPassword').value});if(error)throw error;$('#newPasswordModal').hidden=true;msg('#loginMessage','Senha atualizada com sucesso. Você já pode acessar sua conta.');}catch(err){msg('#newPasswordMessage',err.message);}});
+  $('#logout').addEventListener('click',()=>client.auth.signOut());
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['orders','favorites','addresses','rewards'].forEach(t=>$('#tab-'+t).hidden=t!==b.dataset.tab);}));
+  $('#addressForm').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());data.is_default=!!e.currentTarget.is_default.checked;try{await api('/api/customer/addresses',{method:'POST',body:JSON.stringify(data)});e.currentTarget.reset();await load();alert('Endereço salvo com sucesso.');}catch(err){alert(err.message);}});
+  async function init(){try{const cfg=await fetch('/api/public-config').then(r=>r.json());if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw new Error(cfg.error||'Configuração de login indisponível.');client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);const {data:{session:s}}=await client.auth.getSession();session=s;
+    const {data:{subscription}}=client.auth.onAuthStateChange(async(event,s)=>{session=s;if(event==='PASSWORD_RECOVERY'){$('#newPasswordModal').hidden=false;return;}if(s){try{await load();}catch(e){msg('#loginMessage',e.message);$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}}else{$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}});
+    if(session){try{await load();}catch(e){msg('#loginMessage',e.message);}}
+    if(location.hash.includes('type=recovery'))$('#newPasswordModal').hidden=false;
+  }catch(e){msg('#loginMessage',e.message);}}
   init();
 })();
