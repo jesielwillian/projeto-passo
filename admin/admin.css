@@ -109,20 +109,40 @@ a {
 }
 
 .login-card {
-  display: flex;
-  width: min(100%, 440px);
-  flex-direction: column;
-  gap: 13px;
-  padding: 42px;
+  display: grid;
+  width: min(100%, 900px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  padding: clamp(30px, 5vw, 54px);
   border: 1px solid var(--admin-line);
   border-radius: 28px;
   background: linear-gradient(145deg, #112019, #0b1511 70%);
   box-shadow: var(--admin-shadow);
 }
 
-.login-card .brand {
-  margin-bottom: 28px;
+.login-copy,
+.login-fields {
+  min-width: 0;
 }
+
+.login-copy .brand {
+  margin-bottom: 34px;
+}
+
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 26px;
+  border: 1px solid var(--admin-line);
+  border-radius: 20px;
+  background: rgba(4, 12, 8, .38);
+}
+
+.login-fields .btn { width: 100%; }
+.login-fields small { margin-top: 3px; }
+.login-fields .form-error { margin: 0; }
 
 .login-card h1 {
   margin: 5px 0 0;
@@ -130,7 +150,8 @@ a {
   letter-spacing: -2.5px;
 }
 
-.login-card>p {
+.login-copy>p {
+  max-width: 360px;
   margin: 0 0 12px;
   color: var(--admin-muted);
   line-height: 1.7;
@@ -1159,8 +1180,15 @@ dialog::backdrop {
   }
 
   .login-card {
+    width: min(100%, 480px);
+    grid-template-columns: 1fr;
+    gap: 22px;
     padding: 31px 24px;
   }
+
+  .login-copy .brand { margin-bottom: 22px; }
+  .login-copy h1 { font-size: clamp(32px, 9vw, 42px); }
+  .login-fields { padding: 20px; }
 
   .product-form {
     padding: 21px;
@@ -2356,3 +2384,14 @@ td .admin-custom-select>.custom-select-trigger {
   font-size: 12px;
 }
 .login-card .text-button:disabled { cursor: wait; opacity: .55; }
+
+
+/* PASSO EXPRESS — controles de rastreamento demonstrativo */
+.express-toggle{align-items:center;background:#14231b;border:1px solid #3b5a43;border-radius:999px;color:#d9f6c3;cursor:pointer;display:inline-flex;font:700 11px var(--font);gap:8px;justify-content:center;min-height:34px;padding:0 12px;transition:background .2s,border-color .2s,color .2s}
+.express-toggle:hover:not(:disabled){background:#c8ff00;border-color:#c8ff00;color:#07100f}
+.express-toggle.is-active{background:#c8ff0018;border-color:#c8ff00;color:#c8ff00}
+.express-toggle:disabled{cursor:not-allowed;opacity:.42}
+.express-state{color:#8da397;display:block;font-size:10px;margin-top:5px;white-space:nowrap}
+@media(max-width:900px){#ordersView .table-wrap{overflow-x:auto}#ordersView table{min-width:1040px}}
+
+.express-preview-link{color:#c8ff00;display:inline-block;font-size:10px;font-weight:700;margin-top:6px;text-decoration:none}.express-preview-link:hover{text-decoration:underline;text-underline-offset:3px}
