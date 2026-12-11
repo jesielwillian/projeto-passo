@@ -5486,3 +5486,206 @@ a:focus-visible {
 .viewer-info .viewer-rating-card {
   padding-bottom: 18px;
 }
+
+/* ================================================================
+   VISUALIZADOR DE PRODUTO — LAYOUT COMPACTO
+   ================================================================ */
+
+.product-viewer-panel {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  height: min(680px, calc(100vh - 32px));
+  max-height: calc(100vh - 32px);
+  width: min(940px, calc(100vw - 40px));
+}
+
+.viewer-media {
+  min-height: 0;
+}
+
+.viewer-info {
+  padding: 24px;
+}
+
+.viewer-info h2 {
+  font-size: clamp(28px, 2.7vw, 38px);
+  margin: 5px 0 9px;
+}
+
+.viewer-info p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 9px 0 12px;
+}
+
+.viewer-meta {
+  padding: 10px 0;
+}
+
+.viewer-rating-card {
+  margin-bottom: 12px;
+  padding: 11px 12px;
+}
+
+.viewer-rating-main {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.viewer-rating-main > span,
+.viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  min-height: 0;
+  opacity: 1;
+  text-align: left;
+  visibility: visible;
+  width: 100%;
+}
+
+.rating-stars {
+  gap: 5px;
+}
+
+.rating-star {
+  height: 29px;
+  width: 29px;
+}
+
+.rating-star i {
+  font-size: 20px;
+}
+
+.viewer-rating-foot {
+  font-size: 8px;
+  margin-top: 7px;
+}
+
+.viewer-size-head {
+  margin-bottom: 8px;
+}
+
+.viewer-size-grid {
+  gap: 6px;
+}
+
+.size-option {
+  border-radius: 9px;
+  min-height: 34px;
+}
+
+.viewer-size-hint {
+  margin-top: 5px;
+}
+
+.viewer-size-block {
+  margin-bottom: 10px;
+}
+
+.viewer-add {
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .product-viewer-panel {
+    height: min(88svh, 760px);
+    max-height: 88svh;
+    width: min(520px, calc(100vw - 16px));
+  }
+
+  .viewer-media {
+    flex: 0 0 clamp(170px, 27svh, 230px);
+    min-height: 0;
+  }
+
+  .viewer-info {
+    gap: 0;
+    padding: 16px 18px 18px;
+  }
+
+  .viewer-info h2 {
+    font-size: clamp(25px, 7vw, 32px);
+    margin: 4px 0 7px;
+  }
+
+  .viewer-info p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 8px 0 10px;
+  }
+
+  .viewer-rating-card {
+    margin-bottom: 10px;
+    padding: 10px 11px;
+  }
+
+  .viewer-rating-main {
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .viewer-rating-main > span,
+  .viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+    display: block;
+    font-size: 9px;
+    line-height: 1.35;
+    text-align: left;
+    visibility: visible;
+  }
+
+  .rating-stars {
+    gap: 3px;
+  }
+
+  .rating-star {
+    height: 27px;
+    width: 27px;
+  }
+
+  .rating-star i {
+    font-size: 17px;
+  }
+
+  .viewer-rating-foot {
+    margin-top: 6px;
+  }
+
+  .viewer-size-head {
+    margin-bottom: 7px;
+  }
+
+  .viewer-size-grid {
+    gap: 5px;
+  }
+
+  .size-option {
+    min-height: 32px;
+  }
+
+  .viewer-size-block {
+    margin-bottom: 8px;
+  }
+
+  .viewer-add {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .viewer-info {
+    padding: 13px 14px 15px;
+  }
+
+  .viewer-media {
+    flex-basis: 155px;
+  }
+
+  .viewer-rating-card {
+    padding: 9px 10px;
+  }
+}
+

@@ -766,6 +766,7 @@
       }
     }
   });
+
   // Pré-visualização progressiva das estrelas ao passar o mouse.
   document.addEventListener("pointerover", (e) => {
     const star = e.target.closest?.(".product-rating-stars i, .rating-stars .rating-star");
