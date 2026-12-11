@@ -289,7 +289,7 @@
     function renderViewerRating(product) {
         const saved = Number(userRatings[product.id] || 0);
         const rating = getProductRating(product);
-        const stars = [1,2,3,4,5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star"></i></button>`).join("");
+        const stars = [1,2,3,4,5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i></button>`).join("");
         $("#viewerRatingStars").innerHTML = stars;
         $("#viewerRatingValue").textContent = rating.average.toFixed(1);
         $("#viewerRatingHint").textContent = saved ? "Sua avaliação está salva neste dispositivo." : "Toque em uma estrela para avaliar";
@@ -309,9 +309,9 @@
         $("#viewerPrice").textContent = money(product.price);
         $("#viewerDescription").textContent = product.desc;
         renderViewerRating(product);
-        $("#viewerSize").innerHTML = sizes.map((size) => `<button type="button" class="size-option" data-viewer-size="${size}">${size}</button>`).join("");
-        $("#viewerSizeHint").textContent = "Selecione seu tamanho";
-        $("#viewerAdd").disabled = true;
+        $("#viewerSize").innerHTML = sizes.map((size) => `<button type="button" class="size-option" data-viewer-size="${size}" aria-pressed="false">${size}</button>`).join("");
+        $("#viewerSizeHint").textContent = "Escolha um tamanho para liberar a compra";
+        $("#viewerAdd").disabled = false;
         $("#viewerAdd").dataset.productId = product.id;
         $("#productViewer").classList.add("active");
         $("#productViewer").setAttribute("aria-hidden", "false");
@@ -448,14 +448,15 @@
         const sizeButton = e.target.closest("[data-viewer-size]");
         if (sizeButton) {
             viewerSelection.size = Number(sizeButton.dataset.viewerSize);
-            $$("[data-viewer-size]").forEach((button) => button.classList.toggle("active", button === sizeButton));
+            $$("[data-viewer-size]").forEach((button) => { const selected = button === sizeButton; button.classList.toggle("active", selected); button.setAttribute("aria-pressed", String(selected)); });
             $("#viewerSizeHint").textContent = `Tamanho ${viewerSelection.size} selecionado`;
             $("#viewerAdd").disabled = false;
         }
     });
     $("#viewerAdd").addEventListener("click", () => {
         if (!viewerSelection.size) {
-            $("#viewerSizeHint").textContent = "Escolha um tamanho para continuar";
+            $("#viewerSizeHint").textContent = "Selecione um tamanho acima para adicionar à sacola";
+            $("#viewerSize").scrollIntoView({ behavior: "smooth", block: "center" });
             return;
         }
         addToCart(viewerSelection.id, viewerSelection.colorIndex, viewerSelection.size);

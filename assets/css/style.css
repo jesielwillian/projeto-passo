@@ -1121,7 +1121,7 @@ img {
 .remove-item:hover {
   background: rgba(255, 92, 64, .16);
   border-color: rgba(255, 154, 130, .35);
-  transform: translateY(-1px);
+  transform: none;
 }
 
 /*================================================================
@@ -4484,54 +4484,47 @@ body {
   gap: 7px;
 }
 
-/* Cinco estrelas minimalistas: contorno dourado, sem caixas ou fundo. */
+/* Cinco estrelas premium: contorno dourado fino, preenchimento sólido e sem animação. */
 .rating-star {
   appearance: none;
   -webkit-appearance: none;
   align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 4px;
-  box-shadow: none;
-  color: #f4c542;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  color: #d7ad42;
   cursor: pointer;
   display: grid;
-  height: 34px;
+  height: 36px;
   padding: 0;
   place-items: center;
-  transition: transform .24s cubic-bezier(.2,.8,.2,1), color .24s ease, filter .24s ease;
-  width: 30px;
+  width: 32px;
   -webkit-tap-highlight-color: transparent;
 }
 
 .rating-star i {
-  font-size: 23px;
+  color: currentColor;
+  font-size: 24px;
   line-height: 1;
-  transition: transform .24s cubic-bezier(.2,.8,.2,1), text-shadow .24s ease;
 }
 
-.rating-star:hover {
-  color: #ffd95e;
-  transform: translateY(-2px) scale(1.1);
+.rating-star:hover,
+.rating-star:active {
+  color: #e4bd59;
+  transform: none !important;
+  filter: none;
 }
 
-.rating-star.active {
-  color: #f4c542;
-  filter: drop-shadow(0 2px 7px rgba(244,197,66,.2));
-}
-
-.rating-star.active i {
-  text-shadow: 0 0 12px rgba(244,197,66,.2);
-  transform: scale(1.04);
+.rating-star.active,
+.rating-star.active:hover {
+  color: #e5b93f;
+  filter: none;
 }
 
 .rating-star:focus-visible {
-  outline: 2px solid #f4c542;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rating-star, .rating-star i { transition: none; }
+  outline: 1px solid #e5b93f;
+  outline-offset: 3px;
 }
 
 .viewer-rating-main > span {
@@ -5285,7 +5278,7 @@ body {
   background: rgba(186, 255, 0, .16);
   border-color: #baff00;
   color: #baff00;
-  transform: translateY(-1px);
+  transform: none;
 }
 
 /* AVALIAÇÃO — cinco estrelas visíveis nos cards */
@@ -5315,7 +5308,7 @@ body {
 .product-rating-stars i {
   color: #59635c;
   font-size: 10px;
-  transition: color .18s ease, transform .18s ease;
+  transition: none;
 }
 
 .product-rating-stars i.is-filled {
@@ -5323,7 +5316,7 @@ body {
 }
 
 .product-name-row .rating.rating-trigger:hover .product-rating-stars i.is-filled {
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .product-rating-value {
