@@ -165,8 +165,21 @@
         }
     };
 
-    setPaymentAvailability(false);
-    checkPaymentAvailability();
+    if (empty) {
+        // Carrinho vazio: não consultar pagamento nem exibir estado de processamento.
+        submit.disabled = true;
+        submit.innerHTML = 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>';
+        paymentUnavailable.hidden = true;
+        paymentOptions.classList.add("is-disabled");
+        paymentOptions.querySelectorAll('input[name="payment"]').forEach((input) => {
+            input.disabled = true;
+        });
+    } else {
+        // A consulta é única, apenas para validar a disponibilidade do provedor.
+        submit.disabled = true;
+        submit.innerHTML = 'Verificando disponibilidade <i class="fa-solid fa-circle-notch fa-spin"></i>';
+        checkPaymentAvailability();
+    }
 
     // Os cupons são apenas apresentados no navegador; a validação e o cálculo oficiais ocorrem no servidor.
     $("#applyCoupon").addEventListener("click", () => {

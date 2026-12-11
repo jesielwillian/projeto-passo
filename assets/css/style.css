@@ -4048,3 +4048,35 @@ body {
 .coupon-entry input{min-width:0;flex:1;padding:11px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:#0b1512;color:#fff;text-transform:uppercase}
 .coupon-entry button{padding:0 15px;border:0;border-radius:9px;background:var(--lime,#c8ff00);color:#08100c;font-weight:800;cursor:pointer}
 .coupon-box small{display:block;margin-top:8px;color:var(--muted,#9aa49a);font-size:11px;line-height:1.5}
+
+
+/* CHECKOUT — estado de sacola vazia e espaçamento do rodapé */
+.checkout-main {
+  min-height: calc(100vh - 170px);
+  padding-bottom: clamp(56px, 8vh, 100px);
+}
+.checkout-empty {
+  margin-top: 24px;
+  margin-bottom: clamp(48px, 8vh, 88px);
+}
+.checkout-footer {
+  margin-top: 0;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+@media (max-width: 720px) {
+  .checkout-main {
+    min-height: calc(100vh - 140px);
+    padding-bottom: 48px;
+  }
+  .checkout-empty {
+    margin-top: 20px;
+    margin-bottom: 48px;
+    padding: 34px 20px;
+  }
+}
+
+/* O botão não simula uma tentativa de pagamento antes do envio do pedido. */
+#checkoutSubmit:disabled {
+  cursor: not-allowed;
+}
