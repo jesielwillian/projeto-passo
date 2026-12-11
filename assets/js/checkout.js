@@ -42,9 +42,6 @@
     // Recupera o carrinho local e prepara o resumo do pedido.
     const notice = $("#checkoutNotice");
     const submit = $("#checkoutSubmit");
-    const paymentUnavailable = $("#paymentUnavailable");
-    const paymentOptions = $("#paymentOptions");
-    let paymentAvailable = false;
     let cart = [];
     try {
         const saved = JSON.parse(localStorage.getItem("passo:cart") || "[]");
@@ -130,56 +127,15 @@
             block: "nearest",
         });
     };
-    const setPaymentAvailability = (available, message = "") => {
-        paymentAvailable = available;
-        submit.disabled = !available;
-        submit.innerHTML = available
-            ? 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>'
-            : 'Pagamento indisponível <i class="fa-solid fa-lock"></i>';
-        paymentUnavailable.hidden = available || empty;
-        paymentOptions.classList.toggle("is-disabled", !available);
-        paymentOptions.querySelectorAll('input[name="payment"]').forEach((input) => {
-            input.disabled = !available;
-        });
-        if (message) {
-            const paragraph = paymentUnavailable.querySelector("p");
-            if (paragraph) paragraph.textContent = message;
-        }
-    };
-
-    const checkPaymentAvailability = async () => {
-        if (empty) return;
-        try {
-            const response = await fetch("/api/health", {
-                headers: { Accept: "application/json" },
-                cache: "no-store",
-            });
-            const health = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error("Não foi possível consultar o serviço de pagamento.");
-            if (health.paymentConfigured === true) {
-                setPaymentAvailability(true);
-                return;
-            }
-            setPaymentAvailability(false);
-        } catch {
-            setPaymentAvailability(false, "Ainda não conseguimos validar a configuração do pagamento. A loja só poderá receber pedidos quando o backend e as credenciais do Mercado Pago estiverem configurados.");
-        }
-    };
-
-    if (empty) {
-        // Carrinho vazio: não consultar pagamento nem exibir estado de processamento.
+    // O botão não depende de uma consulta preventiva de saúde.
+    // A API valida credenciais e serviços ao receber o pedido e devolve o erro real,
+    // evitando bloquear o checkout por uma falha transitória no endpoint /api/health.
+    if (!empty) {
+        submit.disabled = false;
+        submit.innerHTML = 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>';
+    } else {
         submit.disabled = true;
         submit.innerHTML = 'Finalizar compra <i class="fa-solid fa-arrow-right"></i>';
-        paymentUnavailable.hidden = true;
-        paymentOptions.classList.add("is-disabled");
-        paymentOptions.querySelectorAll('input[name="payment"]').forEach((input) => {
-            input.disabled = true;
-        });
-    } else {
-        // A consulta é única, apenas para validar a disponibilidade do provedor.
-        submit.disabled = true;
-        submit.innerHTML = 'Verificando disponibilidade <i class="fa-solid fa-circle-notch fa-spin"></i>';
-        checkPaymentAvailability();
     }
 
     // Os cupons são apenas apresentados no navegador; a validação e o cálculo oficiais ocorrem no servidor.
@@ -202,10 +158,6 @@
         const form = event.currentTarget;
         if (!form.reportValidity() || empty)
             return;
-        if (!paymentAvailable) {
-            showNotice("O pagamento ainda não está disponível. A integração com o Mercado Pago precisa ser configurada antes de liberar a finalização da compra.");
-            return;
-        }
         if (submit.disabled)
             return;
         const data = new FormData(form);
