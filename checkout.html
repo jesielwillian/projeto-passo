@@ -110,7 +110,7 @@
 <label for="customerPhone">
          Celular *
         </label>
-<input autocomplete="tel" id="customerPhone" inputmode="tel" minlength="10" name="phone" placeholder="(11) 99999-9999" required="" type="tel"/>
+<input autocomplete="tel" id="customerPhone" inputmode="tel" maxlength="15" minlength="14" name="phone" placeholder="(00) 00000-0000" required="" type="tel"/>
 </div>
 </div>
 </section>
@@ -129,7 +129,7 @@
 <label for="customerCep">
          CEP *
         </label>
-<input autocomplete="postal-code" id="customerCep" inputmode="numeric" maxlength="9" minlength="8" name="cep" placeholder="00000-000" required=""/>
+<input autocomplete="postal-code" id="customerCep" inputmode="numeric" maxlength="9" minlength="9" name="cep" placeholder="00000-000" required=""/>
 </div>
 <div class="checkout-field">
 <label for="customerState">
@@ -375,5 +375,6 @@
 <!-- Script: Lógica de validação e envio do checkout -->
 <script defer="" src="assets/js/checkout.js">
 </script>
+<script src="assets/js/input-masks.js" defer></script>
 </body>
 </html>
