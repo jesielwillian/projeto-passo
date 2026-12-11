@@ -4133,3 +4133,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .checkout-empty .checkout-empty-cta { transition: none; }
 }
+
+/* PASSO LABS — refinamento de identificação e indicadores */
+#accountHeaderLink { display:inline-flex; align-items:center; gap:8px; }
+#accountHeaderLink i { color:var(--lime); font-size:12px; }
+.hero-metrics strong { font-variant-numeric:tabular-nums; }
+.hero-metrics small { line-height:1.5; }

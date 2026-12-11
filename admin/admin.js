@@ -2,6 +2,14 @@
   const cfg = window.PASSO_ADMIN_CONFIG || {};
   const $ = (id) => document.getElementById(id);
   const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value || 0));
+  const priceFromInput = value => {
+    let raw = String(value || '').trim().replace(/[^0-9,.-]/g, '');
+    if (!raw) return 0;
+    if (raw.includes(',')) raw = raw.replace(/\./g, '').replace(',', '.');
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  };
+  const formatPriceInput = value => (Number(value || 0)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const date = (value) => value ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value)) : '—';
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const statusLabel = (s) => ({ pending:'Pendente', paid:'Pago', processing:'Em preparação', shipped:'Enviado', delivered:'Entregue', cancelled:'Cancelado', creating:'Criando', approved:'Aprovado', aprovedd:'Aprovado', aproved:'Aprovado', rejected:'Recusado' }[s] || s || '—');
@@ -220,7 +228,7 @@
   function openProduct(p = null) {
     $('productError').textContent = ''; $('dialogTitle').textContent = p ? 'Editar produto' : 'Novo produto';
     selectedProductImage = null; if (imagePreviewObjectUrl) { URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = null; } $('pImageFile').value = '';
-    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? (p.price_cents != null ? p.price_cents/100 : p.price || 0) : ''; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
+    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? formatPriceInput(p.price_cents != null ? p.price_cents/100 : p.price || 0) : ''; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
   }
   async function uploadProductImage() {
     const file = selectedProductImage;
@@ -237,7 +245,7 @@
     const payload = {
       name: $('pName').value.trim(),
       category: $('pCategory').value.trim(),
-      price_cents: Math.round(Number($('pPrice').value) * 100),
+      price_cents: Math.round(priceFromInput($('pPrice').value) * 100),
       stock: Number($('pStock').value),
       image_url: $('pImage').value.trim() || null,
       active: $('pActive').checked,
@@ -384,11 +392,18 @@
 
     const input = stockStep ? $('pStock') : $('pPrice');
     const delta = Number(stockStep ? stockStep.dataset.stockStep : priceStep.dataset.priceStep);
-    const current = Number(input.value) || 0;
+    const current = stockStep ? (Number(input.value) || 0) : priceFromInput(input.value);
     const next = Math.max(0, current + delta);
-    input.value = stockStep ? String(Math.round(next)) : next.toFixed(2);
+    input.value = stockStep ? String(Math.round(next)) : formatPriceInput(next);
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  $('pPrice')?.addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/[^0-9,.-]/g, '').slice(0, 16);
+  });
+  $('pPrice')?.addEventListener('blur', e => {
+    const value = priceFromInput(e.target.value);
+    e.target.value = Number.isFinite(value) && e.target.value.trim() ? formatPriceInput(value) : '';
   });
   $('clearRecentOrders')?.addEventListener('click', () => {
     if (!confirm('Limpar a lista de pedidos recentes desta tela? Os pedidos continuam salvos na seção Pedidos.')) return;
