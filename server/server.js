@@ -172,6 +172,7 @@ app.get('/api/health', async (_req, res) => {
 app.post('/api/orders', async (req, res) => {
   if (!requireServices(res)) return;
   let reservedOrderId = null;
+  let orderStage = 'validar dados';
   try {
     const { customer, errors } = validateCustomer(req.body?.customer);
     if (errors.length) return res.status(400).json({ error: errors.join(' ') });
@@ -180,11 +181,13 @@ app.post('/api/orders', async (req, res) => {
     const requestId = req.get('Idempotency-Key') || req.body?.requestId;
     if (!isUuid(requestId)) return res.status(400).json({ error: 'Chave de tentativa inválida. Atualize a página e tente novamente.' });
 
+    orderStage = 'consultar pedido existente no Supabase';
     const { data: existing, error: existingError } = await supabase.from('orders').select('id,status,checkout_url').eq('client_request_id', requestId).maybeSingle();
     if (existingError) throw existingError;
     if (existing?.checkout_url && existing.status !== 'error') return res.json({ orderId: existing.id, checkoutUrl: existing.checkout_url });
     if (existing?.status === 'creating') return res.status(409).json({ error: 'Este pedido já está sendo preparado. Aguarde alguns segundos.' });
 
+    orderStage = 'validar produtos no Supabase';
     const items = await buildItems(req.body?.items);
     const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
     const shipping = subtotal >= SHIPPING_FREE_FROM ? 0 : SHIPPING_FEE;
@@ -199,6 +202,7 @@ app.post('/api/orders', async (req, res) => {
       status: 'creating', status_detail: null, payment_provider: 'mercado_pago',
       payment_method: paymentMethod, created_at: timestamp, updated_at: timestamp,
     };
+    orderStage = 'salvar pedido no Supabase';
     const { error: insertError } = await supabase.from('orders').insert(orderPayload);
     if (insertError) {
       if (insertError.code === '23505') {
@@ -209,6 +213,7 @@ app.post('/api/orders', async (req, res) => {
       throw insertError;
     }
     // Reserva de estoque transacional no Postgres para evitar venda acima do saldo.
+    orderStage = 'reservar estoque no Supabase';
     const { error: stockError } = await supabase.rpc('reserve_product_stock', { p_items: items.map((item) => ({ id: item.id, qty: item.qty })) });
     if (stockError) {
       await supabase.from('orders').update({ status: 'error', status_detail: 'Estoque insuficiente ou indisponível.', updated_at: now() }).eq('id', id);
@@ -242,6 +247,7 @@ app.post('/api/orders', async (req, res) => {
         payment_method: { not_allowed_types: paymentTypes[paymentMethod] } },
       items: payloadItems,
     };
+    orderStage = 'enviar pedido ao Mercado Pago';
     const mpResponse = await fetch('https://api.mercadopago.com/v1/orders', { method: 'POST', headers: { Authorization: `Bearer ${MP_ACCESS_TOKEN}`, 'Content-Type': 'application/json', Accept: 'application/json', 'X-Idempotency-Key': id }, body: JSON.stringify(mpPayload) });
     const mpData = await mpResponse.json().catch(() => ({}));
     if (!mpResponse.ok || !mpData.checkout_url || !mpData.id) {
@@ -250,11 +256,12 @@ app.post('/api/orders', async (req, res) => {
       console.error('Mercado Pago order creation failed:', mpResponse.status, JSON.stringify(mpData).slice(0, 700));
       return res.status(502).json({ error: 'Não foi possível iniciar o pagamento. Confira as credenciais e a configuração do Mercado Pago.' });
     }
+    orderStage = 'salvar retorno do Mercado Pago no Supabase';
     const { error: updateError } = await supabase.from('orders').update({ mp_order_id: String(mpData.id), payment_reference: String(mpData.id), checkout_url: String(mpData.checkout_url), status: normalizeStatus(mpData), status_detail: safeString(mpData.status_detail || '', 120), updated_at: now() }).eq('id', id);
     if (updateError) throw updateError;
     return res.status(201).json({ orderId: id, checkoutUrl: mpData.checkout_url });
   } catch (error) {
-    console.error('Order creation error:', error.message);
+    console.error('Order creation error at stage:', orderStage, error.message, error.stack || '');
     if (reservedOrderId) {
       try { await releaseStock(reservedOrderId); } catch (releaseError) { console.error('Stock release error:', releaseError.message); }
       await supabase.from('orders').update({ status: 'error', status_detail: 'Falha ao preparar o pagamento.', updated_at: now() }).eq('id', reservedOrderId);
