@@ -4268,7 +4268,7 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
   height: min(660px, calc(100vh - 30px));
   justify-self: center;
-  max-height: calc(100vh - 30px);
+  max-height: calc(80vh - 30px);
   overflow: hidden;
   position: relative;
   transform: translateY(24px) scale(.97);
@@ -6400,7 +6400,7 @@ a:focus-visible {
 
 @media (max-height: 650px) and (min-width: 761px) {
   .viewer-info {
-    padding-top: 14px;
+    padding-top: 40px;
     padding-bottom: 14px;
   }
 
