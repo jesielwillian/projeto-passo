@@ -221,7 +221,7 @@
   }
   async function createDriver(event) {
     event.preventDefault(); const button=$('createDriverButton'), msg=$('driverFormMessage'); msg.textContent=''; msg.classList.remove('is-success','is-error'); button.disabled=true;
-    try { await adminApi('/api/admin/drivers',{method:'POST',body:JSON.stringify({displayName:$('driverNameInput').value.trim(),email:$('driverEmailInput').value.trim(),phone:$('driverPhoneInput').value,password:$('driverPasswordInput').value})}); $('driverCreateForm').reset(); msg.classList.add('is-success'); msg.textContent='Acesso criado com sucesso. O entregador já pode entrar no portal em /entregador/. Envie a ele o e-mail e a senha inicial.'; showToast('success','Entregador cadastrado','Acesso individual criado e equipe atualizada.'); await loadDrivers(); }
+    try { await adminApi('/api/admin/drivers',{method:'POST',body:JSON.stringify({displayName:$('driverNameInput').value.trim(),email:$('driverEmailInput').value.trim(),phone:$('driverPhoneInput').value,password:$('driverPasswordInput').value})}); $('driverCreateForm').reset(); msg.classList.remove('is-error'); msg.classList.add('is-success'); msg.innerHTML='<span class="message-icon"><i class="fa-solid fa-check"></i></span><span>Acesso criado com sucesso. O entregador já pode entrar no portal em /entregador/. Envie a ele o e-mail e a senha inicial.</span>'; showToast('success','Entregador cadastrado','Acesso individual criado e equipe atualizada.'); await loadDrivers(); }
     catch(error){msg.classList.add('is-error'); msg.textContent=error.message;showToast('error','Não foi possível cadastrar',error.message)} finally {button.disabled=false;}
   }
   async function toggleDriver(userId,active) { try { await adminApi(`/api/admin/drivers/${encodeURIComponent(userId)}`,{method:'PATCH',body:JSON.stringify({active})}); await loadDrivers(); showToast('success','Cadastro atualizado',active?'Acesso do entregador ativado.':'Acesso do entregador desativado.'); } catch(error){showToast('error','Falha ao atualizar entregador',error.message)} }
@@ -248,7 +248,7 @@
   function openProduct(p = null) {
     $('productError').textContent = ''; $('dialogTitle').textContent = p ? 'Editar produto' : 'Novo produto';
     selectedProductImage = null; if (imagePreviewObjectUrl) { URL.revokeObjectURL(imagePreviewObjectUrl); imagePreviewObjectUrl = null; } $('pImageFile').value = '';
-    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? formatPriceInput(String((p.price_cents != null ? p.price_cents : Math.round(Number(p.price || 0) * 100)) / 100).replace('.', ','), true) : ''; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
+    $('productId').value = p?.id || ''; $('pName').value = p?.name || ''; $('pCategory').value = p?.category || ''; $('pPrice').value = p ? formatPriceInput(String(Math.max(5, p.price_cents != null ? p.price_cents : Math.round(Number(p.price || 0) * 100)) / 100).replace('.', ','), true) : '0,05'; $('pStock').value = p?.stock ?? 0; $('pImage').value = p?.image_url || p?.image || ''; setImagePreview($('pImage').value); $('pActive').checked = p?.active ?? true; $('productDialog').showModal();
   }
   async function uploadProductImage() {
     const file = selectedProductImage;
@@ -265,7 +265,7 @@
     const payload = {
       name: $('pName').value.trim(),
       category: $('pCategory').value.trim(),
-      price_cents: parsePriceCents($('pPrice').value),
+      price_cents: Math.max(5, parsePriceCents($('pPrice').value)),
       stock: Number($('pStock').value),
       image_url: $('pImage').value.trim() || null,
       active: $('pActive').checked,
@@ -420,8 +420,8 @@
   });
   const priceInput = $('pPrice');
   priceInput?.addEventListener('input', () => { const start = priceInput.selectionStart; const formatted = formatPriceInput(priceInput.value, false); priceInput.value = formatted; try { priceInput.setSelectionRange(formatted.length, formatted.length); } catch (_) {} });
-  priceInput?.addEventListener('blur', () => { if (priceInput.value.trim()) priceInput.value = formatPriceInput(priceInput.value, true); });
-  priceInput?.addEventListener('change', () => { if (priceInput.value.trim()) priceInput.value = formatPriceInput(priceInput.value, true); });
+  priceInput?.addEventListener('blur', () => { priceInput.value = formatPriceInput(priceInput.value.trim() || '0,05', true); if (parsePriceCents(priceInput.value) < 5) priceInput.value = '0,05'; });
+  priceInput?.addEventListener('change', () => { priceInput.value = formatPriceInput(priceInput.value.trim() || '0,05', true); if (parsePriceCents(priceInput.value) < 5) priceInput.value = '0,05'; });
   $('clearRecentOrders')?.addEventListener('click', () => {
     if (!confirm('Limpar a lista de pedidos recentes desta tela? Os pedidos continuam salvos na seção Pedidos.')) return;
     $('recentOrders').innerHTML = '<tr><td colspan="5" class="empty">Lista de recentes limpa. Os registros continuam em Pedidos.</td></tr>';

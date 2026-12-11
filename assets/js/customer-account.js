@@ -15,9 +15,15 @@
     $('#loginForm').hidden=mode!=='login'; $('#signupForm').hidden=mode!=='signup'; msg('#loginMessage','');
   };
   const load = async () => {
+    const localFavoriteIds = (()=>{try{return JSON.parse(localStorage.getItem('passo:favorites')||'[]').map(Number).filter(Number.isInteger)}catch(_){return []}})();
+    await Promise.all(localFavoriteIds.map(productId=>api('/api/customer/favorites',{method:'POST',body:JSON.stringify({productId})}).catch(()=>null)));
     account = await api('/api/customer/me');
     $('#loginPanel').hidden = true; $('#accountApp').hidden = false;
     $('#points').textContent = account.loyalty.points.toLocaleString('pt-BR');
+    const fullName = account.profile?.full_name || account.profile?.name || session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || 'Minha conta';
+    const shortName = fullName.trim().split(/\s+/)[0];
+    $('#customerHeaderName').textContent = shortName; $('#customerAccountLink').querySelector('i').className = 'fa-solid fa-circle-check';
+    try { localStorage.setItem('passo:customer-profile', JSON.stringify({name: fullName, email: session?.user?.email || ''})); } catch (_) {}
     const p = account.loyalty.points;
     $('#clubLevel').textContent = p >= 3000 ? 'Nível ELITE' : p >= 1000 ? 'Nível GOLD' : 'Nível START';
     $('#ordersList').innerHTML = account.orders.length ? account.orders.map(o => {
@@ -27,7 +33,10 @@
       return `<div class="item-row"><div><b>${escapeHtml(o.order_number || o.id.slice(0,8))}</b><div class="muted">${new Date(o.created_at).toLocaleDateString('pt-BR')} · ${status}</div><div class="muted">${(o.items||[]).map(i=>escapeHtml(i.name)).join(', ')}</div></div><div class="account-order-total"><b>${(Number(o.total_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b>${tracking}</div></div>`;
     }).join('') : '<p class="muted">Ainda não há pedidos vinculados a este e-mail.</p>';
     $('#addressesList').innerHTML = account.addresses.map(a=>`<div class="item-row address-row"><div><b>${escapeHtml(a.label)}</b><div class="muted">${escapeHtml(a.recipient)} · ${escapeHtml(a.address)}, ${escapeHtml(a.number)}${a.complement?`, ${escapeHtml(a.complement)}`:''} — ${escapeHtml(a.neighborhood)}, ${escapeHtml(a.city)}/${escapeHtml(a.state)} · CEP ${escapeHtml(a.cep)}</div></div><div class="address-actions">${a.is_default?'<span class="pill">Principal</span>':''}<button class="address-delete" type="button" data-delete-address="${escapeAttr(a.id)}" aria-label="Excluir endereço ${escapeAttr(a.label)}"><i class="fa-regular fa-trash-can"></i> Excluir</button></div></div>`).join('') || '<p class="muted">Você ainda não salvou endereços.</p>';
-    $('#favoritesList').innerHTML = account.favorites.length ? `<p>${account.favorites.length} produto(s) salvo(s).</p>` : '<p class="muted">Nenhum favorito sincronizado ainda.</p>';
+    const favoriteIds = (()=>{try{return JSON.parse(localStorage.getItem('passo:favorites')||'[]').map(Number)}catch(_){return []}})();
+    const favoriteNames = {1:'Breeze Knit',2:'Cloud Walk',3:'Daily Ease',4:'Move Air',5:'Pace Pro',6:'Terra Move',7:'Trail Flex',8:'Urban Flow'};
+    const favoriteItems = [...new Set([...favoriteIds, ...(account.favorites||[]).map(f=>Number(typeof f==='object'?(f.product_id||f.productId||f.id):f))])].filter(id=>favoriteNames[id]);
+    $('#favoritesList').innerHTML = favoriteItems.length ? favoriteItems.map(id=>`<div class="item-row favorite-account-row"><div><i class="fa-solid fa-heart"></i> <b>${favoriteNames[id]}</b></div><a class="pill" href="/#colecao">Ver produto <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>`).join('') : '<p class="muted">Nenhum favorito salvo ainda. Toque no coração de um produto para adicioná-lo aqui.</p>';
     $('#pointsHistory').innerHTML = account.loyalty.history.map(x=>`<div class="item-row"><span>${escapeHtml(x.description)}</span><b>${x.points>0?'+':''}${x.points} pts</b></div>`).join('') || '<p class="muted">Seus pontos aparecerão aqui após a primeira compra aprovada.</p>';
   };
   document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.authMode)));
@@ -60,7 +69,7 @@
   $('#addressForm').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());data.is_default=!!e.currentTarget.is_default.checked;try{await api('/api/customer/addresses',{method:'POST',body:JSON.stringify(data)});e.currentTarget.reset();await load();alert('Endereço salvo com sucesso.');}catch(err){alert(err.message);}});
   $('#addressesList').addEventListener('click',async e=>{const button=e.target.closest('[data-delete-address]');if(!button)return;const id=button.dataset.deleteAddress;if(!confirm('Tem certeza de que deseja excluir este endereço?'))return;button.disabled=true;try{await api('/api/customer/addresses',{method:'DELETE',body:JSON.stringify({id})});await load();}catch(err){alert(err.message);button.disabled=false;}});
   async function init(){try{const cfg=await fetch('/api/public-config').then(r=>r.json());if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw new Error(cfg.error||'Configuração de login indisponível.');client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);const {data:{session:s}}=await client.auth.getSession();session=s;
-    const {data:{subscription}}=client.auth.onAuthStateChange(async(event,s)=>{session=s;if(event==='PASSWORD_RECOVERY'){$('#newPasswordModal').hidden=false;return;}if(s){try{await load();}catch(e){msg('#loginMessage',e.message);$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}}else{$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}});
+    const {data:{subscription}}=client.auth.onAuthStateChange(async(event,s)=>{session=s;if(event==='PASSWORD_RECOVERY'){$('#newPasswordModal').hidden=false;return;}if(s){try{await load();}catch(e){msg('#loginMessage',e.message);$('#loginPanel').hidden=false;$('#accountApp').hidden=true;}}else{$('#loginPanel').hidden=false;$('#accountApp').hidden=true;$('#customerHeaderName').textContent='Minha conta';$('#customerAccountLink').querySelector('i').className='fa-regular fa-user';try{localStorage.removeItem('passo:customer-profile')}catch(_){}}});
     if(session){try{await load();}catch(e){msg('#loginMessage',e.message);}}
     if(location.hash.includes('type=recovery'))$('#newPasswordModal').hidden=false;
   }catch(e){msg('#loginMessage',e.message);}}

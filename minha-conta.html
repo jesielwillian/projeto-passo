@@ -35,7 +35,7 @@
 .login-form-wrap label,.account-panel label{display:block;font-size:11px;font-weight:700;color:#dce7df;margin:0 0 9px;letter-spacing:.05em}
 .field{display:block;width:100%;padding:15px 16px;border-radius:14px;border:1px solid #315044;background:#091512;color:#f0f7f3;margin:8px 0 19px;outline:none;font-size:13px;min-height:49px;transition:border-color .2s,box-shadow .2s}
 .field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c8ff0018}.field::placeholder{color:#718078}
-.password-wrap{position:relative}.password-wrap .field{padding-right:54px}.password-toggle{position:absolute;right:9px;top:14px;width:38px;height:38px;border:1px solid #315044;border-radius:11px;background:#102019;color:#c8d8ce;cursor:pointer}.password-toggle:hover{color:var(--lime);border-color:var(--lime)}
+.password-wrap{position:relative}.password-wrap .field{padding-right:54px}.password-toggle{position:absolute;right:9px;top:6px;display:grid;place-items:center;width:38px;height:38px;border:1px solid transparent;border-radius:11px;background:#102019;color:#c8d8ce;cursor:pointer;transition:border-color .2s,color .2s,background .2s}.password-toggle:hover,.password-toggle:focus-visible{border-color:#315044;color:var(--lime);outline:none}
 .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:#07100f;border:1px solid var(--lime);padding:14px 21px;border-radius:999px;font:700 12px var(--display);letter-spacing:.02em;cursor:pointer;transition:.2s;min-height:46px}
 .action:hover{background:#e2ff7c;border-color:#e2ff7c;transform:translateY(-2px)}.action.secondary{background:transparent;color:#eaf2ed;border-color:#45634f}.action.secondary:hover{background:#c8ff0010;color:var(--lime);border-color:var(--lime)}
 .auth-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.text-action{border:0;background:transparent;color:var(--lime);font-size:12px;font-weight:700;cursor:pointer;padding:7px 0}.text-action:hover{text-decoration:underline}
@@ -83,8 +83,16 @@
 .account-panel input[type="checkbox"]:focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
 .login-form-wrap .action,.account-panel .action,.auth-modal-card .action{font:700 12px var(--display);letter-spacing:.02em;border-radius:999px;min-height:46px;padding:13px 22px;}
 .login-form-wrap .action:hover,.account-panel .action:hover{transform:translateY(-2px);}
-.password-toggle{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#102019;border:1px solid #45634f;}
+.password-toggle{position:absolute;right:9px;top:6px;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#102019;border:1px solid transparent;color:#c8d8ce;cursor:pointer;transition:border-color .2s,color .2s;}
 .auth-switch button{border-radius:999px;}
+.auth-links .text-action{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:9px 13px;border:1px solid #365343;border-radius:11px;background:#102019;color:#c8d8ce;text-decoration:none;transition:.2s}
+.auth-links .text-action:hover{border-color:var(--lime);background:#c8ff0012;color:var(--lime);text-decoration:none;transform:translateY(-1px)}
+.auth-form>button.action,.login-form-wrap .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--lime);background:var(--lime);color:#07100f;box-shadow:0 10px 28px #c8ff0017;transition:.2s}
+.auth-form>button.action:hover,.login-form-wrap .action:hover{background:#d8ff52;border-color:#d8ff52;box-shadow:0 14px 32px #c8ff0024}
+.auth-form>button.action:focus-visible,.auth-links .text-action:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.favorite-account-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #294237;border-radius:14px;padding:14px 16px;margin:10px 0;background:#091510}
+.favorite-account-row>div{display:flex;align-items:center;gap:10px}.favorite-account-row>div i{color:var(--lime)}
+
 @media(max-width:520px){.club-card{padding:24px 20px;}.club-card h2{gap:10px;}#clubLevel{margin-top:18px;}.collection-link{width:100%;}}
 @media(max-width:520px){.auth-modal{padding:12px}.auth-modal-card{padding:30px 22px 24px;border-radius:24px}.modal-close{right:14px;top:14px}}
 @media(max-width:800px){.account-shell{width:min(100% - 32px,1240px);padding-top:36px}.login-card{grid-template-columns:1fr;gap:24px;padding:28px 22px}.account-grid{grid-template-columns:1fr;gap:16px}.account-nav{position:static;display:flex;overflow:auto;gap:5px;padding:10px}.account-nav button{white-space:nowrap;width:auto;margin:0}.account-head{align-items:flex-start;flex-direction:column}.account-head>.pill{align-self:flex-start}}
@@ -92,6 +100,10 @@
 
 .address-row{align-items:center;gap:16px}.address-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.address-delete{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #754747;border-radius:999px;background:#251312;color:#ffb3a9;font:700 11px var(--display);cursor:pointer;transition:.2s}.address-delete:hover{background:#512321;border-color:#bd665b;color:#fff}.address-delete:disabled{opacity:.55;cursor:wait}
 @media(max-width:520px){.address-row{align-items:flex-start}.address-actions{width:100%;justify-content:space-between}}
+    .account-nav button{gap:11px;transition:.2s}.account-nav button i{width:18px;text-align:center;color:#91a69a}.account-nav button.active i,.account-nav button:hover i{color:var(--lime)}
+    .account-nav button#logout{color:#d7aaa3}.account-nav button#logout i{color:#e18b80}.account-nav button#logout:hover{background:#ff575711;color:#ffb0a8}
+    .account-back{display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:.2s}.account-back:hover{background:#c8ff0012;border-color:var(--lime);color:var(--lime)}
+    .account-auth-link{display:inline-flex;align-items:center;gap:8px}
   </style>
   <style>
    .account-order-total{display:grid;justify-items:start;gap:10px;min-width:190px}.account-tracking{display:grid;gap:6px;padding:11px 12px;border:1px solid #c8ff0030;border-radius:12px;background:#c8ff0009}.account-tracking-label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#91a69a}.account-tracking strong{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#c8ff00;overflow-wrap:anywhere}.account-tracking-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-tracking{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff08;color:inherit;font:700 10px 'DM Sans',sans-serif;cursor:pointer}.copy-tracking:hover{border-color:#c8ff0066;color:#c8ff00}.item-row{gap:18px;align-items:start}@media(max-width:600px){.item-row{display:grid;grid-template-columns:1fr}.account-order-total{min-width:0;width:100%}}
@@ -131,8 +143,8 @@
      <a href="/#newsletter">
       Novidades
      </a>
-     <a aria-current="page" href="/minha-conta.html">
-      Minha conta
+     <a aria-current="page" href="/minha-conta.html" id="customerAccountLink">
+      <i class="fa-regular fa-user"></i> <span id="customerHeaderName">Minha conta</span>
      </a>
      <a href="/rastreio.html">
       Rastrear pedido
@@ -171,9 +183,7 @@
       Seus pedidos, favoritos e benef&iacute;cios em um s&oacute; lugar.
      </p>
     </div>
-    <a class="pill" href="/">
-     &larr; Voltar &agrave; loja
-    </a>
+    <a class="pill account-back" href="/"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
    </div>
    <!-- seção: acesso e cadastro do cliente -->
    <section class="login-card" id="loginPanel">
@@ -386,21 +396,11 @@
     </div>
     <div class="account-grid">
      <aside class="account-nav">
-      <button class="active" data-tab="orders">
-       Meus pedidos
-      </button>
-      <button data-tab="favorites">
-       Favoritos
-      </button>
-      <button data-tab="addresses">
-       Endere&ccedil;os
-      </button>
-      <button data-tab="rewards">
-       PASSO CLUB
-      </button>
-      <button id="logout">
-       Sair da conta
-      </button>
+      <button class="active" data-tab="orders"><i class="fa-solid fa-box-open"></i> Meus pedidos</button>
+      <button data-tab="favorites"><i class="fa-solid fa-heart"></i> Favoritos</button>
+      <button data-tab="addresses"><i class="fa-solid fa-location-dot"></i> Endereços</button>
+      <button data-tab="rewards"><i class="fa-solid fa-crown"></i> PASSO CLUB</button>
+      <button id="logout"><i class="fa-solid fa-right-from-bracket"></i> Sair da conta</button>
      </aside>
      <div>
       <!-- seção: meus pedidos -->

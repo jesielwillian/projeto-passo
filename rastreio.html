@@ -28,7 +28,8 @@
 .timeline .step.current{color:var(--lime)}
 .timeline .step.current:before{width:17px;height:17px;top:-2px;border-color:var(--lime);background:#0d1b15;box-shadow:0 0 0 5px #c8ff0025,0 0 18px #c8ff0080}
 @media(max-width:560px){.timeline{gap:5px;padding:0 4px;margin:25px 0 20px}.timeline:before,.timeline:after{left:8px;right:8px}.timeline:after{width:calc((100% - 16px)*var(--progress))}.timeline .step{font-size:9px;padding:24px 1px 0;line-height:1.4}.timeline .step:before{width:11px;height:11px}.timeline .step.current:before{width:15px;height:15px;top:-2px}}
-  </style>
+  .tracking-account-link{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #45634f;border-radius:999px;background:#102019;color:#dce7df;transition:.2s}.tracking-account-link:hover{border-color:var(--lime);background:#c8ff0012;color:var(--lime)}
+</style>
  </head>
  <body>
   <!-- seção: cabeçalho e identidade visual -->
@@ -39,10 +40,10 @@
      .
     </b>
    </a>
-   <a class="back" href="/minha-conta.html">
+   <a class="back tracking-account-link" href="/minha-conta.html">
     <i class="fa-solid fa-arrow-left">
     </i>
-    Minha conta
+    <i class="fa-regular fa-user"></i> Minha conta
    </a>
   </header>
   <!-- seção: conteúdo principal da página -->
