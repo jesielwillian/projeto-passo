@@ -348,12 +348,12 @@
     <img class="product-main-image" data-product-image src="${p.colors[0]?.image || p.image}" alt="${p.name} — ${p.colors[0]?.name || "cor padrão"}" loading="lazy">
     <span class="product-tag">${p.label}</span>
     <div class="product-image-actions">
-      <button class="favorite-btn ${favorites.has(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.has(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><i class="${favorites.has(p.id) ? "fa-solid" : "fa-light"} fa-heart"></i></button>
+      <button class="favorite-btn ${favorites.has(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.has(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><i class="${favorites.has(p.id) ? "fa-solid" : "fa-regular"} fa-heart"></i></button>
       <button class="view-product-btn" data-view-product="${p.id}" aria-label="Visualizar ${p.name}" title="Visualizar produto"><i class="fa-solid fa-eye"></i></button>
     </div>
     <button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button>
   </div>
-  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i class="fa-light fa-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}"></i>`).join("")}</span><span class="product-rating-value">${rating.count ? rating.average.toFixed(1) : "Avaliar"}</span><span class="product-rating-count">(${rating.count})</span></button></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
+  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i class="fa-regular fa-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}"></i>`).join("")}</span><span class="product-rating-value">${rating.count ? rating.average.toFixed(1) : "Avaliar"}</span><span class="product-rating-count">(${rating.count})</span></button></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
  </article>`;
   }
   function updateFavorites() {
@@ -369,7 +369,7 @@
     );
     const icon = button.querySelector("i");
     icon.classList.toggle("fa-solid", count > 0);
-    icon.classList.toggle("fa-light", count === 0);
+    icon.classList.toggle("fa-regular", count === 0);
     try {
       localStorage.setItem("passo:favorites", JSON.stringify([...favorites]));
     } catch {}
@@ -603,7 +603,7 @@
     const stars = [1, 2, 3, 4, 5]
       .map(
         (n) =>
-          `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-light"} fa-star" aria-hidden="true"></i></button>`,
+          `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i></button>`,
       )
       .join("");
     $("#viewerRatingStars").innerHTML = stars;
