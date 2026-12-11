@@ -229,7 +229,7 @@ a {
   border: 1px solid transparent;
   border-radius: 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   transition: transform .2s, background .2s, border-color .2s;
 }
 
