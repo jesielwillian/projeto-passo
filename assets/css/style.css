@@ -6331,3 +6331,126 @@ a:focus-visible {
   .viewer-size-block { margin-bottom: 6px; }
   .viewer-add { min-height: 40px; }
 }
+
+
+/* Espaçamento solicitado: 15px entre cada bloco principal da modal. */
+.viewer-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 18px 22px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.viewer-info > .product-category,
+.viewer-info > h2,
+.viewer-info > .viewer-meta,
+.viewer-info > p,
+.viewer-info > .viewer-rating-card,
+.viewer-info > .viewer-size-block,
+.viewer-info > .viewer-add {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.viewer-info > .product-category {
+  line-height: 1.2;
+}
+
+.viewer-info > h2 {
+  line-height: 1.08;
+}
+
+.viewer-info > .viewer-meta {
+  padding: 0;
+  min-height: 20px;
+}
+
+.viewer-info > p {
+  line-height: 1.35;
+}
+
+.viewer-info > .viewer-rating-card {
+  padding: 9px 12px;
+}
+
+.viewer-info .viewer-rating-main {
+  margin-top: 5px;
+  gap: 4px;
+}
+
+.viewer-info .viewer-rating-foot {
+  margin-top: 4px;
+}
+
+.viewer-info .viewer-size-head {
+  margin-bottom: 6px;
+}
+
+.viewer-info .viewer-size-grid {
+  gap: 5px;
+}
+
+.viewer-info .size-option {
+  min-height: 30px;
+}
+
+.viewer-info .viewer-size-hint {
+  margin-top: 3px;
+  min-height: 10px;
+}
+
+.viewer-info > .viewer-add {
+  min-height: 41px;
+}
+
+@media (max-width: 760px) {
+  .viewer-info {
+    gap: 15px;
+    padding: 12px 16px 14px;
+  }
+
+  .viewer-info > h2 {
+    font-size: clamp(22px, 5.5vw, 28px);
+  }
+
+  .viewer-info > .viewer-rating-card {
+    padding: 8px 10px;
+  }
+
+  .viewer-info .rating-star {
+    width: 22px;
+    height: 22px;
+  }
+
+  .viewer-info .rating-star i {
+    font-size: 16px;
+  }
+
+  .viewer-info .size-option {
+    min-height: 28px;
+  }
+
+  .viewer-info > .viewer-add {
+    min-height: 39px;
+  }
+}
+
+@media (max-height: 700px) {
+  .viewer-info {
+    gap: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .viewer-info > .viewer-rating-card {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .viewer-info .viewer-rating-foot {
+    display: none;
+  }
+}
