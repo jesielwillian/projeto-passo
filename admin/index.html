@@ -1,799 +1,813 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="#07100f" name="theme-color"/>
-  <meta content="Painel administrativo da loja Passo Labs." name="description"/>
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="#07100f" name="theme-color" />
+  <meta content="Painel administrativo da loja Passo Labs." name="description" />
   <title>
-   Passo Labs &middot; Administra&ccedil;&atilde;o
+    Passo Labs &middot; Administra&ccedil;&atilde;o
   </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
-  <link href="/admin/admin.css" rel="stylesheet"/>
-  <link href="/favicon.ico?v=4" rel="icon" sizes="any"/>
-  <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png"/>
- </head>
- <body>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
+  <link href="/admin/admin.css" rel="stylesheet" />
+  <link href="/favicon.ico?v=4" rel="icon" sizes="any" />
+  <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png" />
+</head>
+
+<body>
   <!-- seção: área de autenticação administrativa -->
   <div class="login-screen" id="loginScreen">
-   <!-- seção: formulário de login -->
-   <form class="login-card" id="loginForm">
-    <div class="login-copy">
-     <a class="brand" href="/">
-      <span class="brand-mark">
-       <i class="fa-solid fa-arrow-right">
-       </i>
-      </span>
-      passo
-      <span class="dot">
-       .
-      </span>
-     </a>
-     <span class="eyebrow">
-      PASSO LABS / &Aacute;REA RESTRITA
-     </span>
-     <h1>
-      Seu neg&oacute;cio.
-      <br/>
-      Seu controle.
-     </h1>
-     <p>
-      Acesse o centro de gest&atilde;o da loja para acompanhar pedidos, produtos e opera&ccedil;&atilde;o.
-     </p>
-    </div>
-    <div class="login-fields">
-     <label for="email">
-      E-mail de acesso
-     </label>
-     <input autocomplete="username" id="email" placeholder="admin@sualoja.com.br" required="" type="email"/>
-     <label for="password">
-      Senha
-     </label>
-     <div class="password-field">
-      <input autocomplete="current-password" id="password" placeholder="Sua senha" required="" type="password"/>
-      <button aria-label="Segure para visualizar a senha" aria-pressed="false" class="password-toggle" id="passwordToggle" title="Segure para visualizar a senha" type="button">
-       <i aria-hidden="true" class="fa-regular fa-eye">
-       </i>
-      </button>
-     </div>
-     <button class="btn btn-dark" id="loginSubmit" type="submit">
-      Acessar painel
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </button>
-     <button class="text-button" id="forgotPassword" type="button">
-      Esqueceu sua senha?
-     </button>
-     <a class="back-store login-back-store" href="/home">
-      <i class="fa-solid fa-arrow-left">
-      </i>
-      Voltar &agrave; loja
-     </a>
-     <p class="form-error" id="loginError" role="alert">
-     </p>
-     <small>
-      <i class="fa-solid fa-shield-halved">
-      </i>
-      Acesso protegido pelo Supabase Auth
-     </small>
-    </div>
-   </form>
-   <!-- seção: formulário de recuperação de acesso -->
-   <form class="login-card" hidden="" id="recoveryForm">
-    <div class="login-copy">
-     <a class="brand" href="/">
-      <span class="brand-mark">
-       <i class="fa-solid fa-arrow-right">
-       </i>
-      </span>
-      passo
-      <span class="dot">
-       .
-      </span>
-     </a>
-     <span class="eyebrow">
-      RECUPERA&Ccedil;&Atilde;O DE ACESSO
-     </span>
-     <h1>
-      Crie uma nova senha.
-     </h1>
-     <p>
-      Digite uma nova senha para recuperar o acesso ao painel.
-     </p>
-    </div>
-    <div class="login-fields">
-     <label for="newAdminPassword">
-      Nova senha
-     </label>
-     <input autocomplete="new-password" id="newAdminPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
-     <button class="btn btn-dark" type="submit">
-      Salvar nova senha
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </button>
-     <p class="form-error" id="recoveryError" role="alert">
-     </p>
-     <small>
-      Depois de salvar, voc&ecirc; poder&aacute; entrar normalmente.
-     </small>
-    </div>
-   </form>
+    <!-- seção: formulário de login -->
+    <form class="login-card" id="loginForm">
+      <div class="login-copy">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <i class="fa-solid fa-arrow-right">
+            </i>
+          </span>
+          passo
+          <span class="dot">
+            .
+          </span>
+        </a>
+        <span class="eyebrow">
+          PASSO LABS / &Aacute;REA RESTRITA
+        </span>
+        <h1>
+          Seu neg&oacute;cio.
+          <br />
+          Seu controle.
+        </h1>
+        <p>
+          Acesse o centro de gest&atilde;o da loja para acompanhar pedidos, produtos e opera&ccedil;&atilde;o.
+        </p>
+      </div>
+      <div class="login-fields">
+        <label for="email">
+          E-mail de acesso
+        </label>
+        <input autocomplete="username" id="email" placeholder="admin@sualoja.com.br" required="" type="email" />
+        <label for="password">
+          Senha
+        </label>
+        <div class="password-field">
+          <input autocomplete="current-password" id="password" placeholder="Sua senha" required="" type="password" />
+          <button aria-label="Segure para visualizar a senha" aria-pressed="false" class="password-toggle"
+            id="passwordToggle" title="Segure para visualizar a senha" type="button">
+            <i aria-hidden="true" class="fa-regular fa-eye">
+            </i>
+          </button>
+        </div>
+        <button class="btn btn-dark" id="loginSubmit" type="submit">
+          Acessar painel
+          <i class="fa-solid fa-arrow-right">
+          </i>
+        </button>
+        <button class="text-button" id="forgotPassword" type="button">
+          Esqueceu sua senha?
+        </button>
+        <a class="back-store login-back-store" href="/home">
+          <i class="fa-solid fa-arrow-left">
+          </i>
+          Voltar &agrave; loja
+        </a>
+        <p class="form-error" id="loginError" role="alert">
+        </p>
+        <small>
+          <i class="fa-solid fa-shield-halved">
+          </i>
+          Acesso protegido pelo Supabase Auth
+        </small>
+      </div>
+    </form>
+    <!-- seção: formulário de recuperação de acesso -->
+    <form class="login-card" hidden="" id="recoveryForm">
+      <div class="login-copy">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <i class="fa-solid fa-arrow-right">
+            </i>
+          </span>
+          passo
+          <span class="dot">
+            .
+          </span>
+        </a>
+        <span class="eyebrow">
+          RECUPERA&Ccedil;&Atilde;O DE ACESSO
+        </span>
+        <h1>
+          Crie uma nova senha.
+        </h1>
+        <p>
+          Digite uma nova senha para recuperar o acesso ao painel.
+        </p>
+      </div>
+      <div class="login-fields">
+        <label for="newAdminPassword">
+          Nova senha
+        </label>
+        <input autocomplete="new-password" id="newAdminPassword" minlength="8"
+          placeholder="M&iacute;nimo de 8 caracteres" required="" type="password" />
+        <button class="btn btn-dark" type="submit">
+          Salvar nova senha
+          <i class="fa-solid fa-arrow-right">
+          </i>
+        </button>
+        <p class="form-error" id="recoveryError" role="alert">
+        </p>
+        <small>
+          Depois de salvar, voc&ecirc; poder&aacute; entrar normalmente.
+        </small>
+      </div>
+    </form>
   </div>
   <!-- seção: aplicação e módulos do painel administrativo -->
   <div class="app" hidden="" id="app">
-   <aside class="sidebar">
-    <a class="brand" href="/">
-     <span class="brand-mark">
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </span>
-     passo
-     <span class="dot">
-      .
-     </span>
-    </a>
-    <span class="eyebrow nav-label">
-     CENTRAL DE OPERA&Ccedil;&Otilde;ES
-    </span>
-    <!-- seção: navegação principal -->
-    <nav aria-label="Navega&ccedil;&atilde;o administrativa">
-     <button class="nav-item active" data-view="overview">
-      <i class="fa-solid fa-grid-2">
-      </i>
-      Vis&atilde;o geral
-     </button>
-     <button class="nav-item" data-view="products">
-      <i class="fa-solid fa-box-open">
-      </i>
-      Produtos
-     </button>
-     <button class="nav-item" data-view="messages">
-      <i class="fa-regular fa-envelope">
-      </i>
-      Mensagens
-      <span class="nav-count" id="messageCount">
-       0
-      </span>
-     </button>
-     <button class="nav-item" data-view="orders">
-      <i class="fa-solid fa-receipt">
-      </i>
-      Pedidos
-     </button>
-     <button class="nav-item" data-view="drivers">
-      <i class="fa-solid fa-helmet-safety">
-      </i>
-      Entregadores
-     </button>
-    </nav>
-    <div class="sidebar-bottom">
-     <div class="user-chip">
-      <span class="avatar">
-       P
-      </span>
-      <div>
-       <strong id="adminEmail">
-        Administrador
-       </strong>
-       <small>
-        Conta com acesso autorizado
-       </small>
-      </div>
-     </div>
-     <button class="logout" id="logoutBtn">
-      <i class="fa-solid fa-arrow-right-from-bracket">
-      </i>
-      Encerrar sess&atilde;o
-     </button>
-     <a class="back-store" href="/" rel="noopener" target="_blank">
-      <i class="fa-solid fa-arrow-up-right-from-square">
-      </i>
-      Abrir loja
-     </a>
-    </div>
-   </aside>
-   <!-- seção: conteúdo principal da página -->
-   <main class="main">
-    <!-- seção: cabeçalho e identidade visual -->
-    <header class="topbar">
-     <div>
-      <span class="eyebrow" id="pageEyebrow">
-       PASSO LABS / DASHBOARD
-      </span>
-      <h1 id="pageTitle">
-       Vis&atilde;o geral
-      </h1>
-     </div>
-     <div class="top-actions">
-      <span class="live">
-       <i>
-       </i>
-       Painel conectado
-      </span>
-      <button aria-label="Atualizar dados" class="icon-button" id="refreshBtn" title="Atualizar dados" type="button">
-       <i class="fa-solid fa-arrows-rotate">
-       </i>
-      </button>
-     </div>
-    </header>
-    <!-- seção: move your business. beyond limits. -->
-    <section class="view active" id="overviewView">
-     <div class="welcome">
-      <div class="welcome-copy">
-       <span class="eyebrow">
-        PASSO LABS / COMANDO CENTRAL
-       </span>
-       <h2>
-        Move your business.
-        <br/>
-        <em>
-         Beyond limits.
-        </em>
-       </h2>
-       <p>
-        Uma vis&atilde;o clara da sua opera&ccedil;&atilde;o para decidir o pr&oacute;ximo passo.
-       </p>
-      </div>
-      <div aria-hidden="true" class="welcome-symbol">
-       p
-       <i class="fa-solid fa-arrow-up-right-from-square">
-       </i>
-      </div>
-     </div>
-     <div class="stats-grid">
-      <article class="stat-card">
-       <span>
-        Produtos ativos
-       </span>
-       <i class="fa-solid fa-box">
-       </i>
-       <strong id="statProducts">
-        &mdash;
-       </strong>
-       <small>
-        itens dispon&iacute;veis no cat&aacute;logo
-       </small>
-      </article>
-      <article class="stat-card">
-       <span>
-        Pedidos registrados
-       </span>
-       <i class="fa-solid fa-bag-shopping">
-       </i>
-       <strong id="statOrders">
-        &mdash;
-       </strong>
-       <small>
-        pedidos na base de dados
-       </small>
-      </article>
-      <article class="stat-card">
-       <span>
-        Pedidos pagos
-       </span>
-       <i class="fa-solid fa-circle-check">
-       </i>
-       <strong id="statPaid">
-        &mdash;
-       </strong>
-       <small>
-        pagamentos confirmados
-       </small>
-      </article>
-      <article class="stat-card highlight">
-       <span>
-        Receita registrada
-       </span>
-       <i class="fa-solid fa-chart-line">
-       </i>
-       <strong id="statRevenue">
-        R$ &mdash;
-       </strong>
-       <small>
-        total de pedidos pagos
-       </small>
-      </article>
-     </div>
-     <div class="overview-grid">
-      <!-- seção: pedidos recentes -->
-      <section class="panel">
-       <div class="panel-head">
-        <div>
-         <span class="eyebrow">
-          &Uacute;LTIMAS ATIVIDADES
-         </span>
-         <h3>
-          Pedidos recentes
-         </h3>
-        </div>
-        <div class="recent-actions">
-         <button class="text-button" id="clearRecentOrders" type="button">
-          Limpar recentes
-         </button>
-         <button class="text-button" data-goto="orders">
-          Ver todos
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">
           <i class="fa-solid fa-arrow-right">
           </i>
-         </button>
-        </div>
-       </div>
-       <div class="table-wrap">
-        <table>
-         <thead>
-          <tr>
-           <th>
-            Pedido
-           </th>
-           <th>
-            Data
-           </th>
-           <th>
-            Cliente
-           </th>
-           <th>
-            Total
-           </th>
-           <th>
-            Status
-           </th>
-          </tr>
-         </thead>
-         <tbody id="recentOrders">
-          <tr>
-           <td class="empty" colspan="5">
-            Carregando dados&hellip;
-           </td>
-          </tr>
-         </tbody>
-        </table>
-       </div>
-      </section>
-      <!-- seção: status da operação -->
-      <section class="panel">
-       <div class="panel-head">
-        <div>
-         <span class="eyebrow">
-          ACOMPANHAMENTO
-         </span>
-         <h3>
-          Status da opera&ccedil;&atilde;o
-         </h3>
-        </div>
-       </div>
-       <div class="operation-list">
-        <div class="operation-item">
-         <span class="operation-label">
-          <span class="operation-icon">
-           <i class="fa-regular fa-clock">
-           </i>
-          </span>
-          Aguardando pagamento
-         </span>
-         <strong id="countPending">
-          0
-         </strong>
-        </div>
-        <div class="operation-item">
-         <span class="operation-label">
-          <span class="operation-icon">
-           <i class="fa-solid fa-box">
-           </i>
-          </span>
-          Em prepara&ccedil;&atilde;o
-         </span>
-         <strong id="countProcessing">
-          0
-         </strong>
-        </div>
-        <div class="operation-item">
-         <span class="operation-label">
-          <span class="operation-icon">
-           <i class="fa-solid fa-truck-fast">
-           </i>
-          </span>
-          Enviados
-         </span>
-         <strong id="countShipped">
-          0
-         </strong>
-        </div>
-        <div class="operation-item">
-         <span class="operation-label">
-          <span class="operation-icon">
-           <i class="fa-solid fa-circle-check">
-           </i>
-          </span>
-          Entregues
-         </span>
-         <strong id="countDelivered">
-          0
-         </strong>
-        </div>
-       </div>
-      </section>
-     </div>
-    </section>
-    <!-- seção: seus produtos -->
-    <section class="view" id="productsView">
-     <div class="toolbar">
-      <div class="search">
-       <i class="fa-solid fa-magnifying-glass">
-       </i>
-       <input autocomplete="off" id="productSearch" placeholder="Buscar por nome ou categoria" type="search"/>
-      </div>
-      <button class="btn btn-dark" id="newProduct" type="button">
-       <i class="fa-solid fa-plus">
-       </i>
-       Adicionar produto
-      </button>
-     </div>
-     <div class="panel products-panel">
-      <div class="panel-head">
-       <div>
-        <span class="eyebrow">
-         GEST&Atilde;O DE CAT&Aacute;LOGO
         </span>
-        <h3>
-         Seus produtos
-        </h3>
-       </div>
-       <span class="catalog-total" id="productTotal">
-        &mdash; itens
-       </span>
-      </div>
-      <div class="product-cards" id="productsTable">
-       <div class="empty">
-        Carregando produtos&hellip;
-       </div>
-      </div>
-     </div>
-    </section>
-    <!-- seção: caixa de entrada -->
-    <section class="view" id="messagesView">
-     <div class="toolbar">
-      <div class="search">
-       <i class="fa-solid fa-magnifying-glass">
-       </i>
-       <input autocomplete="off" id="messageSearch" placeholder="Buscar por nome, e-mail ou assunto" type="search"/>
-      </div>
-      <select aria-label="Filtrar mensagens" id="messageFilter">
-       <option value="all">
-        Todas as mensagens
-       </option>
-       <option value="new">
-        N&atilde;o respondidas
-       </option>
-       <option value="replied">
-        Respondidas
-       </option>
-      </select>
-     </div>
-     <div class="messages-layout">
-      <div class="panel inbox-panel">
-       <div class="panel-head">
-        <div>
-         <span class="eyebrow">
-          CONTATO / ATENDIMENTO
-         </span>
-         <h3>
-          Caixa de entrada
-         </h3>
-        </div>
-       </div>
-       <div class="messages-list" id="messagesList">
-        <div class="empty">
-         Carregando mensagens&hellip;
-        </div>
-       </div>
-      </div>
-      <div class="panel message-detail" id="messageDetail">
-       <div class="message-placeholder">
-        <i class="fa-regular fa-envelope-open">
-        </i>
-        <h3>
-         Selecione uma mensagem
-        </h3>
-        <p>
-         Abra uma conversa para ler e responder ao cliente.
-        </p>
-       </div>
-      </div>
-     </div>
-    </section>
-    <!-- seção: todos os pedidos -->
-    <section class="view" id="ordersView">
-     <div class="toolbar">
-      <div class="search">
-       <i class="fa-solid fa-magnifying-glass">
-       </i>
-       <input autocomplete="off" id="orderSearch" placeholder="Buscar pedido ou cliente" type="search"/>
-      </div>
-      <select aria-label="Filtrar pedidos" id="orderFilter">
-       <option value="all">
-        Todos os status
-       </option>
-       <option value="pending">
-        Pendente
-       </option>
-       <option value="paid">
-        Pago
-       </option>
-       <option value="processing">
-        Em prepara&ccedil;&atilde;o
-       </option>
-       <option value="shipped">
-        Enviado
-       </option>
-       <option value="delivered">
-        Entregue
-       </option>
-       <option value="cancelled">
-        Cancelado
-       </option>
-       <option value="archived">
-        Arquivados
-       </option>
-       <option value="deleted">
-        Ocultados
-       </option>
-      </select>
-     </div>
-     <div class="panel">
-      <div class="panel-head">
-       <div>
-        <span class="eyebrow">
-         VENDAS / FULFILLMENT
+        passo
+        <span class="dot">
+          .
         </span>
-        <h3>
-         Todos os pedidos
-        </h3>
-        <p class="panel-description">
-         Atribua um entregador antes de marcar o pedido como enviado. Ao liberar a entrega, o profissional poder&aacute; compartilhar o GPS pelo celular e o cliente ver&aacute; a posi&ccedil;&atilde;o real no mapa.
-        </p>
-       </div>
-      </div>
-      <div class="table-wrap">
-       <table>
-        <thead>
-         <tr>
-          <th>
-           Pedido
-          </th>
-          <th>
-           Data
-          </th>
-          <th>
-           Cliente
-          </th>
-          <th>
-           Total
-          </th>
-          <th>
-           Status
-          </th>
-          <th>
-           Atualizar status
-          </th>
-          <th>
-           Log&iacute;stica
-          </th>
-          <th>
-           A&ccedil;&otilde;es
-          </th>
-         </tr>
-        </thead>
-        <tbody id="ordersTable">
-         <tr>
-          <td class="empty" colspan="8">
-           Carregando pedidos&hellip;
-          </td>
-         </tr>
-        </tbody>
-       </table>
-      </div>
-     </div>
-    </section>
-    <!-- seção: cadastrar entregador -->
-    <section class="view" id="driversView">
-     <div class="panel driver-admin-panel">
-      <div class="panel-head">
-       <div>
-        <span class="eyebrow">
-         EQUIPE / LOG&Iacute;STICA
-        </span>
-        <h3>
-         Cadastrar entregador
-        </h3>
-        <p class="panel-description">
-         Crie um acesso individual. O profissional entrar&aacute; em /entregador/ com e-mail e senha pr&oacute;prios.
-        </p>
-       </div>
-      </div>
-      <form class="driver-create-form" id="driverCreateForm">
-       <label>
-        Nome completo
-        <input id="driverNameInput" maxlength="120" minlength="2" placeholder="Nome do entregador" required=""/>
-       </label>
-       <label>
-        E-mail de acesso
-        <input id="driverEmailInput" placeholder="entregador@email.com" required="" type="email"/>
-       </label>
-       <label>
-        Celular (opcional)
-        <input id="driverPhoneInput" inputmode="tel" placeholder="(11) 99999-9999"/>
-       </label>
-       <label>
-        Senha inicial
-        <div class="driver-password-field">
-         <input id="driverPasswordInput" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
-         <button aria-label="Mostrar senha" aria-pressed="false" class="driver-password-toggle" id="driverPasswordToggle" type="button">
-          <i class="fa-regular fa-eye">
+      </a>
+      <span class="eyebrow nav-label">
+        CENTRAL DE OPERA&Ccedil;&Otilde;ES
+      </span>
+      <!-- seção: navegação principal -->
+      <nav aria-label="Navega&ccedil;&atilde;o administrativa">
+        <button class="nav-item active" data-view="overview">
+          <i class="fa-solid fa-grid-2">
           </i>
-         </button>
+          Vis&atilde;o geral
+        </button>
+        <button class="nav-item" data-view="products">
+          <i class="fa-solid fa-box-open">
+          </i>
+          Produtos
+        </button>
+        <button class="nav-item" data-view="messages">
+          <i class="fa-regular fa-envelope">
+          </i>
+          Mensagens
+          <span class="nav-count" id="messageCount">
+            0
+          </span>
+        </button>
+        <button class="nav-item" data-view="orders">
+          <i class="fa-solid fa-receipt">
+          </i>
+          Pedidos
+        </button>
+        <button class="nav-item" data-view="drivers">
+          <i class="fa-solid fa-helmet-safety">
+          </i>
+          Entregadores
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip">
+          <span class="avatar">
+            P
+          </span>
+          <div>
+            <strong id="adminEmail">
+              Administrador
+            </strong>
+            <small>
+              Conta com acesso autorizado
+            </small>
+          </div>
         </div>
-       </label>
-       <button class="btn btn-dark" id="createDriverButton" type="submit">
-        <i class="fa-solid fa-user-plus">
-        </i>
-        Criar acesso
-       </button>
-      </form>
-      <p aria-live="polite" class="driver-form-message" id="driverFormMessage" role="alert"></p>
-     </div>
-     <div class="panel">
-      <div class="panel-head">
-       <div>
-        <span class="eyebrow">
-         CONTAS AUTORIZADAS
-        </span>
-        <h3>
-         Equipe de entregadores
-        </h3>
-       </div>
-       <a class="text-button" href="/entregador/" rel="noopener" target="_blank">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir portal
-       </a>
+        <button class="logout" id="logoutBtn">
+          <i class="fa-solid fa-arrow-right-from-bracket">
+          </i>
+          Encerrar sess&atilde;o
+        </button>
+        <a class="back-store" href="/" rel="noopener" target="_blank">
+          <i class="fa-solid fa-arrow-up-right-from-square">
+          </i>
+          Abrir loja
+        </a>
       </div>
-      <div class="table-wrap">
-       <table>
-        <thead>
-         <tr>
-          <th>
-           Entregador
-          </th>
-          <th>
-           E-mail
-          </th>
-          <th>
-           Telefone
-          </th>
-          <th>
-           Acesso
-          </th>
-          <th>
-           A&ccedil;&atilde;o
-          </th>
-         </tr>
-        </thead>
-        <tbody id="driversTable">
-         <tr>
-          <td class="empty" colspan="5">
-           Carregando equipe&hellip;
-          </td>
-         </tr>
-        </tbody>
-       </table>
-      </div>
-     </div>
-    </section>
-   </main>
+    </aside>
+    <!-- seção: conteúdo principal da página -->
+    <main class="main">
+      <!-- seção: cabeçalho e identidade visual -->
+      <header class="topbar">
+        <div>
+          <span class="eyebrow" id="pageEyebrow">
+            PASSO LABS / DASHBOARD
+          </span>
+          <h1 id="pageTitle">
+            Vis&atilde;o geral
+          </h1>
+        </div>
+        <div class="top-actions">
+          <span class="live">
+            <i>
+            </i>
+            Painel conectado
+          </span>
+          <button aria-label="Atualizar dados" class="icon-button" id="refreshBtn" title="Atualizar dados"
+            type="button">
+            <i class="fa-solid fa-arrows-rotate">
+            </i>
+          </button>
+        </div>
+      </header>
+      <!-- seção: move your business. beyond limits. -->
+      <section class="view active" id="overviewView">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <span class="eyebrow">
+              PASSO LABS / COMANDO CENTRAL
+            </span>
+            <h2>
+              Move your business.
+              <br />
+              <em>
+                Beyond limits.
+              </em>
+            </h2>
+            <p>
+              Uma vis&atilde;o clara da sua opera&ccedil;&atilde;o para decidir o pr&oacute;ximo passo.
+            </p>
+          </div>
+          <div aria-hidden="true" class="welcome-symbol">
+            p
+            <i class="fa-solid fa-arrow-up-right-from-square">
+            </i>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>
+              Produtos ativos
+            </span>
+            <i class="fa-solid fa-box">
+            </i>
+            <strong id="statProducts">
+              &mdash;
+            </strong>
+            <small>
+              itens dispon&iacute;veis no cat&aacute;logo
+            </small>
+          </article>
+          <article class="stat-card">
+            <span>
+              Pedidos registrados
+            </span>
+            <i class="fa-solid fa-bag-shopping">
+            </i>
+            <strong id="statOrders">
+              &mdash;
+            </strong>
+            <small>
+              pedidos na base de dados
+            </small>
+          </article>
+          <article class="stat-card">
+            <span>
+              Pedidos pagos
+            </span>
+            <i class="fa-solid fa-circle-check">
+            </i>
+            <strong id="statPaid">
+              &mdash;
+            </strong>
+            <small>
+              pagamentos confirmados
+            </small>
+          </article>
+          <article class="stat-card highlight">
+            <span>
+              Receita registrada
+            </span>
+            <i class="fa-solid fa-chart-line">
+            </i>
+            <strong id="statRevenue">
+              R$ &mdash;
+            </strong>
+            <small>
+              total de pedidos pagos
+            </small>
+          </article>
+        </div>
+        <div class="overview-grid">
+          <!-- seção: pedidos recentes -->
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">
+                  &Uacute;LTIMAS ATIVIDADES
+                </span>
+                <h3>
+                  Pedidos recentes
+                </h3>
+              </div>
+              <div class="recent-actions">
+                <button class="text-button" id="clearRecentOrders" type="button">
+                  Limpar recentes
+                </button>
+                <button class="text-button" data-goto="orders">
+                  Ver todos
+                  <i class="fa-solid fa-arrow-right">
+                  </i>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      Pedido
+                    </th>
+                    <th>
+                      Data
+                    </th>
+                    <th>
+                      Cliente
+                    </th>
+                    <th>
+                      Total
+                    </th>
+                    <th>
+                      Status
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrders">
+                  <tr>
+                    <td class="empty" colspan="5">
+                      Carregando dados&hellip;
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <!-- seção: status da operação -->
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">
+                  ACOMPANHAMENTO
+                </span>
+                <h3>
+                  Status da opera&ccedil;&atilde;o
+                </h3>
+              </div>
+            </div>
+            <div class="operation-list">
+              <div class="operation-item">
+                <span class="operation-label">
+                  <span class="operation-icon">
+                    <i class="fa-regular fa-clock">
+                    </i>
+                  </span>
+                  Aguardando pagamento
+                </span>
+                <strong id="countPending">
+                  0
+                </strong>
+              </div>
+              <div class="operation-item">
+                <span class="operation-label">
+                  <span class="operation-icon">
+                    <i class="fa-solid fa-box">
+                    </i>
+                  </span>
+                  Em prepara&ccedil;&atilde;o
+                </span>
+                <strong id="countProcessing">
+                  0
+                </strong>
+              </div>
+              <div class="operation-item">
+                <span class="operation-label">
+                  <span class="operation-icon">
+                    <i class="fa-solid fa-truck-fast">
+                    </i>
+                  </span>
+                  Enviados
+                </span>
+                <strong id="countShipped">
+                  0
+                </strong>
+              </div>
+              <div class="operation-item">
+                <span class="operation-label">
+                  <span class="operation-icon">
+                    <i class="fa-solid fa-circle-check">
+                    </i>
+                  </span>
+                  Entregues
+                </span>
+                <strong id="countDelivered">
+                  0
+                </strong>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <!-- seção: seus produtos -->
+      <section class="view" id="productsView">
+        <div class="toolbar">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+            <input autocomplete="off" id="productSearch" placeholder="Buscar por nome ou categoria" type="search" />
+          </div>
+          <button class="btn btn-dark" id="newProduct" type="button">
+            <i class="fa-solid fa-plus">
+            </i>
+            Adicionar produto
+          </button>
+        </div>
+        <div class="panel products-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">
+                GEST&Atilde;O DE CAT&Aacute;LOGO
+              </span>
+              <h3>
+                Seus produtos
+              </h3>
+            </div>
+            <span class="catalog-total" id="productTotal">
+              &mdash; itens
+            </span>
+          </div>
+          <div class="product-cards" id="productsTable">
+            <div class="empty">
+              Carregando produtos&hellip;
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- seção: caixa de entrada -->
+      <section class="view" id="messagesView">
+        <div class="toolbar">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+            <input autocomplete="off" id="messageSearch" placeholder="Buscar por nome, e-mail ou assunto"
+              type="search" />
+          </div>
+          <select aria-label="Filtrar mensagens" id="messageFilter">
+            <option value="all">
+              Todas as mensagens
+            </option>
+            <option value="new">
+              N&atilde;o respondidas
+            </option>
+            <option value="replied">
+              Respondidas
+            </option>
+          </select>
+        </div>
+        <div class="messages-layout">
+          <div class="panel inbox-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">
+                  CONTATO / ATENDIMENTO
+                </span>
+                <h3>
+                  Caixa de entrada
+                </h3>
+              </div>
+            </div>
+            <div class="messages-list" id="messagesList">
+              <div class="empty">
+                Carregando mensagens&hellip;
+              </div>
+            </div>
+          </div>
+          <div class="panel message-detail" id="messageDetail">
+            <div class="message-placeholder">
+              <i class="fa-regular fa-envelope-open">
+              </i>
+              <h3>
+                Selecione uma mensagem
+              </h3>
+              <p>
+                Abra uma conversa para ler e responder ao cliente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- seção: todos os pedidos -->
+      <section class="view" id="ordersView">
+        <div class="toolbar">
+          <div class="search">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+            <input autocomplete="off" id="orderSearch" placeholder="Buscar pedido ou cliente" type="search" />
+          </div>
+          <select aria-label="Filtrar pedidos" id="orderFilter">
+            <option value="all">
+              Todos os status
+            </option>
+            <option value="pending">
+              Pendente
+            </option>
+            <option value="paid">
+              Pago
+            </option>
+            <option value="processing">
+              Em prepara&ccedil;&atilde;o
+            </option>
+            <option value="shipped">
+              Enviado
+            </option>
+            <option value="delivered">
+              Entregue
+            </option>
+            <option value="cancelled">
+              Cancelado
+            </option>
+            <option value="archived">
+              Arquivados
+            </option>
+            <option value="deleted">
+              Ocultados
+            </option>
+          </select>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">
+                VENDAS / FULFILLMENT
+              </span>
+              <h3>
+                Todos os pedidos
+              </h3>
+              <p class="panel-description">
+                Atribua um entregador antes de marcar o pedido como enviado. Ao liberar a entrega, o profissional
+                poder&aacute; compartilhar o GPS pelo celular e o cliente ver&aacute; a posi&ccedil;&atilde;o real no
+                mapa.
+              </p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    Pedido
+                  </th>
+                  <th>
+                    Data
+                  </th>
+                  <th>
+                    Cliente
+                  </th>
+                  <th>
+                    Total
+                  </th>
+                  <th>
+                    Status
+                  </th>
+                  <th>
+                    Atualizar status
+                  </th>
+                  <th>
+                    Log&iacute;stica
+                  </th>
+                  <th>
+                    A&ccedil;&otilde;es
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable">
+                <tr>
+                  <td class="empty" colspan="8">
+                    Carregando pedidos&hellip;
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- seção: cadastrar entregador -->
+      <section class="view" id="driversView">
+        <div class="panel driver-admin-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">
+                EQUIPE / LOG&Iacute;STICA
+              </span>
+              <h3>
+                Cadastrar entregador
+              </h3>
+              <p class="panel-description">
+                Crie um acesso individual. O profissional entrar&aacute; em /entregador/ com e-mail e senha
+                pr&oacute;prios.
+              </p>
+            </div>
+          </div>
+          <form class="driver-create-form" id="driverCreateForm">
+            <label>
+              Nome completo
+              <input id="driverNameInput" maxlength="120" minlength="2" placeholder="Nome do entregador" required="" />
+            </label>
+            <label>
+              E-mail de acesso
+              <input id="driverEmailInput" placeholder="entregador@email.com" required="" type="email" />
+            </label>
+            <label>
+              Celular (opcional)
+              <input id="driverPhoneInput" inputmode="tel" placeholder="(11) 99999-9999" />
+            </label>
+            <label>
+              Senha inicial
+              <div class="driver-password-field">
+                <input id="driverPasswordInput" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required=""
+                  type="password" />
+                <button aria-label="Mostrar senha" aria-pressed="false" class="driver-password-toggle"
+                  id="driverPasswordToggle" type="button">
+                  <i class="fa-regular fa-eye">
+                  </i>
+                </button>
+              </div>
+            </label>
+            <button class="btn btn-dark" id="createDriverButton" type="submit">
+              <i class="fa-solid fa-user-plus">
+              </i>
+              Criar acesso
+            </button>
+          </form>
+          <p aria-live="polite" class="driver-form-message" id="driverFormMessage" role="alert"></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">
+                CONTAS AUTORIZADAS
+              </span>
+              <h3>
+                Equipe de entregadores
+              </h3>
+            </div>
+            <a class="text-button" href="/entregador/" rel="noopener" target="_blank">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir portal
+            </a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    Entregador
+                  </th>
+                  <th>
+                    E-mail
+                  </th>
+                  <th>
+                    Telefone
+                  </th>
+                  <th>
+                    Acesso
+                  </th>
+                  <th>
+                    A&ccedil;&atilde;o
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="driversTable">
+                <tr>
+                  <td class="empty" colspan="5">
+                    Carregando equipe&hellip;
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
   <dialog id="productDialog">
-   <form class="product-form" id="productForm" method="dialog">
-    <div class="dialog-head">
-     <div>
-      <span class="eyebrow">
-       CAT&Aacute;LOGO / PRODUTOS
-      </span>
-      <h2 id="dialogTitle">
-       Novo produto
-      </h2>
-     </div>
-     <button aria-label="Fechar" class="icon-button" value="cancel">
-      <i class="fa-solid fa-xmark">
-      </i>
-     </button>
-    </div>
-    <input id="productId" type="hidden"/>
-    <label>
-     Nome do produto
-     <input id="pName" maxlength="120" required=""/>
-    </label>
-    <label>
-     Categoria
-     <input id="pCategory" maxlength="80" required=""/>
-    </label>
-    <div class="form-row">
-     <label>
-      Pre&ccedil;o (R$)
-      <div class="stock-stepper price-stepper">
-       <button aria-label="Diminuir pre&ccedil;o" class="stock-step-button" data-price-step="-1" type="button">
-        <i class="fa-solid fa-minus">
-        </i>
-       </button>
-       <input aria-describedby="priceHelp" autocomplete="off" id="pPrice" inputmode="decimal" placeholder="0,00" required="" type="text"/>
-       <button aria-label="Aumentar pre&ccedil;o" class="stock-step-button" data-price-step="1" type="button">
-        <i class="fa-solid fa-plus">
-        </i>
-       </button>
-      </div>
-     </label>
-     <label>
-      Estoque dispon&iacute;vel
-      <div class="stock-stepper">
-       <button aria-label="Diminuir estoque" class="stock-step-button" data-stock-step="-1" type="button">
-        <i class="fa-solid fa-minus">
-        </i>
-       </button>
-       <input id="pStock" inputmode="numeric" min="0" required="" step="1" type="number" value="0"/>
-       <button aria-label="Aumentar estoque" class="stock-step-button" data-stock-step="1" type="button">
-        <i class="fa-solid fa-plus">
-        </i>
-       </button>
-      </div>
-     </label>
-    </div>
-    <div class="image-field">
-     <span class="image-field-label">
-      Imagem do produto
-     </span>
-     <input id="pImage" type="hidden"/>
-     <input accept="image/png,image/jpeg,image/webp,image/avif" hidden="" id="pImageFile" type="file"/>
-     <div class="image-picker" id="imagePicker">
-      <div class="image-preview" id="imagePreview">
-       <i class="fa-regular fa-image">
-       </i>
-      </div>
-      <div class="image-picker-copy">
-       <strong id="imagePickerTitle">
-        Escolher imagem
-       </strong>
-       <span id="imagePickerHint">
-        PNG, JPG, WEBP ou AVIF &middot; at&eacute; 5 MB
-       </span>
-       <div class="image-picker-actions">
-        <button class="btn btn-light" id="chooseProductImage" type="button">
-         <i class="fa-solid fa-upload">
-         </i>
-         Selecionar arquivo
+    <form class="product-form" id="productForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">
+            CAT&Aacute;LOGO / PRODUTOS
+          </span>
+          <h2 id="dialogTitle">
+            Novo produto
+          </h2>
+        </div>
+        <button aria-label="Fechar" class="icon-button" value="cancel">
+          <i class="fa-solid fa-xmark">
+          </i>
         </button>
-        <button class="image-remove" hidden="" id="removeProductImage" type="button">
-         <i class="fa-solid fa-trash-can"></i> Remover
-        </button>
-       </div>
       </div>
-     </div>
-    </div>
-    <label class="check">
-     <input checked="" id="pActive" type="checkbox"/>
-     Produto ativo na loja
-    </label>
-    <p class="form-error" id="productError" role="alert">
-    </p>
-    <div class="dialog-actions">
-     <button class="btn btn-light" value="cancel">
-      Cancelar
-     </button>
-     <button class="btn btn-dark" id="saveProduct" type="button">
-      Salvar produto
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </button>
-    </div>
-   </form>
+      <input id="productId" type="hidden" />
+      <label>
+        Nome do produto
+        <input id="pName" maxlength="120" required="" />
+      </label>
+      <label>
+        Categoria
+        <input id="pCategory" maxlength="80" required="" />
+      </label>
+      <div class="form-row">
+        <label>
+          Pre&ccedil;o (R$)
+          <div class="stock-stepper price-stepper">
+            <button aria-label="Diminuir pre&ccedil;o" class="stock-step-button" data-price-step="-1" type="button">
+              <i class="fa-solid fa-minus">
+              </i>
+            </button>
+            <input aria-describedby="priceHelp" autocomplete="off" id="pPrice" inputmode="decimal" placeholder="0,00"
+              required="" type="text" />
+            <button aria-label="Aumentar pre&ccedil;o" class="stock-step-button" data-price-step="1" type="button">
+              <i class="fa-solid fa-plus">
+              </i>
+            </button>
+          </div>
+        </label>
+        <label>
+          Estoque dispon&iacute;vel
+          <div class="stock-stepper">
+            <button aria-label="Diminuir estoque" class="stock-step-button" data-stock-step="-1" type="button">
+              <i class="fa-solid fa-minus">
+              </i>
+            </button>
+            <input id="pStock" inputmode="numeric" min="0" required="" step="1" type="number" value="0" />
+            <button aria-label="Aumentar estoque" class="stock-step-button" data-stock-step="1" type="button">
+              <i class="fa-solid fa-plus">
+              </i>
+            </button>
+          </div>
+        </label>
+      </div>
+      <div class="image-field">
+        <span class="image-field-label">
+          Imagem do produto
+        </span>
+        <input id="pImage" type="hidden" />
+        <input accept="image/png,image/jpeg,image/webp,image/avif" hidden="" id="pImageFile" type="file" />
+        <div class="image-picker" id="imagePicker">
+          <div class="image-preview" id="imagePreview">
+            <i class="fa-regular fa-image">
+            </i>
+          </div>
+          <div class="image-picker-copy">
+            <strong id="imagePickerTitle">
+              Escolher imagem
+            </strong>
+            <span id="imagePickerHint">
+              PNG, JPG, WEBP ou AVIF &middot; at&eacute; 5 MB
+            </span>
+            <div class="image-picker-actions">
+              <button class="btn btn-light" id="chooseProductImage" type="button">
+                <i class="fa-solid fa-upload">
+                </i>
+                Selecionar arquivo
+              </button>
+              <button class="image-remove" hidden="" id="removeProductImage" type="button">
+                <i class="fa-solid fa-trash-can"></i> Remover
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <label class="check">
+        <input checked="" id="pActive" type="checkbox" />
+        Produto ativo na loja
+      </label>
+      <p class="form-error" id="productError" role="alert">
+      </p>
+      <div class="dialog-actions">
+        <button class="btn btn-light" value="cancel">
+          Cancelar
+        </button>
+        <button class="btn btn-dark" id="saveProduct" type="button">
+          Salvar produto
+          <i class="fa-solid fa-arrow-right">
+          </i>
+        </button>
+      </div>
+    </form>
   </dialog>
   <div aria-atomic="false" aria-live="polite" class="admin-toast-region" id="adminToast">
   </div>
@@ -847,5 +861,6 @@
     })();
   </script>
   <script defer="" src="../assets/js/input-masks.js"></script>
- </body>
+</body>
+
 </html>

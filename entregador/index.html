@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <meta content="#07100f" name="theme-color"/>
-  <meta content="Portal seguro de entregadores PASSO LABS." name="description"/>
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
+  <meta content="#07100f" name="theme-color" />
+  <meta content="Portal seguro de entregadores PASSO LABS." name="description" />
   <title>
-   &Aacute;rea do entregador &middot; PASSO LABS
+    &Aacute;rea do entregador &middot; PASSO LABS
   </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-   :root {
+    :root {
       color-scheme: dark;
       --bg: #07100f;
       --panel: #0d1b15;
@@ -578,8 +581,17 @@
     }
 
     #forgotButton {
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self: center;
-      border:1px solid #365343;border-radius:12px;background:#102019;color:#c8d8ce;font-weight:800;transition:.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: center;
+      border: 1px solid #365343;
+      border-radius: 12px;
+      background: #102019;
+      color: #c8d8ce;
+      font-weight: 800;
+      transition: .2s;
 
       margin-top: 8px;
       padding: 9px 12px;
@@ -587,11 +599,52 @@
       text-align: center;
     }
 
-    #forgotButton:hover{border-color:var(--lime);background:#c8ff0012;color:var(--lime)}
-    .welcome-actions .secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 17px;border:1px solid #45634f;border-radius:13px;background:#102019;color:#dce7df;font-weight:800;transition:.2s}
-    .welcome-actions .secondary:hover{border-color:var(--lime);background:#c8ff0012;color:var(--lime);transform:translateY(-1px)}
-    .welcome-actions #logoutButton:hover{border-color:#b96c61;background:#ff575711;color:#ffb0a8}
-    .eye{border:1px solid transparent;transition:border-color .2s,color .2s}.eye:hover,.eye:focus-visible{border-color:#315044;color:var(--lime);outline:none}
+    #forgotButton:hover {
+      border-color: var(--lime);
+      background: #c8ff0012;
+      color: var(--lime)
+    }
+
+    .welcome-actions .secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 11px 17px;
+      border: 1px solid #45634f;
+      border-radius: 13px;
+      background: #102019;
+      color: #dce7df;
+      font-weight: 800;
+      transition: .2s
+    }
+
+    .welcome-actions .secondary:hover {
+      border-color: var(--lime);
+      background: #c8ff0012;
+      color: var(--lime);
+      transform: translateY(-1px)
+    }
+
+    .welcome-actions #logoutButton:hover {
+      border-color: #b96c61;
+      background: #ff575711;
+      color: #ffb0a8
+    }
+
+    .eye {
+      border: 1px solid transparent;
+      transition: border-color .2s, color .2s
+    }
+
+    .eye:hover,
+    .eye:focus-visible {
+      border-color: #315044;
+      color: var(--lime);
+      outline: none
+    }
+
     .error {
       margin: 10px 0 0;
       padding: 0 10px;
@@ -666,185 +719,192 @@
       }
     }
   </style>
- </head>
- <body>
+</head>
+
+<body>
   <!-- seção: cabeçalho e identidade visual -->
   <header class="top shell">
-   <a class="brand" href="/">
-    <span class="mark">
-     <i class="fa-solid fa-person-running">
-     </i>
+    <a class="brand" href="/">
+      <span class="mark">
+        <i class="fa-solid fa-person-running">
+        </i>
+      </span>
+      PASSO
+      <span style="color:var(--lime)">
+        .
+      </span>
+    </a>
+    <span class="top-note">
+      PASSO LABS / PORTAL DO ENTREGADOR
     </span>
-    PASSO
-    <span style="color:var(--lime)">
-     .
-    </span>
-   </a>
-   <span class="top-note">
-    PASSO LABS / PORTAL DO ENTREGADOR
-   </span>
   </header>
   <!-- seção: conteúdo principal da página -->
   <main class="login-wrap shell" id="loginView">
-   <!-- seção: o próximo passo está com você. -->
-   <section class="login-card">
-    <div class="login-art">
-     <div>
-      <span class="eyebrow">
-       PASSO DELIVERY CREW
-      </span>
-      <h1>
-       O pr&oacute;ximo passo
-       <br/>
-       <em>
-        est&aacute; com voc&ecirc;.
-       </em>
-      </h1>
-      <p>
-       Entre na sua &aacute;rea de entregas, ative o GPS quando a loja liberar o pedido e mantenha o cliente informado
+    <!-- seção: o próximo passo está com você. -->
+    <section class="login-card">
+      <div class="login-art">
+        <div>
+          <span class="eyebrow">
+            PASSO DELIVERY CREW
+          </span>
+          <h1>
+            O pr&oacute;ximo passo
+            <br />
+            <em>
+              est&aacute; com voc&ecirc;.
+            </em>
+          </h1>
+          <p>
+            Entre na sua &aacute;rea de entregas, ative o GPS quando a loja liberar o pedido e mantenha o cliente
+            informado
             durante o trajeto.
-      </p>
-     </div>
-     <i class="fa-solid fa-location-crosshairs art-icon">
-     </i>
-    </div>
-    <!-- seção: formulário de login -->
-    <form class="login-form" id="loginForm">
-     <h2 id="formTitle">
-      Acesso do entregador
-     </h2>
-     <p class="sub" id="formSubtitle">
-      Use o e-mail e a senha cadastrados pela equipe PASSO LABS.
-     </p>
-     <div id="loginFields">
-      <label class="field">
-       E-mail
-       <input autocomplete="username" id="email" placeholder="voce@email.com" required="" type="email"/>
-      </label>
-      <label class="field">
-       Senha
-       <div class="password">
-        <input autocomplete="current-password" id="password" placeholder="Sua senha" required="" type="password"/>
-        <button aria-label="Mostrar senha" class="eye" id="togglePassword" type="button">
-         <i class="fa-regular fa-eye">
-         </i>
-        </button>
-       </div>
-      </label>
-      <button class="primary" id="loginButton" type="submit">
-       Entrar na &aacute;rea de entregas
-       <i class="fa-solid fa-arrow-right">
-       </i>
-      </button>
-      <button class="link-btn" id="forgotButton" type="button">
-       Esqueceu sua senha?
-      </button>
-     </div>
-     <!-- seção: recuperação de acesso do entregador -->
-     <div hidden="" id="recoveryFields">
-      <label class="field">
-       Nova senha
-       <div class="password">
-        <input autocomplete="new-password" id="newPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" type="password"/>
-        <button aria-label="Mostrar senha" class="eye" id="toggleNewPassword" type="button">
-         <i class="fa-regular fa-eye">
-         </i>
-        </button>
-       </div>
-      </label>
-      <button class="primary" id="savePassword" type="submit">
-       Salvar nova senha
-      </button>
-      <button class="link-btn" id="backLogin" type="button">
-       Voltar ao
+          </p>
+        </div>
+        <i class="fa-solid fa-location-crosshairs art-icon">
+        </i>
+      </div>
+      <!-- seção: formulário de login -->
+      <form class="login-form" id="loginForm">
+        <h2 id="formTitle">
+          Acesso do entregador
+        </h2>
+        <p class="sub" id="formSubtitle">
+          Use o e-mail e a senha cadastrados pela equipe PASSO LABS.
+        </p>
+        <div id="loginFields">
+          <label class="field">
+            E-mail
+            <input autocomplete="username" id="email" placeholder="voce@email.com" required="" type="email" />
+          </label>
+          <label class="field">
+            Senha
+            <div class="password">
+              <input autocomplete="current-password" id="password" placeholder="Sua senha" required=""
+                type="password" />
+              <button aria-label="Mostrar senha" class="eye" id="togglePassword" type="button">
+                <i class="fa-regular fa-eye">
+                </i>
+              </button>
+            </div>
+          </label>
+          <button class="primary" id="loginButton" type="submit">
+            Entrar na &aacute;rea de entregas
+            <i class="fa-solid fa-arrow-right">
+            </i>
+          </button>
+          <button class="link-btn" id="forgotButton" type="button">
+            Esqueceu sua senha?
+          </button>
+        </div>
+        <!-- seção: recuperação de acesso do entregador -->
+        <div hidden="" id="recoveryFields">
+          <label class="field">
+            Nova senha
+            <div class="password">
+              <input autocomplete="new-password" id="newPassword" minlength="8"
+                placeholder="M&iacute;nimo de 8 caracteres" type="password" />
+              <button aria-label="Mostrar senha" class="eye" id="toggleNewPassword" type="button">
+                <i class="fa-regular fa-eye">
+                </i>
+              </button>
+            </div>
+          </label>
+          <button class="primary" id="savePassword" type="submit">
+            Salvar nova senha
+          </button>
+          <button class="link-btn" id="backLogin" type="button">
+            Voltar ao
             login
-      </button>
-     </div>
-     <p class="error" id="authMessage" role="alert">
-     </p>
-     <div class="secure">
-      <i class="fa-solid fa-shield-halved">
-      </i>
-      Conex&atilde;o segura &middot; GPS compartilhado somente durante
+          </button>
+        </div>
+        <p class="error" id="authMessage" role="alert">
+        </p>
+        <div class="secure">
+          <i class="fa-solid fa-shield-halved">
+          </i>
+          Conex&atilde;o segura &middot; GPS compartilhado somente durante
           entregas em andamento.
-     </div>
-    </form>
-   </section>
+        </div>
+      </form>
+    </section>
   </main>
   <!-- seção: conteúdo principal da página -->
   <main class="dashboard shell" hidden="" id="dashboardView">
-   <div class="welcome">
-    <div>
-     <span class="eyebrow">
-      CENTRAL DE ENTREGAS / PASSO LABS
-     </span>
-     <h1>
-      Ol&aacute;,
-      <span id="driverName" style="color:var(--lime)">
-       entregador
-      </span>
-      .
-     </h1>
-     <p>
-      Estas s&atilde;o as entregas atribu&iacute;das &agrave; sua conta. Quando um pedido for enviado pela loja, ative o GPS para
+    <div class="welcome">
+      <div>
+        <span class="eyebrow">
+          CENTRAL DE ENTREGAS / PASSO LABS
+        </span>
+        <h1>
+          Ol&aacute;,
+          <span id="driverName" style="color:var(--lime)">
+            entregador
+          </span>
+          .
+        </h1>
+        <p>
+          Estas s&atilde;o as entregas atribu&iacute;das &agrave; sua conta. Quando um pedido for enviado pela loja,
+          ative o GPS para
           iniciar o acompanhamento do cliente.
-     </p>
+        </p>
+      </div>
+      <div class="welcome-actions">
+        <button class="secondary" id="refreshOrders">
+          <i class="fa-solid fa-rotate">
+          </i>
+          Atualizar
+        </button>
+        <button class="secondary" id="logoutButton">
+          <i class="fa-solid fa-arrow-right-from-bracket">
+          </i>
+          Sair
+        </button>
+      </div>
     </div>
-    <div class="welcome-actions">
-     <button class="secondary" id="refreshOrders">
-      <i class="fa-solid fa-rotate">
+    <!-- seção: conteúdo da seção -->
+    <section class="summary">
+      <article class="stat">
+        <span>
+          Entregas em rota
+        </span>
+        <strong id="activeCount">
+          0
+        </strong>
+      </article>
+      <article class="stat">
+        <span>
+          GPS compartilhando
+        </span>
+        <strong id="gpsCount">
+          0
+        </strong>
+      </article>
+      <article class="stat">
+        <span>
+          &Uacute;ltima sincroniza&ccedil;&atilde;o
+        </span>
+        <strong id="syncTime" style="font-size:16px">
+          &mdash;
+        </strong>
+      </article>
+    </section>
+    <!-- seção: conteúdo da seção -->
+    <section class="orders" id="ordersGrid">
+      <div class="empty">
+        <i class="fa-solid fa-box">
+        </i>
+        Carregando suas entregas&hellip;
+      </div>
+    </section>
+    <p class="footer-note">
+      <i class="fa-solid fa-circle-info">
       </i>
-      Atualizar
-     </button>
-     <button class="secondary" id="logoutButton">
-      <i class="fa-solid fa-arrow-right-from-bracket">
-      </i>
-      Sair
-     </button>
-    </div>
-   </div>
-   <!-- seção: conteúdo da seção -->
-   <section class="summary">
-    <article class="stat">
-     <span>
-      Entregas em rota
-     </span>
-     <strong id="activeCount">
-      0
-     </strong>
-    </article>
-    <article class="stat">
-     <span>
-      GPS compartilhando
-     </span>
-     <strong id="gpsCount">
-      0
-     </strong>
-    </article>
-    <article class="stat">
-     <span>
-      &Uacute;ltima sincroniza&ccedil;&atilde;o
-     </span>
-     <strong id="syncTime" style="font-size:16px">
-      &mdash;
-     </strong>
-    </article>
-   </section>
-   <!-- seção: conteúdo da seção -->
-   <section class="orders" id="ordersGrid">
-    <div class="empty">
-     <i class="fa-solid fa-box">
-     </i>
-     Carregando suas entregas&hellip;
-    </div>
-   </section>
-   <p class="footer-note">
-    <i class="fa-solid fa-circle-info">
-    </i>
-    Para manter a localiza&ccedil;&atilde;o atualizada, deixe esta
-      p&aacute;gina aberta e o celular com localiza&ccedil;&atilde;o ativada. Alguns navegadores suspendem o GPS quando a tela &eacute; bloqueada ou
-      o aplicativo fica em segundo plano. O cliente ver&aacute; a &uacute;ltima posi&ccedil;&atilde;o recebida e o hor&aacute;rio da atualiza&ccedil;&atilde;o.
-   </p>
+      Para manter a localiza&ccedil;&atilde;o atualizada, deixe esta
+      p&aacute;gina aberta e o celular com localiza&ccedil;&atilde;o ativada. Alguns navegadores suspendem o GPS quando
+      a tela &eacute; bloqueada ou
+      o aplicativo fica em segundo plano. O cliente ver&aacute; a &uacute;ltima posi&ccedil;&atilde;o recebida e o
+      hor&aacute;rio da atualiza&ccedil;&atilde;o.
+    </p>
   </main>
   <div class="toast" hidden="" id="toast">
   </div>
@@ -869,12 +929,13 @@
       function toggleEye(inputId, buttonId) {$(buttonId).addEventListener('click', () => {const input = $(inputId), icon = $(buttonId).querySelector('i'); input.type = input.type === 'password' ? 'text' : 'password'; icon.className = input.type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'; $(buttonId).setAttribute('aria-label', input.type === 'password' ? 'Mostrar senha' : 'Ocultar senha')})}
       toggleEye('password', 'togglePassword'); toggleEye('newPassword', 'toggleNewPassword');
       $('loginForm').addEventListener('submit', async e => {e.preventDefault(); if ($('recoveryFields').hidden) {$('authMessage').textContent = ''; $('loginButton').disabled = true; try {const {data, error} = await sb.auth.signInWithPassword({email: $('email').value.trim(), password: $('password').value}); if (error) throw error; if (data.user) await verifyDriver()} catch (error) {$('authMessage').textContent = /invalid login credentials/i.test(error.message) ? 'E-mail ou senha incorretos.' : error.message || 'Não foi possível entrar.'} finally {$('loginButton').disabled = false} } else {const password = $('newPassword').value; if (password.length < 8) {$('authMessage').textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return } try {const {error} = await sb.auth.updateUser({password}); if (error) throw error; $('authMessage').textContent = 'Senha atualizada. Entre com a nova senha.'; showLogin()} catch (error) {$('authMessage').textContent = error.message || 'Não foi possível atualizar a senha.'} } });
-      $('forgotButton').addEventListener('click', async () => {const email = $('email').value.trim(); if (!email) {$('authMessage').textContent = 'Informe seu e-mail para receber o link de recuperação.'; $('email').focus(); return } try {const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: `${location.origin}/entregador/?flow=recovery`}); if (error) throw error; $('authMessage').textContent = 'Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha.'} catch (error) {$('authMessage').textContent = error.message || 'Não foi possível enviar o e-mail.'} }); $('backLogin').addEventListener('click', () => showLogin()); $('refreshOrders').addEventListener('click', async () => {const b=$('refreshOrders');b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Atualizando...';try{await loadOrders();toast('Entregas atualizadas.')}catch(e){toast(e.message,true)}finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-rotate"></i> Atualizar'}}); $('logoutButton').addEventListener('click', async () => {for (const [id, watch] of watches) {navigator.geolocation.clearWatch(watch); try {await api('/api/driver/location/stop', {method: 'POST', body: JSON.stringify({orderId: id})})} catch (_) { } } watches.clear(); if (poll) clearInterval(poll); await sb.auth.signOut(); showLogin()});
+      $('forgotButton').addEventListener('click', async () => {const email = $('email').value.trim(); if (!email) {$('authMessage').textContent = 'Informe seu e-mail para receber o link de recuperação.'; $('email').focus(); return } try {const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: `${location.origin}/entregador/?flow=recovery`}); if (error) throw error; $('authMessage').textContent = 'Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha.'} catch (error) {$('authMessage').textContent = error.message || 'Não foi possível enviar o e-mail.'} }); $('backLogin').addEventListener('click', () => showLogin()); $('refreshOrders').addEventListener('click', async () => {const b = $('refreshOrders'); b.disabled = true; b.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Atualizando...'; try {await loadOrders(); toast('Entregas atualizadas.')} catch (e) {toast(e.message, true)} finally {b.disabled = false; b.innerHTML = '<i class="fa-solid fa-rotate"></i> Atualizar'} }); $('logoutButton').addEventListener('click', async () => {for (const [id, watch] of watches) {navigator.geolocation.clearWatch(watch); try {await api('/api/driver/location/stop', {method: 'POST', body: JSON.stringify({orderId: id})})} catch (_) { } } watches.clear(); if (poll) clearInterval(poll); await sb.auth.signOut(); showLogin()});
       document.addEventListener('click', e => {const start = e.target.closest('[data-start-gps]'), stop = e.target.closest('[data-stop-gps]'), done = e.target.closest('[data-complete]'); if (start) startGps(start.dataset.startGps); if (stop) stopGps(stop.dataset.stopGps); if (done) complete(done.dataset.complete)});
       document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'visible' && watches.size) loadOrders().catch(() => { })});
       async function init() {if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {$('authMessage').textContent = 'Não foi possível carregar a autenticação. Atualize a página.'; return } sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}); let recovery = false; sb.auth.onAuthStateChange(event => {if (event === 'PASSWORD_RECOVERY') {recovery = true; showLogin(true)} if (event === 'SIGNED_OUT') {showLogin()} }); const {data, error} = await sb.auth.getSession(); if (error) {$('authMessage').textContent = error.message; return } const flow = new URLSearchParams(location.search).get('flow') === 'recovery'; if (recovery || (flow && data.session)) showLogin(true); else if (data.session) await verifyDriver(); else showLogin()}
       init();
     })();
   </script>
- </body>
+</body>
+
 </html>

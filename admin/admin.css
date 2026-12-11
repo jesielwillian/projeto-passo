@@ -1238,6 +1238,7 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -3426,19 +3427,132 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 /* Refinamento visual dos controles administrativos */
-.login-fields #forgotPassword{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid #365343;border-radius:12px;background:#102019;color:#c8d8ce;font-weight:700;transition:.2s}
-.login-fields #forgotPassword:hover{border-color:var(--admin-lime);background:#c8ff0012;color:var(--admin-lime)}
-.login-back-store{width:max-content;margin:4px auto 0;padding:10px 14px;border:1px solid #365343;border-radius:12px;background:#102019;color:#c8d8ce}
-.login-back-store:hover{border-color:var(--admin-lime);background:#c8ff0012;color:var(--admin-lime)}
-.logout,.back-store{min-height:42px;border:1px solid #365343;border-radius:12px;background:#102019;padding:11px 14px;transition:background .2s,border-color .2s,color .2s,transform .2s}
-.logout:hover,.back-store:hover{border-color:var(--admin-lime);background:#c8ff0012;color:var(--admin-lime);transform:translateY(-1px)}
-#driversView .driver-form-message{display:none!important}
-#driversView .driver-form-message.is-success,#driversView .driver-form-message.is-error{display:flex!important}
-#driversView .driver-form-message::before{content:none!important}
-#driversView .driver-form-message .message-icon{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#c8ff0015;color:var(--admin-lime)}
-#driversView .driver-form-message.is-error .message-icon{background:#ff77771a;color:var(--admin-red)}
-#driversView .panel-head a.text-button{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #45634f;border-radius:12px;background:#102019;color:#c8d8ce;font-weight:800;text-decoration:none;transition:.2s}
-#driversView .panel-head a.text-button:hover{border-color:var(--admin-lime);background:#c8ff0012;color:var(--admin-lime);transform:translateY(-1px)}
-.image-remove{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #754747;border-radius:12px;background:#251312;color:#ffb3a9;font-weight:800;cursor:pointer;transition:.2s}
-.image-remove:hover{background:#512321;border-color:#bd665b;color:#fff;transform:translateY(-1px)}
-.price-stepper input{font-variant-numeric:tabular-nums}
+.login-fields #forgotPassword {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #365343;
+  border-radius: 12px;
+  background: #102019;
+  color: #c8d8ce;
+  font-weight: 700;
+  transition: .2s
+}
+
+.login-fields #forgotPassword:hover {
+  border-color: var(--admin-lime);
+  background: #c8ff0012;
+  color: var(--admin-lime)
+}
+
+.login-back-store {
+  width: max-content;
+  margin: 4px auto 0;
+  padding: 10px 14px;
+  border: 1px solid #365343;
+  border-radius: 12px;
+  background: #102019;
+  color: #c8d8ce
+}
+
+.login-back-store:hover {
+  border-color: var(--admin-lime);
+  background: #c8ff0012;
+  color: var(--admin-lime)
+}
+
+.logout,
+.back-store {
+  min-height: 42px;
+  border: 1px solid #365343;
+  border-radius: 12px;
+  background: #102019;
+  padding: 11px 14px;
+  transition: background .2s, border-color .2s, color .2s, transform .2s
+}
+
+.logout:hover,
+.back-store:hover {
+  border-color: var(--admin-lime);
+  background: #c8ff0012;
+  color: var(--admin-lime);
+  transform: translateY(-1px)
+}
+
+#driversView .driver-form-message {
+  display: none !important
+}
+
+#driversView .driver-form-message.is-success,
+#driversView .driver-form-message.is-error {
+  display: flex !important
+}
+
+#driversView .driver-form-message::before {
+  content: none !important
+}
+
+#driversView .driver-form-message .message-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c8ff0015;
+  color: var(--admin-lime)
+}
+
+#driversView .driver-form-message.is-error .message-icon {
+  background: #ff77771a;
+  color: var(--admin-red)
+}
+
+#driversView .panel-head a.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #45634f;
+  border-radius: 12px;
+  background: #102019;
+  color: #c8d8ce;
+  font-weight: 800;
+  text-decoration: none;
+  transition: .2s
+}
+
+#driversView .panel-head a.text-button:hover {
+  border-color: var(--admin-lime);
+  background: #c8ff0012;
+  color: var(--admin-lime);
+  transform: translateY(-1px)
+}
+
+.image-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #754747;
+  border-radius: 12px;
+  background: #251312;
+  color: #ffb3a9;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s
+}
+
+.image-remove:hover {
+  background: #512321;
+  border-color: #bd665b;
+  color: #fff;
+  transform: translateY(-1px)
+}
+
+.price-stepper input {
+  font-variant-numeric: tabular-nums
+}

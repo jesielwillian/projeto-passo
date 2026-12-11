@@ -1,402 +1,413 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="#07100f" name="theme-color"/>
-  <meta content="Finalize seu pedido na Passo com praticidade e seguran&ccedil;a." name="description"/>
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="#07100f" name="theme-color" />
+  <meta content="Finalize seu pedido na Passo com praticidade e seguran&ccedil;a." name="description" />
   <title>
-   Checkout &mdash; PASSO LABS
+    Checkout &mdash; PASSO LABS
   </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
   <!-- Dependência visual: biblioteca Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
   <!-- Estilos globais da loja e componentes compartilhados -->
-  <link href="assets/css/style.css" rel="stylesheet"/>
-  <link href="/favicon.ico?v=4" rel="icon" sizes="any"/>
-  <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png"/>
- </head>
- <body class="checkout-page">
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="/favicon.ico?v=4" rel="icon" sizes="any" />
+  <link href="/assets/images/favicon.png?v=3" rel="icon" sizes="48x48" type="image/png" />
+</head>
+
+<body class="checkout-page">
   <div class="announcement">
-   FINALIZE SEU PEDIDO
-   <strong>
-    &bull; SEU PR&Oacute;XIMO PASSO COME&Ccedil;A AQUI
-   </strong>
+    FINALIZE SEU PEDIDO
+    <strong>
+      &bull; SEU PR&Oacute;XIMO PASSO COME&Ccedil;A AQUI
+    </strong>
   </div>
   <!-- ===== CABEÇALHO: .header ===== -->
   <header class="checkout-header header">
-   <div class="container nav">
-    <a aria-label="Passo, p&aacute;gina inicial" class="logo" href="home.html">
-     <span class="logo-mark">
-      <i class="fa-arrow-right fa-solid">
-      </i>
-     </span>
-     passo
-     <span style="color: #8b9b76">
-      .
-     </span>
-    </a>
-    <a class="checkout-back" href="home.html">
-     <i class="fa-arrow-left fa-solid">
-     </i>
-     Continuar comprando
-    </a>
-   </div>
+    <div class="container nav">
+      <a aria-label="Passo, p&aacute;gina inicial" class="logo" href="home.html">
+        <span class="logo-mark">
+          <i class="fa-arrow-right fa-solid">
+          </i>
+        </span>
+        passo
+        <span style="color: #8b9b76">
+          .
+        </span>
+      </a>
+      <a class="checkout-back" href="home.html">
+        <i class="fa-arrow-left fa-solid">
+        </i>
+        Continuar comprando
+      </a>
+    </div>
   </header>
   <!-- ===== CONTEÚDO PRINCIPAL: .checkout-main ===== -->
   <main class="checkout-main">
-   <!-- seção: introdução e orientações do checkout -->
-   <div class="checkout-intro" id="checkoutIntro">
-    <div class="checkout-eyebrow">
-     PASSO CHECKOUT / 01
+    <!-- seção: introdução e orientações do checkout -->
+    <div class="checkout-intro" id="checkoutIntro">
+      <div class="checkout-eyebrow">
+        PASSO CHECKOUT / 01
+      </div>
+      <h1>
+        Seu pr&oacute;ximo passo
+        <br />
+        come&ccedil;a aqui
+        <span style="color: var(--lime)">
+          .
+        </span>
+      </h1>
+      <p>
+        Informe seus dados para revisar e concluir o pedido.
+      </p>
     </div>
-    <h1>
-     Seu pr&oacute;ximo passo
-     <br/>
-     come&ccedil;a aqui
-     <span style="color: var(--lime)">
-      .
-     </span>
-    </h1>
-    <p>
-     Informe seus dados para revisar e concluir o pedido.
-    </p>
-   </div>
-   <!-- seção: estado sem itens no carrinho -->
-   <div class="checkout-empty" hidden="" id="checkoutEmpty">
-    <i class="fa-bag-shopping fa-solid">
-    </i>
-    <h2>
-     Sua sacola est&aacute; esperando por voc&ecirc;.
-    </h2>
-    <p>
-     Explore nossa cole&ccedil;&atilde;o e encontre seu pr&oacute;ximo passo.
-    </p>
-    <a class="checkout-empty-cta" href="home.html#colecao">
-     Explorar loja
-     <i class="fa-arrow-right fa-solid">
-     </i>
-    </a>
-   </div>
-   <!-- seção: formulário e resumo da compra -->
-   <div class="checkout-layout" id="checkoutLayout">
-    <!-- seção: formulário de finalização da compra -->
-    <form class="checkout-form" id="checkoutForm">
-     <div aria-live="polite" class="checkout-notice" id="checkoutNotice" role="status">
-     </div>
-     <!-- ===== SEÇÃO: .checkout-section ===== -->
-     <section class="checkout-section">
-      <div class="checkout-section-title">
-       <span>
-        01
-       </span>
-       <h2>
-        Seus dados
-       </h2>
-      </div>
-      <div class="checkout-fields">
-       <div class="checkout-field full">
-        <label for="customerName">
-         Nome completo *
-        </label>
-        <input autocomplete="name" id="customerName" minlength="3" name="name" placeholder="Como podemos chamar voc&ecirc;?" required=""/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerEmail">
-         E-mail *
-        </label>
-        <input autocomplete="email" id="customerEmail" name="email" placeholder="voce@email.com" required="" type="email"/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerPhone">
-         Celular *
-        </label>
-        <input autocomplete="tel" id="customerPhone" inputmode="tel" maxlength="15" minlength="14" name="phone" placeholder="(00) 00000-0000" required="" type="tel"/>
-       </div>
-      </div>
-     </section>
-     <!-- ===== SEÇÃO: .checkout-section ===== -->
-     <section class="checkout-section">
-      <div class="checkout-section-title">
-       <span>
-        02
-       </span>
-       <h2>
-        Entrega
-       </h2>
-      </div>
-      <div class="checkout-fields">
-       <div class="checkout-field">
-        <label for="customerCep">
-         CEP *
-        </label>
-        <input autocomplete="postal-code" id="customerCep" inputmode="numeric" maxlength="9" minlength="9" name="cep" placeholder="00000-000" required=""/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerState">
-         Estado *
-        </label>
-        <select autocomplete="address-level1" id="customerState" name="state" required="">
-         <option value="">
-          Selecione
-         </option>
-         <option>
-          AC
-         </option>
-         <option>
-          AL
-         </option>
-         <option>
-          AP
-         </option>
-         <option>
-          AM
-         </option>
-         <option>
-          BA
-         </option>
-         <option>
-          CE
-         </option>
-         <option>
-          DF
-         </option>
-         <option>
-          ES
-         </option>
-         <option>
-          GO
-         </option>
-         <option>
-          MA
-         </option>
-         <option>
-          MT
-         </option>
-         <option>
-          MS
-         </option>
-         <option>
-          MG
-         </option>
-         <option>
-          PA
-         </option>
-         <option>
-          PB
-         </option>
-         <option>
-          PR
-         </option>
-         <option>
-          PE
-         </option>
-         <option>
-          PI
-         </option>
-         <option>
-          RJ
-         </option>
-         <option>
-          RN
-         </option>
-         <option>
-          RS
-         </option>
-         <option>
-          RO
-         </option>
-         <option>
-          RR
-         </option>
-         <option>
-          SC
-         </option>
-         <option>
-          SP
-         </option>
-         <option>
-          SE
-         </option>
-         <option>
-          TO
-         </option>
-        </select>
-       </div>
-       <div class="checkout-field full">
-        <label for="customerAddress">
-         Endere&ccedil;o *
-        </label>
-        <input autocomplete="street-address" id="customerAddress" name="address" placeholder="Rua, avenida..." required=""/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerNumber">
-         N&uacute;mero *
-        </label>
-        <input autocomplete="address-line2" id="customerNumber" name="number" placeholder="N&ordm;" required=""/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerComplement">
-         Complemento
-        </label>
-        <input id="customerComplement" name="complement" placeholder="Apto, bloco (opcional)"/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerNeighborhood">
-         Bairro *
-        </label>
-        <input autocomplete="address-level3" id="customerNeighborhood" name="neighborhood" required=""/>
-       </div>
-       <div class="checkout-field">
-        <label for="customerCity">
-         Cidade *
-        </label>
-        <input autocomplete="address-level2" id="customerCity" name="city" required=""/>
-       </div>
-      </div>
-     </section>
-     <!-- ===== SEÇÃO: .checkout-section ===== -->
-     <section class="checkout-section">
-      <div class="checkout-section-title">
-       <span>
-        03
-       </span>
-       <h2>
-        Pagamento
-       </h2>
-      </div>
-      <div aria-live="polite" class="payment-unavailable" hidden="" id="paymentUnavailable" role="status">
-       <span class="payment-unavailable-icon">
-        <i class="fa-solid fa-hourglass-half">
+    <!-- seção: estado sem itens no carrinho -->
+    <div class="checkout-empty" hidden="" id="checkoutEmpty">
+      <i class="fa-bag-shopping fa-solid">
+      </i>
+      <h2>
+        Sua sacola est&aacute; esperando por voc&ecirc;.
+      </h2>
+      <p>
+        Explore nossa cole&ccedil;&atilde;o e encontre seu pr&oacute;ximo passo.
+      </p>
+      <a class="checkout-empty-cta" href="home.html#colecao">
+        Explorar loja
+        <i class="fa-arrow-right fa-solid">
         </i>
-       </span>
-       <div>
-        <strong>
-         Pagamento temporariamente indispon&iacute;vel
-        </strong>
-        <p>
-         N&atilde;o foi poss&iacute;vel iniciar o pagamento neste momento. Tente novamente em instantes.
+      </a>
+    </div>
+    <!-- seção: formulário e resumo da compra -->
+    <div class="checkout-layout" id="checkoutLayout">
+      <!-- seção: formulário de finalização da compra -->
+      <form class="checkout-form" id="checkoutForm">
+        <div aria-live="polite" class="checkout-notice" id="checkoutNotice" role="status">
+        </div>
+        <!-- ===== SEÇÃO: .checkout-section ===== -->
+        <section class="checkout-section">
+          <div class="checkout-section-title">
+            <span>
+              01
+            </span>
+            <h2>
+              Seus dados
+            </h2>
+          </div>
+          <div class="checkout-fields">
+            <div class="checkout-field full">
+              <label for="customerName">
+                Nome completo *
+              </label>
+              <input autocomplete="name" id="customerName" minlength="3" name="name"
+                placeholder="Como podemos chamar voc&ecirc;?" required="" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerEmail">
+                E-mail *
+              </label>
+              <input autocomplete="email" id="customerEmail" name="email" placeholder="voce@email.com" required=""
+                type="email" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerPhone">
+                Celular *
+              </label>
+              <input autocomplete="tel" id="customerPhone" inputmode="tel" maxlength="15" minlength="14" name="phone"
+                placeholder="(00) 00000-0000" required="" type="tel" />
+            </div>
+          </div>
+        </section>
+        <!-- ===== SEÇÃO: .checkout-section ===== -->
+        <section class="checkout-section">
+          <div class="checkout-section-title">
+            <span>
+              02
+            </span>
+            <h2>
+              Entrega
+            </h2>
+          </div>
+          <div class="checkout-fields">
+            <div class="checkout-field">
+              <label for="customerCep">
+                CEP *
+              </label>
+              <input autocomplete="postal-code" id="customerCep" inputmode="numeric" maxlength="9" minlength="9"
+                name="cep" placeholder="00000-000" required="" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerState">
+                Estado *
+              </label>
+              <select autocomplete="address-level1" id="customerState" name="state" required="">
+                <option value="">
+                  Selecione
+                </option>
+                <option>
+                  AC
+                </option>
+                <option>
+                  AL
+                </option>
+                <option>
+                  AP
+                </option>
+                <option>
+                  AM
+                </option>
+                <option>
+                  BA
+                </option>
+                <option>
+                  CE
+                </option>
+                <option>
+                  DF
+                </option>
+                <option>
+                  ES
+                </option>
+                <option>
+                  GO
+                </option>
+                <option>
+                  MA
+                </option>
+                <option>
+                  MT
+                </option>
+                <option>
+                  MS
+                </option>
+                <option>
+                  MG
+                </option>
+                <option>
+                  PA
+                </option>
+                <option>
+                  PB
+                </option>
+                <option>
+                  PR
+                </option>
+                <option>
+                  PE
+                </option>
+                <option>
+                  PI
+                </option>
+                <option>
+                  RJ
+                </option>
+                <option>
+                  RN
+                </option>
+                <option>
+                  RS
+                </option>
+                <option>
+                  RO
+                </option>
+                <option>
+                  RR
+                </option>
+                <option>
+                  SC
+                </option>
+                <option>
+                  SP
+                </option>
+                <option>
+                  SE
+                </option>
+                <option>
+                  TO
+                </option>
+              </select>
+            </div>
+            <div class="checkout-field full">
+              <label for="customerAddress">
+                Endere&ccedil;o *
+              </label>
+              <input autocomplete="street-address" id="customerAddress" name="address" placeholder="Rua, avenida..."
+                required="" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerNumber">
+                N&uacute;mero *
+              </label>
+              <input autocomplete="address-line2" id="customerNumber" name="number" placeholder="N&ordm;" required="" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerComplement">
+                Complemento
+              </label>
+              <input id="customerComplement" name="complement" placeholder="Apto, bloco (opcional)" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerNeighborhood">
+                Bairro *
+              </label>
+              <input autocomplete="address-level3" id="customerNeighborhood" name="neighborhood" required="" />
+            </div>
+            <div class="checkout-field">
+              <label for="customerCity">
+                Cidade *
+              </label>
+              <input autocomplete="address-level2" id="customerCity" name="city" required="" />
+            </div>
+          </div>
+        </section>
+        <!-- ===== SEÇÃO: .checkout-section ===== -->
+        <section class="checkout-section">
+          <div class="checkout-section-title">
+            <span>
+              03
+            </span>
+            <h2>
+              Pagamento
+            </h2>
+          </div>
+          <div aria-live="polite" class="payment-unavailable" hidden="" id="paymentUnavailable" role="status">
+            <span class="payment-unavailable-icon">
+              <i class="fa-solid fa-hourglass-half">
+              </i>
+            </span>
+            <div>
+              <strong>
+                Pagamento temporariamente indispon&iacute;vel
+              </strong>
+              <p>
+                N&atilde;o foi poss&iacute;vel iniciar o pagamento neste momento. Tente novamente em instantes.
+              </p>
+              <small>
+                Seu pedido s&oacute; ser&aacute; confirmado ap&oacute;s a valida&ccedil;&atilde;o segura pelo servidor e
+                pelo Mercado Pago.
+              </small>
+            </div>
+          </div>
+          <div class="payment-options" id="paymentOptions">
+            <label class="payment-option">
+              <input checked="" name="payment" type="radio" value="pix" />
+              <i class="fa-brands fa-pix">
+              </i>
+              <span>
+                <strong>
+                  Pix
+                </strong>
+                <small>
+                  Pague pelo ambiente seguro do Mercado Pago.
+                </small>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input name="payment" type="radio" value="card" />
+              <i class="fa-credit-card fa-regular">
+              </i>
+              <span>
+                <strong>
+                  Cart&atilde;o de cr&eacute;dito
+                </strong>
+                <small>
+                  Cart&otilde;es dispon&iacute;veis conforme sua conta Mercado Pago.
+                </small>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input name="payment" type="radio" value="boleto" />
+              <i class="fa-barcode fa-solid">
+              </i>
+              <span>
+                <strong>
+                  Boleto banc&aacute;rio
+                </strong>
+                <small>
+                  Op&ccedil;&atilde;o exibida se estiver habilitada no Mercado Pago.
+                </small>
+              </span>
+            </label>
+          </div>
+        </section>
+      </form>
+      <!-- ===== BARRA LATERAL: .checkout-summary ===== -->
+      <aside aria-label="Resumo do pedido" class="checkout-summary">
+        <h2>
+          Resumo do pedido
+          <span id="checkoutItemCount" style="color: var(--muted); font-size: 13px">
+            (0)
+          </span>
+        </h2>
+        <div class="checkout-products" id="checkoutProducts">
+        </div>
+        <div class="checkout-totals">
+          <div class="checkout-total-row">
+            <span>
+              Subtotal
+            </span>
+            <strong id="checkoutSubtotal">
+              R$ 0,00
+            </strong>
+          </div>
+          <div class="checkout-total-row">
+            <span>
+              Entrega
+            </span>
+            <strong id="checkoutShipping">
+              Calculada ap&oacute;s o endere&ccedil;o
+            </strong>
+          </div>
+          <div class="checkout-total-row" hidden="" id="checkoutDiscountRow">
+            <span>
+              Desconto
+            </span>
+            <strong id="checkoutDiscount">
+              &minus; R$ 0,00
+            </strong>
+          </div>
+          <div class="checkout-total-row grand-total">
+            <span>
+              Total estimado
+            </span>
+            <strong id="checkoutTotal">
+              R$ 0,00
+            </strong>
+          </div>
+        </div>
+        <button class="checkout-submit" form="checkoutForm" id="checkoutSubmit" type="submit">
+          Finalizar compra
+          <i class="fa-solid fa-arrow-right">
+          </i>
+        </button>
+        <p class="checkout-secure">
+          <i class="fa-lock fa-solid">
+          </i>
+          Seus dados s&atilde;o protegidos. O pagamento &eacute; processado em ambiente seguro.
         </p>
-        <small>
-         Seu pedido s&oacute; ser&aacute; confirmado ap&oacute;s a valida&ccedil;&atilde;o segura pelo servidor e pelo Mercado Pago.
-        </small>
-       </div>
-      </div>
-      <div class="payment-options" id="paymentOptions">
-       <label class="payment-option">
-        <input checked="" name="payment" type="radio" value="pix"/>
-        <i class="fa-brands fa-pix">
-        </i>
-        <span>
-         <strong>
-          Pix
-         </strong>
-         <small>
-          Pague pelo ambiente seguro do Mercado Pago.
-         </small>
-        </span>
-       </label>
-       <label class="payment-option">
-        <input name="payment" type="radio" value="card"/>
-        <i class="fa-credit-card fa-regular">
-        </i>
-        <span>
-         <strong>
-          Cart&atilde;o de cr&eacute;dito
-         </strong>
-         <small>
-          Cart&otilde;es dispon&iacute;veis conforme sua conta Mercado Pago.
-         </small>
-        </span>
-       </label>
-       <label class="payment-option">
-        <input name="payment" type="radio" value="boleto"/>
-        <i class="fa-barcode fa-solid">
-        </i>
-        <span>
-         <strong>
-          Boleto banc&aacute;rio
-         </strong>
-         <small>
-          Op&ccedil;&atilde;o exibida se estiver habilitada no Mercado Pago.
-         </small>
-        </span>
-       </label>
-      </div>
-     </section>
-    </form>
-    <!-- ===== BARRA LATERAL: .checkout-summary ===== -->
-    <aside aria-label="Resumo do pedido" class="checkout-summary">
-     <h2>
-      Resumo do pedido
-      <span id="checkoutItemCount" style="color: var(--muted); font-size: 13px">
-       (0)
-      </span>
-     </h2>
-     <div class="checkout-products" id="checkoutProducts">
-     </div>
-     <div class="checkout-totals">
-      <div class="checkout-total-row">
-       <span>
-        Subtotal
-       </span>
-       <strong id="checkoutSubtotal">
-        R$ 0,00
-       </strong>
-      </div>
-      <div class="checkout-total-row">
-       <span>
-        Entrega
-       </span>
-       <strong id="checkoutShipping">
-        Calculada ap&oacute;s o endere&ccedil;o
-       </strong>
-      </div>
-      <div class="checkout-total-row" hidden="" id="checkoutDiscountRow">
-       <span>
-        Desconto
-       </span>
-       <strong id="checkoutDiscount">
-        &minus; R$ 0,00
-       </strong>
-      </div>
-      <div class="checkout-total-row grand-total">
-       <span>
-        Total estimado
-       </span>
-       <strong id="checkoutTotal">
-        R$ 0,00
-       </strong>
-      </div>
-     </div>
-     <button class="checkout-submit" form="checkoutForm" id="checkoutSubmit" type="submit">
-      Finalizar compra
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </button>
-     <p class="checkout-secure">
-      <i class="fa-lock fa-solid">
-      </i>
-      Seus dados s&atilde;o protegidos. O pagamento &eacute; processado em ambiente seguro.
-     </p>
-    </aside>
-   </div>
+      </aside>
+    </div>
   </main>
   <!-- ===== RODAPÉ: .checkout-footer ===== -->
   <footer class="checkout-footer">
-   &copy;
-   <span id="checkoutYear">
-   </span>
-   PASSO LABS &middot; Move Beyond
+    &copy;
+    <span id="checkoutYear">
+    </span>
+    PASSO LABS &middot; Move Beyond
   </footer>
   <!-- Script: Componente de select personalizado -->
   <script defer="" src="assets/js/custom-select.js">
-</script>
+  </script>
   <!-- Script: Lógica de validação e envio do checkout -->
   <script defer="" src="assets/js/checkout.js">
-</script>
+  </script>
   <script defer="" src="assets/js/input-masks.js"></script>
- </body>
+</body>
+
 </html>

@@ -1,473 +1,1499 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <meta content="#07100f" name="theme-color"/>
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
+  <meta content="#07100f" name="theme-color" />
   <title>
-   Minha conta | PASSO LABS
+    Minha conta | PASSO LABS
   </title>
-  <link href="/favicon.ico?v=5" rel="icon"/>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="assets/css/style.css" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+  <link href="/favicon.ico?v=5" rel="icon" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-   /* PASSO LABS — conta, autenticação e área do membro */
-.account-shell{width:min(1240px,calc(100% - 48px));max-width:1240px;margin:0 auto;padding:58px 0 100px;color:var(--ink)}
-.account-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #315044}
-.account-head .eyebrow,.eyebrow{color:var(--lime);letter-spacing:.18em;font-size:10px;font-weight:700;text-transform:uppercase}
-.account-title{font:700 clamp(42px,6vw,72px)/.98 var(--display);letter-spacing:-.075em;margin:16px 0 12px;color:#f0f7f3}
-.account-head .muted{font-size:14px;color:#a4b9af;line-height:1.7}
-.account-head>.pill,.pill{border:1px solid #45634f;color:#f0f7f3;padding:10px 15px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.04em;transition:.2s}
-.account-head>.pill:hover,.pill:hover{background:var(--lime);border-color:var(--lime);color:#07100f}
-.login-card{max-width:none;min-height:390px;margin:0 auto;background:radial-gradient(ellipse at 12% 0%,#c8ff0010,transparent 48%),linear-gradient(120deg,#0c1915,#09110f 70%);border:1px solid #315044;border-radius:24px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,470px);align-items:center;gap:48px;position:relative;overflow:hidden}
-.login-card:after{content:"PASSO / MEMBER ACCESS";position:absolute;right:28px;top:22px;color:#718078;font:600 9px var(--display);letter-spacing:.18em}
-.login-intro h2{font:700 clamp(32px,4vw,50px)/1.02 var(--display);letter-spacing:-.06em;margin:18px 0 14px;max-width:470px;color:#f0f7f3}
-.login-intro h2 span{color:var(--lime)}.login-intro p{color:#a4b9af;font-size:14px;line-height:1.9;max-width:440px}
-.login-form-wrap{border:1px solid #315044;background:#07100fdd;padding:28px;border-radius:22px;position:relative;z-index:1;box-shadow:0 18px 50px #0004}
-.auth-switch{display:flex;gap:8px;padding:5px;background:#0c1a15;border:1px solid #294237;border-radius:14px;margin:0 0 24px}
-.auth-switch button{flex:1;border:0;border-radius:10px;padding:12px 10px;background:transparent;color:#9eb2a7;font:700 12px var(--display);cursor:pointer;transition:.2s}
-.auth-switch button.active{background:var(--lime);color:#07100f}
-.auth-form[hidden],.auth-modal[hidden]{display:none!important}
-.login-form-wrap label,.account-panel label{display:block;font-size:11px;font-weight:700;color:#dce7df;margin:0 0 9px;letter-spacing:.05em}
-.field{display:block;width:100%;padding:15px 16px;border-radius:14px;border:1px solid #315044;background:#091512;color:#f0f7f3;margin:8px 0 19px;outline:none;font-size:13px;min-height:49px;transition:border-color .2s,box-shadow .2s}
-.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c8ff0018}.field::placeholder{color:#718078}
-.password-wrap{position:relative}.password-wrap .field{padding-right:54px}.password-toggle{position:absolute;right:9px;top:6px;display:grid;place-items:center;width:38px;height:38px;border:1px solid transparent;border-radius:11px;background:#102019;color:#c8d8ce;cursor:pointer;transition:border-color .2s,color .2s,background .2s}.password-toggle:hover,.password-toggle:focus-visible{border-color:#315044;color:var(--lime);outline:none}
-.action{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);color:#07100f;border:1px solid var(--lime);padding:14px 21px;border-radius:999px;font:700 12px var(--display);letter-spacing:.02em;cursor:pointer;transition:.2s;min-height:46px}
-.action:hover{background:#e2ff7c;border-color:#e2ff7c;transform:translateY(-2px)}.action.secondary{background:transparent;color:#eaf2ed;border-color:#45634f}.action.secondary:hover{background:#c8ff0010;color:var(--lime);border-color:var(--lime)}
-.auth-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.text-action{border:0;background:transparent;color:var(--lime);font-size:12px;font-weight:700;cursor:pointer;padding:7px 0}.text-action:hover{text-decoration:underline}
-.notice{color:var(--lime);min-height:0;font-size:12px;line-height:1.6;margin-top:0;display:none}
-.account-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
-.account-nav,.account-panel,.club-card{background:#0b1713;border:1px solid #315044;border-radius:22px;padding:28px}
-.account-nav{align-self:start;position:sticky;top:100px}.account-nav button{display:flex;align-items:center;width:100%;text-align:left;background:transparent;color:#a4b9af;border:0;border-radius:13px;padding:15px 16px;margin:4px 0;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
-.account-nav button.active,.account-nav button:hover{background:#c8ff0012;color:var(--lime)}
-.account-panel{margin-bottom:22px;min-height:220px}.account-panel h2,.club-card h2{font:700 24px var(--display);letter-spacing:-.04em;margin:0 0 24px;color:#f0f7f3}
-.account-panel[hidden],#accountApp[hidden],#loginPanel[hidden]{display:none}
-.club-card{background:radial-gradient(ellipse at 90% 10%,#c8ff0015,transparent 40%),linear-gradient(110deg,#10231b,#09120f);margin-bottom:28px;position:relative;overflow:hidden;padding:32px}
-.club-points{font:700 clamp(38px,5vw,56px) var(--display);margin:18px 0 14px;color:var(--lime);letter-spacing:-.05em}.muted{color:#a4b9af;line-height:1.8}
-.item-row{padding:20px 0;border-bottom:1px solid #243b30;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#dce7df;font-size:13px}.item-row:last-child{border-bottom:0}
-.account-panel .field{margin:0;min-width:0}.account-panel form{width:100%;max-width:none;padding:8px 0}.account-panel form#addressForm{display:grid;width:100%;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;align-items:start}.account-panel form#addressForm .field{width:100%;min-width:0;min-height:46px;padding:12px 14px;margin:0;border-radius:12px}.account-panel form#addressForm label:has(input[type="checkbox"]){grid-column:1/-1}.account-panel form#addressForm p{grid-column:1/-1;margin:0}.account-panel form#addressForm .action{margin-top:2px}
-@media(max-width:900px){.account-panel form#addressForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    /* PASSO LABS — conta, autenticação e área do membro */
+    .account-shell {
+      width: min(1240px, calc(100% - 48px));
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 58px 0 100px;
+      color: var(--ink)
+    }
 
-.auth-modal{position:fixed;inset:0;z-index:1000;background:#020806d9;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}
-.auth-modal{padding:24px;overflow-y:auto}
-.auth-modal-card{width:min(100%,500px);position:relative;padding:38px;border:1px solid #3b5949;border-radius:30px;background:radial-gradient(ellipse at 12% 0%,#c8ff0012,transparent 42%),linear-gradient(145deg,#102019,#07100d 72%);box-shadow:0 30px 100px #000b;}
-.auth-modal-card h2{font:700 clamp(25px,5vw,32px)/1.08 var(--display);letter-spacing:-.045em;margin:8px 0 12px;color:#f0f7f3}
-.auth-modal-card .muted{font-size:14px;line-height:1.8;margin:0 0 24px;max-width:390px}
-.modal-close{position:absolute;right:18px;top:18px;display:grid;place-items:center;border:1px solid #496553;border-radius:14px;width:42px;height:42px;background:#13251c;color:#dce7df;cursor:pointer;transition:.2s;font-size:17px}
-.modal-close:hover{background:var(--lime);border-color:var(--lime);color:#07100f;transform:rotate(90deg)}
-.reset-icon{width:58px;height:58px;border:1px solid #536d3b;border-radius:19px;background:#c8ff0015;color:var(--lime);display:grid;place-items:center;font-size:22px;margin:10px 0 22px}
-.reset-help{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;margin:0 0 22px;border:1px solid #294237;border-radius:16px;background:#091510;color:#a9bdb1;font-size:12px;line-height:1.7}
-.reset-help i{color:var(--lime);margin-top:3px}.auth-modal-card form{margin-top:8px}.auth-modal-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#dce7df;margin:0 0 10px}.auth-modal-card .field{margin:0 0 18px;min-height:54px;border-radius:16px;padding:16px 18px}.auth-modal-card .action{width:100%;min-height:54px;border-radius:16px;font-size:13px;margin-top:4px}
-.notice{padding:0}.notice:not(:empty){display:block;padding:14px 16px;border:1px solid #536d3b;border-radius:15px;background:#c8ff0010;margin-top:18px;color:#dfff9b}.notice.error{border-color:#7b4545;background:#ff575710;color:#ffb0a8}.notice[hidden]{display:none!important}
-/* Refinamentos de ritmo, alinhamento e consistência da área do cliente */
-.club-card{padding:36px;}
-.club-card .eyebrow{margin-bottom:14px;}
-.club-card h2{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 0 18px;}
-.club-card h2 .pill{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:max-content;padding:5px 10px;font-size:9px;line-height:1.2;letter-spacing:.08em;}
-.club-card .club-points{margin:12px 0 16px;}
-.club-card>p.muted{max-width:650px;margin:0;line-height:1.9;}
-#clubLevel{display:inline-flex;align-items:center;width:max-content;max-width:max-content;margin:22px 0 0;padding:7px 12px;font-size:10px;line-height:1.2;white-space:nowrap;}
-#favoritesList{margin-bottom:20px;}
-.collection-link{width:max-content;max-width:100%;margin-top:8px;text-align:center;}
-.login-form-wrap label,.account-panel label{margin:0 0 11px;line-height:1.4;letter-spacing:.045em;}
-.login-form-wrap .field,.account-panel .field{margin-top:0;}
-.account-panel form label:has(input[type="checkbox"]){display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12px;line-height:1.4;letter-spacing:0;font-weight:600;color:#dce7df;cursor:pointer;}
-.account-panel input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 13px;width:13px;height:13px;margin:0;display:inline-grid;place-content:center;border:1px solid #718b79;border-radius:4px;background:#091512;cursor:pointer;}
-.account-panel input[type="checkbox"]::before{content:"";width:7px;height:7px;transform:scale(0);transition:transform .12s ease;background:#07100f;clip-path:polygon(14% 44%,0 65%,42% 100%,100% 18%,80% 0,38% 62%);}
-.account-panel input[type="checkbox"]:checked{background:var(--lime);border-color:var(--lime);}
-.account-panel input[type="checkbox"]:checked::before{transform:scale(1);}
-.account-panel input[type="checkbox"]:focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
-.login-form-wrap .action,.account-panel .action,.auth-modal-card .action{font:700 12px var(--display);letter-spacing:.02em;border-radius:999px;min-height:46px;padding:13px 22px;}
-.login-form-wrap .action:hover,.account-panel .action:hover{transform:translateY(-2px);}
-.password-toggle{position:absolute;right:9px;top:6px;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#102019;border:1px solid transparent;color:#c8d8ce;cursor:pointer;transition:border-color .2s,color .2s;}
-.auth-switch button{border-radius:999px;}
-.auth-links .text-action{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:9px 13px;border:1px solid #365343;border-radius:11px;background:#102019;color:#c8d8ce;text-decoration:none;transition:.2s}
-.auth-links .text-action:hover{border-color:var(--lime);background:#c8ff0012;color:var(--lime);text-decoration:none;transform:translateY(-1px)}
-.auth-form>button.action,.login-form-wrap .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--lime);background:var(--lime);color:#07100f;box-shadow:0 10px 28px #c8ff0017;transition:.2s}
-.auth-form>button.action:hover,.login-form-wrap .action:hover{background:#d8ff52;border-color:#d8ff52;box-shadow:0 14px 32px #c8ff0024}
-.auth-form>button.action:focus-visible,.auth-links .text-action:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.favorite-account-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #294237;border-radius:14px;padding:14px 16px;margin:10px 0;background:#091510}
-.favorite-account-row>div{display:flex;align-items:center;gap:10px}.favorite-account-row>div i{color:var(--lime)}
+    .account-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #315044
+    }
 
-@media(max-width:520px){.club-card{padding:24px 20px;}.club-card h2{gap:10px;}#clubLevel{margin-top:18px;}.collection-link{width:100%;}}
-@media(max-width:520px){.auth-modal{padding:12px}.auth-modal-card{padding:30px 22px 24px;border-radius:24px}.modal-close{right:14px;top:14px}}
-@media(max-width:800px){.account-shell{width:min(100% - 32px,1240px);padding-top:36px}.login-card{grid-template-columns:1fr;gap:24px;padding:28px 22px}.account-grid{grid-template-columns:1fr;gap:16px}.account-nav{position:static;display:flex;overflow:auto;gap:5px;padding:10px}.account-nav button{white-space:nowrap;width:auto;margin:0}.account-head{align-items:flex-start;flex-direction:column}.account-head>.pill{align-self:flex-start}}
-@media(max-width:520px){.account-panel form#addressForm{grid-template-columns:1fr;gap:12px;width:100%}.account-panel form#addressForm label:has(input[type="checkbox"]),.account-panel form#addressForm p{grid-column:1}.account-shell{width:calc(100% - 24px)}.login-form-wrap,.account-panel,.club-card,.account-nav{padding:20px}.account-title{font-size:44px}.login-card{border-radius:20px}.login-form-wrap{border-radius:18px}.account-panel{border-radius:18px}.item-row{align-items:flex-start;flex-direction:column;gap:10px}}
+    .account-head .eyebrow,
+    .eyebrow {
+      color: var(--lime);
+      letter-spacing: .18em;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase
+    }
 
-.address-row{align-items:center;gap:16px}.address-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.address-delete{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #754747;border-radius:999px;background:#251312;color:#ffb3a9;font:700 11px var(--display);cursor:pointer;transition:.2s}.address-delete:hover{background:#512321;border-color:#bd665b;color:#fff}.address-delete:disabled{opacity:.55;cursor:wait}
-@media(max-width:520px){.address-row{align-items:flex-start}.address-actions{width:100%;justify-content:space-between}}
-    .account-nav button{gap:11px;transition:.2s}.account-nav button i{width:18px;text-align:center;color:#91a69a}.account-nav button.active i,.account-nav button:hover i{color:var(--lime)}
-    .account-nav button#logout{color:#d7aaa3}.account-nav button#logout i{color:#e18b80}.account-nav button#logout:hover{background:#ff575711;color:#ffb0a8}
-    .account-back{display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:.2s}.account-back:hover{background:#c8ff0012;border-color:var(--lime);color:var(--lime)}
-    .account-auth-link{display:inline-flex;align-items:center;gap:8px}
+    .account-title {
+      font: 700 clamp(42px, 6vw, 72px)/.98 var(--display);
+      letter-spacing: -.075em;
+      margin: 16px 0 12px;
+      color: #f0f7f3
+    }
+
+    .account-head .muted {
+      font-size: 14px;
+      color: #a4b9af;
+      line-height: 1.7
+    }
+
+    .account-head>.pill,
+    .pill {
+      border: 1px solid #45634f;
+      color: #f0f7f3;
+      padding: 10px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: .2s
+    }
+
+    .account-head>.pill:hover,
+    .pill:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #07100f
+    }
+
+    .login-card {
+      max-width: none;
+      min-height: 390px;
+      margin: 0 auto;
+      background: radial-gradient(ellipse at 12% 0%, #c8ff0010, transparent 48%), linear-gradient(120deg, #0c1915, #09110f 70%);
+      border: 1px solid #315044;
+      border-radius: 24px;
+      padding: clamp(26px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 470px);
+      align-items: center;
+      gap: 48px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .login-card:after {
+      content: "PASSO / MEMBER ACCESS";
+      position: absolute;
+      right: 28px;
+      top: 22px;
+      color: #718078;
+      font: 600 9px var(--display);
+      letter-spacing: .18em
+    }
+
+    .login-intro h2 {
+      font: 700 clamp(32px, 4vw, 50px)/1.02 var(--display);
+      letter-spacing: -.06em;
+      margin: 18px 0 14px;
+      max-width: 470px;
+      color: #f0f7f3
+    }
+
+    .login-intro h2 span {
+      color: var(--lime)
+    }
+
+    .login-intro p {
+      color: #a4b9af;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 440px
+    }
+
+    .login-form-wrap {
+      border: 1px solid #315044;
+      background: #07100fdd;
+      padding: 28px;
+      border-radius: 22px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 18px 50px #0004
+    }
+
+    .auth-switch {
+      display: flex;
+      gap: 8px;
+      padding: 5px;
+      background: #0c1a15;
+      border: 1px solid #294237;
+      border-radius: 14px;
+      margin: 0 0 24px
+    }
+
+    .auth-switch button {
+      flex: 1;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 10px;
+      background: transparent;
+      color: #9eb2a7;
+      font: 700 12px var(--display);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .auth-switch button.active {
+      background: var(--lime);
+      color: #07100f
+    }
+
+    .auth-form[hidden],
+    .auth-modal[hidden] {
+      display: none !important
+    }
+
+    .login-form-wrap label,
+    .account-panel label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #dce7df;
+      margin: 0 0 9px;
+      letter-spacing: .05em
+    }
+
+    .field {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid #315044;
+      background: #091512;
+      color: #f0f7f3;
+      margin: 8px 0 19px;
+      outline: none;
+      font-size: 13px;
+      min-height: 49px;
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    .field:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px #c8ff0018
+    }
+
+    .field::placeholder {
+      color: #718078
+    }
+
+    .password-wrap {
+      position: relative
+    }
+
+    .password-wrap .field {
+      padding-right: 54px
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 9px;
+      top: 6px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: #102019;
+      color: #c8d8ce;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s
+    }
+
+    .password-toggle:hover,
+    .password-toggle:focus-visible {
+      border-color: #315044;
+      color: var(--lime);
+      outline: none
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--lime);
+      color: #07100f;
+      border: 1px solid var(--lime);
+      padding: 14px 21px;
+      border-radius: 999px;
+      font: 700 12px var(--display);
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: .2s;
+      min-height: 46px
+    }
+
+    .action:hover {
+      background: #e2ff7c;
+      border-color: #e2ff7c;
+      transform: translateY(-2px)
+    }
+
+    .action.secondary {
+      background: transparent;
+      color: #eaf2ed;
+      border-color: #45634f
+    }
+
+    .action.secondary:hover {
+      background: #c8ff0010;
+      color: var(--lime);
+      border-color: var(--lime)
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .text-action {
+      border: 0;
+      background: transparent;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 7px 0
+    }
+
+    .text-action:hover {
+      text-decoration: underline
+    }
+
+    .notice {
+      color: var(--lime);
+      min-height: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 0;
+      display: none
+    }
+
+    .account-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start
+    }
+
+    .account-nav,
+    .account-panel,
+    .club-card {
+      background: #0b1713;
+      border: 1px solid #315044;
+      border-radius: 22px;
+      padding: 28px
+    }
+
+    .account-nav {
+      align-self: start;
+      position: sticky;
+      top: 100px
+    }
+
+    .account-nav button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #a4b9af;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin: 4px 0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .account-nav button.active,
+    .account-nav button:hover {
+      background: #c8ff0012;
+      color: var(--lime)
+    }
+
+    .account-panel {
+      margin-bottom: 22px;
+      min-height: 220px
+    }
+
+    .account-panel h2,
+    .club-card h2 {
+      font: 700 24px var(--display);
+      letter-spacing: -.04em;
+      margin: 0 0 24px;
+      color: #f0f7f3
+    }
+
+    .account-panel[hidden],
+    #accountApp[hidden],
+    #loginPanel[hidden] {
+      display: none
+    }
+
+    .club-card {
+      background: radial-gradient(ellipse at 90% 10%, #c8ff0015, transparent 40%), linear-gradient(110deg, #10231b, #09120f);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      padding: 32px
+    }
+
+    .club-points {
+      font: 700 clamp(38px, 5vw, 56px) var(--display);
+      margin: 18px 0 14px;
+      color: var(--lime);
+      letter-spacing: -.05em
+    }
+
+    .muted {
+      color: #a4b9af;
+      line-height: 1.8
+    }
+
+    .item-row {
+      padding: 20px 0;
+      border-bottom: 1px solid #243b30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: #dce7df;
+      font-size: 13px
+    }
+
+    .item-row:last-child {
+      border-bottom: 0
+    }
+
+    .account-panel .field {
+      margin: 0;
+      min-width: 0
+    }
+
+    .account-panel form {
+      width: 100%;
+      max-width: none;
+      padding: 8px 0
+    }
+
+    .account-panel form#addressForm {
+      display: grid;
+      width: 100%;
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 16px;
+      align-items: start
+    }
+
+    .account-panel form#addressForm .field {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 12px 14px;
+      margin: 0;
+      border-radius: 12px
+    }
+
+    .account-panel form#addressForm label:has(input[type="checkbox"]) {
+      grid-column: 1/-1
+    }
+
+    .account-panel form#addressForm p {
+      grid-column: 1/-1;
+      margin: 0
+    }
+
+    .account-panel form#addressForm .action {
+      margin-top: 2px
+    }
+
+    @media(max-width:900px) {
+      .account-panel form#addressForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #020806d9;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      backdrop-filter: blur(8px)
+    }
+
+    .auth-modal {
+      padding: 24px;
+      overflow-y: auto
+    }
+
+    .auth-modal-card {
+      width: min(100%, 500px);
+      position: relative;
+      padding: 38px;
+      border: 1px solid #3b5949;
+      border-radius: 30px;
+      background: radial-gradient(ellipse at 12% 0%, #c8ff0012, transparent 42%), linear-gradient(145deg, #102019, #07100d 72%);
+      box-shadow: 0 30px 100px #000b;
+    }
+
+    .auth-modal-card h2 {
+      font: 700 clamp(25px, 5vw, 32px)/1.08 var(--display);
+      letter-spacing: -.045em;
+      margin: 8px 0 12px;
+      color: #f0f7f3
+    }
+
+    .auth-modal-card .muted {
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+      max-width: 390px
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #496553;
+      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      background: #13251c;
+      color: #dce7df;
+      cursor: pointer;
+      transition: .2s;
+      font-size: 17px
+    }
+
+    .modal-close:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #07100f;
+      transform: rotate(90deg)
+    }
+
+    .reset-icon {
+      width: 58px;
+      height: 58px;
+      border: 1px solid #536d3b;
+      border-radius: 19px;
+      background: #c8ff0015;
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin: 10px 0 22px
+    }
+
+    .reset-help {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 15px 16px;
+      margin: 0 0 22px;
+      border: 1px solid #294237;
+      border-radius: 16px;
+      background: #091510;
+      color: #a9bdb1;
+      font-size: 12px;
+      line-height: 1.7
+    }
+
+    .reset-help i {
+      color: var(--lime);
+      margin-top: 3px
+    }
+
+    .auth-modal-card form {
+      margin-top: 8px
+    }
+
+    .auth-modal-card label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #dce7df;
+      margin: 0 0 10px
+    }
+
+    .auth-modal-card .field {
+      margin: 0 0 18px;
+      min-height: 54px;
+      border-radius: 16px;
+      padding: 16px 18px
+    }
+
+    .auth-modal-card .action {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      font-size: 13px;
+      margin-top: 4px
+    }
+
+    .notice {
+      padding: 0
+    }
+
+    .notice:not(:empty) {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid #536d3b;
+      border-radius: 15px;
+      background: #c8ff0010;
+      margin-top: 18px;
+      color: #dfff9b
+    }
+
+    .notice.error {
+      border-color: #7b4545;
+      background: #ff575710;
+      color: #ffb0a8
+    }
+
+    .notice[hidden] {
+      display: none !important
+    }
+
+    /* Refinamentos de ritmo, alinhamento e consistência da área do cliente */
+    .club-card {
+      padding: 36px;
+    }
+
+    .club-card .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .club-card h2 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .club-card h2 .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: max-content;
+      max-width: max-content;
+      padding: 5px 10px;
+      font-size: 9px;
+      line-height: 1.2;
+      letter-spacing: .08em;
+    }
+
+    .club-card .club-points {
+      margin: 12px 0 16px;
+    }
+
+    .club-card>p.muted {
+      max-width: 650px;
+      margin: 0;
+      line-height: 1.9;
+    }
+
+    #clubLevel {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      max-width: max-content;
+      margin: 22px 0 0;
+      padding: 7px 12px;
+      font-size: 10px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    #favoritesList {
+      margin-bottom: 20px;
+    }
+
+    .collection-link {
+      width: max-content;
+      max-width: 100%;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .login-form-wrap label,
+    .account-panel label {
+      margin: 0 0 11px;
+      line-height: 1.4;
+      letter-spacing: .045em;
+    }
+
+    .login-form-wrap .field,
+    .account-panel .field {
+      margin-top: 0;
+    }
+
+    .account-panel form label:has(input[type="checkbox"]) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 2px;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0;
+      font-weight: 600;
+      color: #dce7df;
+      cursor: pointer;
+    }
+
+    .account-panel input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 13px;
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      display: inline-grid;
+      place-content: center;
+      border: 1px solid #718b79;
+      border-radius: 4px;
+      background: #091512;
+      cursor: pointer;
+    }
+
+    .account-panel input[type="checkbox"]::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      transform: scale(0);
+      transition: transform .12s ease;
+      background: #07100f;
+      clip-path: polygon(14% 44%, 0 65%, 42% 100%, 100% 18%, 80% 0, 38% 62%);
+    }
+
+    .account-panel input[type="checkbox"]:checked {
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .account-panel input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+
+    .account-panel input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    .login-form-wrap .action,
+    .account-panel .action,
+    .auth-modal-card .action {
+      font: 700 12px var(--display);
+      letter-spacing: .02em;
+      border-radius: 999px;
+      min-height: 46px;
+      padding: 13px 22px;
+    }
+
+    .login-form-wrap .action:hover,
+    .account-panel .action:hover {
+      transform: translateY(-2px);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 9px;
+      top: 6px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #102019;
+      border: 1px solid transparent;
+      color: #c8d8ce;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+
+    .auth-switch button {
+      border-radius: 999px;
+    }
+
+    .auth-links .text-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 9px 13px;
+      border: 1px solid #365343;
+      border-radius: 11px;
+      background: #102019;
+      color: #c8d8ce;
+      text-decoration: none;
+      transition: .2s
+    }
+
+    .auth-links .text-action:hover {
+      border-color: var(--lime);
+      background: #c8ff0012;
+      color: var(--lime);
+      text-decoration: none;
+      transform: translateY(-1px)
+    }
+
+    .auth-form>button.action,
+    .login-form-wrap .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--lime);
+      background: var(--lime);
+      color: #07100f;
+      box-shadow: 0 10px 28px #c8ff0017;
+      transition: .2s
+    }
+
+    .auth-form>button.action:hover,
+    .login-form-wrap .action:hover {
+      background: #d8ff52;
+      border-color: #d8ff52;
+      box-shadow: 0 14px 32px #c8ff0024
+    }
+
+    .auth-form>button.action:focus-visible,
+    .auth-links .text-action:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px
+    }
+
+    .favorite-account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #294237;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      background: #091510
+    }
+
+    .favorite-account-row>div {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .favorite-account-row>div i {
+      color: var(--lime)
+    }
+
+    @media(max-width:520px) {
+      .club-card {
+        padding: 24px 20px;
+      }
+
+      .club-card h2 {
+        gap: 10px;
+      }
+
+      #clubLevel {
+        margin-top: 18px;
+      }
+
+      .collection-link {
+        width: 100%;
+      }
+    }
+
+    @media(max-width:520px) {
+      .auth-modal {
+        padding: 12px
+      }
+
+      .auth-modal-card {
+        padding: 30px 22px 24px;
+        border-radius: 24px
+      }
+
+      .modal-close {
+        right: 14px;
+        top: 14px
+      }
+    }
+
+    @media(max-width:800px) {
+      .account-shell {
+        width: min(100% - 32px, 1240px);
+        padding-top: 36px
+      }
+
+      .login-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 22px
+      }
+
+      .account-grid {
+        grid-template-columns: 1fr;
+        gap: 16px
+      }
+
+      .account-nav {
+        position: static;
+        display: flex;
+        overflow: auto;
+        gap: 5px;
+        padding: 10px
+      }
+
+      .account-nav button {
+        white-space: nowrap;
+        width: auto;
+        margin: 0
+      }
+
+      .account-head {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .account-head>.pill {
+        align-self: flex-start
+      }
+    }
+
+    @media(max-width:520px) {
+      .account-panel form#addressForm {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        width: 100%
+      }
+
+      .account-panel form#addressForm label:has(input[type="checkbox"]),
+      .account-panel form#addressForm p {
+        grid-column: 1
+      }
+
+      .account-shell {
+        width: calc(100% - 24px)
+      }
+
+      .login-form-wrap,
+      .account-panel,
+      .club-card,
+      .account-nav {
+        padding: 20px
+      }
+
+      .account-title {
+        font-size: 44px
+      }
+
+      .login-card {
+        border-radius: 20px
+      }
+
+      .login-form-wrap {
+        border-radius: 18px
+      }
+
+      .account-panel {
+        border-radius: 18px
+      }
+
+      .item-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px
+      }
+    }
+
+    .address-row {
+      align-items: center;
+      gap: 16px
+    }
+
+    .address-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0
+    }
+
+    .address-delete {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid #754747;
+      border-radius: 999px;
+      background: #251312;
+      color: #ffb3a9;
+      font: 700 11px var(--display);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .address-delete:hover {
+      background: #512321;
+      border-color: #bd665b;
+      color: #fff
+    }
+
+    .address-delete:disabled {
+      opacity: .55;
+      cursor: wait
+    }
+
+    @media(max-width:520px) {
+      .address-row {
+        align-items: flex-start
+      }
+
+      .address-actions {
+        width: 100%;
+        justify-content: space-between
+      }
+    }
+
+    .account-nav button {
+      gap: 11px;
+      transition: .2s
+    }
+
+    .account-nav button i {
+      width: 18px;
+      text-align: center;
+      color: #91a69a
+    }
+
+    .account-nav button.active i,
+    .account-nav button:hover i {
+      color: var(--lime)
+    }
+
+    .account-nav button#logout {
+      color: #d7aaa3
+    }
+
+    .account-nav button#logout i {
+      color: #e18b80
+    }
+
+    .account-nav button#logout:hover {
+      background: #ff575711;
+      color: #ffb0a8
+    }
+
+    .account-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s
+    }
+
+    .account-back:hover {
+      background: #c8ff0012;
+      border-color: var(--lime);
+      color: var(--lime)
+    }
+
+    .account-auth-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px
+    }
   </style>
   <style>
-   .account-order-total{display:grid;justify-items:start;gap:10px;min-width:190px}.account-tracking{display:grid;gap:6px;padding:11px 12px;border:1px solid #c8ff0030;border-radius:12px;background:#c8ff0009}.account-tracking-label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#91a69a}.account-tracking strong{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#c8ff00;overflow-wrap:anywhere}.account-tracking-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-tracking{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff08;color:inherit;font:700 10px 'DM Sans',sans-serif;cursor:pointer}.copy-tracking:hover{border-color:#c8ff0066;color:#c8ff00}.item-row{gap:18px;align-items:start}@media(max-width:600px){.item-row{display:grid;grid-template-columns:1fr}.account-order-total{min-width:0;width:100%}}
+    .account-order-total {
+      display: grid;
+      justify-items: start;
+      gap: 10px;
+      min-width: 190px
+    }
+
+    .account-tracking {
+      display: grid;
+      gap: 6px;
+      padding: 11px 12px;
+      border: 1px solid #c8ff0030;
+      border-radius: 12px;
+      background: #c8ff0009
+    }
+
+    .account-tracking-label {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #91a69a
+    }
+
+    .account-tracking strong {
+      font: 700 15px 'Space Grotesk', sans-serif;
+      letter-spacing: .06em;
+      color: #c8ff00;
+      overflow-wrap: anywhere
+    }
+
+    .account-tracking-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .copy-tracking {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid #ffffff20;
+      border-radius: 999px;
+      background: #ffffff08;
+      color: inherit;
+      font: 700 10px 'DM Sans', sans-serif;
+      cursor: pointer
+    }
+
+    .copy-tracking:hover {
+      border-color: #c8ff0066;
+      color: #c8ff00
+    }
+
+    .item-row {
+      gap: 18px;
+      align-items: start
+    }
+
+    @media(max-width:600px) {
+      .item-row {
+        display: grid;
+        grid-template-columns: 1fr
+      }
+
+      .account-order-total {
+        min-width: 0;
+        width: 100%
+      }
+    }
   </style>
- </head>
- <body>
+</head>
+
+<body>
   <div class="announcement">
-   SEU PRIMEIRO PASSO PARA O CONFORTO
-   <strong>
-    &bull; FRETE GR&Aacute;TIS ACIMA DE R$ 299
-   </strong>
+    SEU PRIMEIRO PASSO PARA O CONFORTO
+    <strong>
+      &bull; FRETE GR&Aacute;TIS ACIMA DE R$ 299
+    </strong>
   </div>
   <!-- seção: cabeçalho e identidade visual -->
   <header class="header">
-   <div class="container nav">
-    <a aria-label="Passo, in&iacute;cio" class="logo" href="/">
-     <span class="logo-mark">
-      <i class="fa-solid fa-arrow-right">
-      </i>
-     </span>
-     passo
-     <span style="color:#8b9b76">
-      .
-     </span>
-    </a>
-    <!-- seção: navegação principal -->
-    <nav class="nav-links">
-     <a href="/#colecao">
-      T&ecirc;nis
-     </a>
-     <a href="/#beneficios">
-      Por que Passo?
-     </a>
-     <a href="/#historia">
-      Nossa ess&ecirc;ncia
-     </a>
-     <a href="/#newsletter">
-      Novidades
-     </a>
-     <a aria-current="page" href="/minha-conta.html" id="customerAccountLink">
-      <i class="fa-regular fa-user"></i> <span id="customerHeaderName">Minha conta</span>
-     </a>
-     <a href="/rastreio.html">
-      Rastrear pedido
-     </a>
-    </nav>
-    <div class="nav-actions">
-     <a aria-label="Explorar t&ecirc;nis" class="icon-btn" href="/#colecao">
-      <i class="fa-solid fa-magnifying-glass">
-      </i>
-     </a>
-     <a aria-label="Favoritos" class="icon-btn" href="/#favoritos">
-      <i class="fa-regular fa-heart">
-      </i>
-     </a>
-     <a aria-label="Sacola" class="icon-btn" href="/checkout.html">
-      <i class="fa-solid fa-bag-shopping">
-      </i>
-     </a>
+    <div class="container nav">
+      <a aria-label="Passo, in&iacute;cio" class="logo" href="/">
+        <span class="logo-mark">
+          <i class="fa-solid fa-arrow-right">
+          </i>
+        </span>
+        passo
+        <span style="color:#8b9b76">
+          .
+        </span>
+      </a>
+      <!-- seção: navegação principal -->
+      <nav class="nav-links">
+        <a href="/#colecao">
+          T&ecirc;nis
+        </a>
+        <a href="/#beneficios">
+          Por que Passo?
+        </a>
+        <a href="/#historia">
+          Nossa ess&ecirc;ncia
+        </a>
+        <a href="/#newsletter">
+          Novidades
+        </a>
+        <a aria-current="page" href="/minha-conta.html" id="customerAccountLink">
+          <i class="fa-regular fa-user"></i> <span id="customerHeaderName">Minha conta</span>
+        </a>
+        <a href="/rastreio.html">
+          Rastrear pedido
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <a aria-label="Explorar t&ecirc;nis" class="icon-btn" href="/#colecao">
+          <i class="fa-solid fa-magnifying-glass">
+          </i>
+        </a>
+        <a aria-label="Favoritos" class="icon-btn" href="/#favoritos">
+          <i class="fa-regular fa-heart">
+          </i>
+        </a>
+        <a aria-label="Sacola" class="icon-btn" href="/checkout.html">
+          <i class="fa-solid fa-bag-shopping">
+          </i>
+        </a>
+      </div>
     </div>
-   </div>
   </header>
   <!-- seção: conteúdo principal da página -->
   <main class="account-shell">
-   <div class="account-head">
-    <div>
-     <div class="eyebrow">
-      PASSO LABS / &Aacute;REA EXCLUSIVA
-     </div>
-     <h1 class="account-title">
-      Minha conta
-      <span style="color:#9bad80">
-       .
-      </span>
-     </h1>
-     <p class="muted">
-      Seus pedidos, favoritos e benef&iacute;cios em um s&oacute; lugar.
-     </p>
-    </div>
-    <a class="pill account-back" href="/"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
-   </div>
-   <!-- seção: acesso e cadastro do cliente -->
-   <section class="login-card" id="loginPanel">
-    <div class="login-intro">
-     <div class="eyebrow">
-      PASSO LABS / MEMBER ACCESS
-     </div>
-     <h2>
-      SEU PR&Oacute;XIMO
-      <span>
-       PASSO.
-      </span>
-     </h2>
-     <p>
-      Entre ou crie sua conta para acompanhar pedidos, salvar seus favoritos, gerenciar endere&ccedil;os e aproveitar os benef&iacute;cios exclusivos do PASSO CLUB.
-     </p>
-     <div class="eyebrow" style="margin-top:28px">
-      MOVE BEYOND. EVERY DAY.
-     </div>
-    </div>
-    <div class="login-form-wrap">
-     <div aria-label="Acesso &agrave; conta" class="auth-switch" role="tablist">
-      <button class="active" data-auth-mode="login" type="button">
-       Entrar
-      </button>
-      <button data-auth-mode="signup" type="button">
-       Criar conta
-      </button>
-     </div>
-     <!-- seção: formulário de login -->
-     <form class="auth-form" id="loginForm">
-      <label for="email">
-       E-MAIL
-      </label>
-      <input autocomplete="email" class="field" id="email" placeholder="voce@email.com" required="" type="email"/>
-      <label for="loginPassword">
-       SENHA
-      </label>
-      <div class="password-wrap">
-       <input autocomplete="current-password" class="field" id="loginPassword" minlength="6" placeholder="Sua senha" required="" type="password"/>
-       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="loginPassword" type="button">
-        <i class="fa-regular fa-eye">
-        </i>
-       </button>
-      </div>
-      <button class="action" type="submit">
-       Entrar na minha conta
-       <i class="fa-solid fa-arrow-right">
-       </i>
-      </button>
-      <div class="auth-links">
-       <button class="text-action" id="forgotPassword" type="button">
-        Esqueceu a senha?
-       </button>
-       <button class="text-action" data-auth-mode="signup" type="button">
-        Criar conta
-       </button>
-      </div>
-     </form>
-     <!-- seção: formulário de criação de conta -->
-     <form class="auth-form" hidden="" id="signupForm">
-      <label for="signupName">
-       NOME COMPLETO
-      </label>
-      <input autocomplete="name" class="field" id="signupName" placeholder="Seu nome" required="" type="text"/>
-      <label for="signupEmail">
-       E-MAIL
-      </label>
-      <input autocomplete="email" class="field" id="signupEmail" placeholder="voce@email.com" required="" type="email"/>
-      <label for="signupPassword">
-       CRIAR SENHA
-      </label>
-      <div class="password-wrap">
-       <input autocomplete="new-password" class="field" id="signupPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
-       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPassword" type="button">
-        <i class="fa-regular fa-eye">
-        </i>
-       </button>
-      </div>
-      <label for="signupPasswordConfirm">
-       CONFIRMAR SENHA
-      </label>
-      <div class="password-wrap">
-       <input autocomplete="new-password" class="field" id="signupPasswordConfirm" minlength="8" placeholder="Digite a senha novamente" required="" type="password"/>
-       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPasswordConfirm" type="button">
-        <i class="fa-regular fa-eye">
-        </i>
-       </button>
-      </div>
-      <button class="action" type="submit">
-       Criar minha conta
-       <i class="fa-solid fa-arrow-right">
-       </i>
-      </button>
-      <div class="auth-links">
-       <span class="muted">
-        J&aacute; tem cadastro?
-       </span>
-       <button class="text-action" data-auth-mode="login" type="button">
-        Entrar
-       </button>
-      </div>
-     </form>
-     <p aria-live="polite" class="notice" hidden id="loginMessage"></p>
-    </div>
-   </section>
-   <!-- seção: janela de diálogo e interação -->
-   <div aria-labelledby="resetTitle" aria-modal="true" class="auth-modal" hidden="" id="resetModal" role="dialog">
-    <div class="auth-modal-card">
-     <button aria-label="Fechar janela" class="modal-close" id="closeReset" title="Fechar" type="button">
-      <i class="fa-solid fa-xmark">
-      </i>
-     </button>
-     <div class="reset-icon">
-      <i class="fa-regular fa-envelope-open">
-      </i>
-     </div>
-     <div class="eyebrow">
-      PASSO LABS / SUPORTE &Agrave; CONTA
-     </div>
-     <h2 id="resetTitle">
-      Vamos recuperar seu acesso
-      <span style="color:var(--lime)">
-       .
-      </span>
-     </h2>
-     <p class="muted">
-      Digite o e-mail que voc&ecirc; usou para criar sua conta. Vamos enviar uma mensagem segura para voc&ecirc; cadastrar uma nova senha.
-     </p>
-     <div class="reset-help">
-      <i class="fa-solid fa-shield-halved">
-      </i>
-      <span>
-       Por seguran&ccedil;a, o link &eacute; pessoal e pode ser usado para redefinir sua senha. Se n&atilde;o encontrar a mensagem, confira tamb&eacute;m o spam e as promo&ccedil;&otilde;es.
-      </span>
-     </div>
-     <!-- seção: formulário de redefinição de senha -->
-     <form id="resetForm">
-      <label for="resetEmail">
-       E-MAIL DA SUA CONTA
-      </label>
-      <input autocomplete="email" class="field" id="resetEmail" placeholder="voce@email.com" required="" type="email"/>
-      <button class="action" type="submit">
-       <i class="fa-regular fa-paper-plane">
-       </i>
-       Enviar link para meu e-mail
-      </button>
-     </form>
-     <p aria-live="polite" class="notice" id="resetMessage">
-     </p>
-    </div>
-   </div>
-   <!-- seção: janela de diálogo e interação -->
-   <div aria-labelledby="newPasswordTitle" aria-modal="true" class="auth-modal" hidden="" id="newPasswordModal" role="dialog">
-    <div class="auth-modal-card">
-     <div class="eyebrow">
-      SEGURAN&Ccedil;A DA CONTA
-     </div>
-     <h2 id="newPasswordTitle">
-      Crie sua nova senha
-     </h2>
-     <form id="newPasswordForm">
-      <label for="newPassword">
-       NOVA SENHA
-      </label>
-      <div class="password-wrap">
-       <input class="field" id="newPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
-       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="newPassword" type="button">
-        <i class="fa-regular fa-eye">
-        </i>
-       </button>
-      </div>
-      <label for="newPasswordConfirm">
-       CONFIRMAR NOVA SENHA
-      </label>
-      <input class="field" id="newPasswordConfirm" minlength="8" placeholder="Repita a nova senha" required="" type="password"/>
-      <button class="action" type="submit">
-       Salvar nova senha
-      </button>
-     </form>
-     <p aria-live="polite" class="notice" hidden id="newPasswordMessage"></p>
-    </div>
-   </div>
-   <!-- seção: passo club membro -->
-   <section hidden="" id="accountApp">
-    <div class="club-card">
-     <div class="eyebrow">
-      PROGRAMA DE FIDELIDADE
-     </div>
-     <h2>
-      PASSO CLUB
-      <span class="pill">
-       MEMBRO
-      </span>
-     </h2>
-     <div class="club-points">
-      <span id="points">
-       0
-      </span>
-      pts
-     </div>
-     <p class="muted">
-      Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam dispon&iacute;veis ap&oacute;s a confirma&ccedil;&atilde;o do pagamento.
-     </p>
-     <p class="pill" id="clubLevel">
-      N&iacute;vel START
-     </p>
-    </div>
-    <div class="account-grid">
-     <aside class="account-nav">
-      <button class="active" data-tab="orders"><i class="fa-solid fa-box-open"></i> Meus pedidos</button>
-      <button data-tab="favorites"><i class="fa-solid fa-heart"></i> Favoritos</button>
-      <button data-tab="addresses"><i class="fa-solid fa-location-dot"></i> Endereços</button>
-      <button data-tab="rewards"><i class="fa-solid fa-crown"></i> PASSO CLUB</button>
-      <button id="logout"><i class="fa-solid fa-right-from-bracket"></i> Sair da conta</button>
-     </aside>
-     <div>
-      <!-- seção: meus pedidos -->
-      <section class="account-panel" id="tab-orders">
-       <h2>
-        Meus pedidos
-       </h2>
-       <div class="muted" id="ordersList">
-        Carregando...
-       </div>
-      </section>
-      <!-- seção: meus favoritos -->
-      <section class="account-panel" hidden="" id="tab-favorites">
-       <h2>
-        Meus favoritos
-       </h2>
-       <div class="muted" id="favoritesList">
-        Seus produtos favoritos sincronizados aparecer&atilde;o aqui.
-       </div>
-       <a class="action secondary collection-link" href="/#produtos">
-        Explorar cole&ccedil;&atilde;o completa
-        <i class="fa-solid fa-arrow-right">
-        </i>
-       </a>
-      </section>
-      <!-- seção: endereços de entrega -->
-      <section class="account-panel" hidden="" id="tab-addresses">
-       <h2>
-        Endere&ccedil;os de entrega
-       </h2>
-       <form id="addressForm">
-        <input class="field" name="label" placeholder="Identifica&ccedil;&atilde;o: Casa, Trabalho"/>
-        <input class="field" name="recipient" placeholder="Nome de quem recebe" required=""/>
-        <input class="field" name="cep" placeholder="CEP" required=""/>
-        <input class="field" name="state" placeholder="UF" required=""/>
-        <input class="field" name="city" placeholder="Cidade" required=""/>
-        <input class="field" name="neighborhood" placeholder="Bairro" required=""/>
-        <input class="field" name="address" placeholder="Rua / Avenida" required=""/>
-        <input class="field" name="number" placeholder="N&uacute;mero" required=""/>
-        <input class="field" name="complement" placeholder="Complemento"/>
-        <label>
-         <input name="is_default" type="checkbox"/>
-         Definir como principal
-        </label>
-        <p>
-         <button class="action">
-          Salvar endere&ccedil;o
-         </button>
+    <div class="account-head">
+      <div>
+        <div class="eyebrow">
+          PASSO LABS / &Aacute;REA EXCLUSIVA
+        </div>
+        <h1 class="account-title">
+          Minha conta
+          <span style="color:#9bad80">
+            .
+          </span>
+        </h1>
+        <p class="muted">
+          Seus pedidos, favoritos e benef&iacute;cios em um s&oacute; lugar.
         </p>
-       </form>
-       <div id="addressesList">
-       </div>
-      </section>
-      <!-- seção: seu passo club -->
-      <section class="account-panel" hidden="" id="tab-rewards">
-       <h2>
-        Seu PASSO CLUB
-       </h2>
-       <p class="muted">
-        Troque pontos por vantagens. Em breve, recompensas e cupons poder&atilde;o ser resgatados diretamente aqui.
-       </p>
-       <div id="pointsHistory">
-       </div>
-      </section>
-     </div>
+      </div>
+      <a class="pill account-back" href="/"><i class="fa-solid fa-arrow-left"></i> Voltar à loja</a>
     </div>
-   </section>
+    <!-- seção: acesso e cadastro do cliente -->
+    <section class="login-card" id="loginPanel">
+      <div class="login-intro">
+        <div class="eyebrow">
+          PASSO LABS / MEMBER ACCESS
+        </div>
+        <h2>
+          SEU PR&Oacute;XIMO
+          <span>
+            PASSO.
+          </span>
+        </h2>
+        <p>
+          Entre ou crie sua conta para acompanhar pedidos, salvar seus favoritos, gerenciar endere&ccedil;os e
+          aproveitar os benef&iacute;cios exclusivos do PASSO CLUB.
+        </p>
+        <div class="eyebrow" style="margin-top:28px">
+          MOVE BEYOND. EVERY DAY.
+        </div>
+      </div>
+      <div class="login-form-wrap">
+        <div aria-label="Acesso &agrave; conta" class="auth-switch" role="tablist">
+          <button class="active" data-auth-mode="login" type="button">
+            Entrar
+          </button>
+          <button data-auth-mode="signup" type="button">
+            Criar conta
+          </button>
+        </div>
+        <!-- seção: formulário de login -->
+        <form class="auth-form" id="loginForm">
+          <label for="email">
+            E-MAIL
+          </label>
+          <input autocomplete="email" class="field" id="email" placeholder="voce@email.com" required="" type="email" />
+          <label for="loginPassword">
+            SENHA
+          </label>
+          <div class="password-wrap">
+            <input autocomplete="current-password" class="field" id="loginPassword" minlength="6"
+              placeholder="Sua senha" required="" type="password" />
+            <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="loginPassword"
+              type="button">
+              <i class="fa-regular fa-eye">
+              </i>
+            </button>
+          </div>
+          <button class="action" type="submit">
+            Entrar na minha conta
+            <i class="fa-solid fa-arrow-right">
+            </i>
+          </button>
+          <div class="auth-links">
+            <button class="text-action" id="forgotPassword" type="button">
+              Esqueceu a senha?
+            </button>
+            <button class="text-action" data-auth-mode="signup" type="button">
+              Criar conta
+            </button>
+          </div>
+        </form>
+        <!-- seção: formulário de criação de conta -->
+        <form class="auth-form" hidden="" id="signupForm">
+          <label for="signupName">
+            NOME COMPLETO
+          </label>
+          <input autocomplete="name" class="field" id="signupName" placeholder="Seu nome" required="" type="text" />
+          <label for="signupEmail">
+            E-MAIL
+          </label>
+          <input autocomplete="email" class="field" id="signupEmail" placeholder="voce@email.com" required=""
+            type="email" />
+          <label for="signupPassword">
+            CRIAR SENHA
+          </label>
+          <div class="password-wrap">
+            <input autocomplete="new-password" class="field" id="signupPassword" minlength="8"
+              placeholder="M&iacute;nimo de 8 caracteres" required="" type="password" />
+            <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPassword"
+              type="button">
+              <i class="fa-regular fa-eye">
+              </i>
+            </button>
+          </div>
+          <label for="signupPasswordConfirm">
+            CONFIRMAR SENHA
+          </label>
+          <div class="password-wrap">
+            <input autocomplete="new-password" class="field" id="signupPasswordConfirm" minlength="8"
+              placeholder="Digite a senha novamente" required="" type="password" />
+            <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPasswordConfirm"
+              type="button">
+              <i class="fa-regular fa-eye">
+              </i>
+            </button>
+          </div>
+          <button class="action" type="submit">
+            Criar minha conta
+            <i class="fa-solid fa-arrow-right">
+            </i>
+          </button>
+          <div class="auth-links">
+            <span class="muted">
+              J&aacute; tem cadastro?
+            </span>
+            <button class="text-action" data-auth-mode="login" type="button">
+              Entrar
+            </button>
+          </div>
+        </form>
+        <p aria-live="polite" class="notice" hidden id="loginMessage"></p>
+      </div>
+    </section>
+    <!-- seção: janela de diálogo e interação -->
+    <div aria-labelledby="resetTitle" aria-modal="true" class="auth-modal" hidden="" id="resetModal" role="dialog">
+      <div class="auth-modal-card">
+        <button aria-label="Fechar janela" class="modal-close" id="closeReset" title="Fechar" type="button">
+          <i class="fa-solid fa-xmark">
+          </i>
+        </button>
+        <div class="reset-icon">
+          <i class="fa-regular fa-envelope-open">
+          </i>
+        </div>
+        <div class="eyebrow">
+          PASSO LABS / SUPORTE &Agrave; CONTA
+        </div>
+        <h2 id="resetTitle">
+          Vamos recuperar seu acesso
+          <span style="color:var(--lime)">
+            .
+          </span>
+        </h2>
+        <p class="muted">
+          Digite o e-mail que voc&ecirc; usou para criar sua conta. Vamos enviar uma mensagem segura para voc&ecirc;
+          cadastrar uma nova senha.
+        </p>
+        <div class="reset-help">
+          <i class="fa-solid fa-shield-halved">
+          </i>
+          <span>
+            Por seguran&ccedil;a, o link &eacute; pessoal e pode ser usado para redefinir sua senha. Se n&atilde;o
+            encontrar a mensagem, confira tamb&eacute;m o spam e as promo&ccedil;&otilde;es.
+          </span>
+        </div>
+        <!-- seção: formulário de redefinição de senha -->
+        <form id="resetForm">
+          <label for="resetEmail">
+            E-MAIL DA SUA CONTA
+          </label>
+          <input autocomplete="email" class="field" id="resetEmail" placeholder="voce@email.com" required=""
+            type="email" />
+          <button class="action" type="submit">
+            <i class="fa-regular fa-paper-plane">
+            </i>
+            Enviar link para meu e-mail
+          </button>
+        </form>
+        <p aria-live="polite" class="notice" id="resetMessage">
+        </p>
+      </div>
+    </div>
+    <!-- seção: janela de diálogo e interação -->
+    <div aria-labelledby="newPasswordTitle" aria-modal="true" class="auth-modal" hidden="" id="newPasswordModal"
+      role="dialog">
+      <div class="auth-modal-card">
+        <div class="eyebrow">
+          SEGURAN&Ccedil;A DA CONTA
+        </div>
+        <h2 id="newPasswordTitle">
+          Crie sua nova senha
+        </h2>
+        <form id="newPasswordForm">
+          <label for="newPassword">
+            NOVA SENHA
+          </label>
+          <div class="password-wrap">
+            <input class="field" id="newPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required=""
+              type="password" />
+            <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="newPassword" type="button">
+              <i class="fa-regular fa-eye">
+              </i>
+            </button>
+          </div>
+          <label for="newPasswordConfirm">
+            CONFIRMAR NOVA SENHA
+          </label>
+          <input class="field" id="newPasswordConfirm" minlength="8" placeholder="Repita a nova senha" required=""
+            type="password" />
+          <button class="action" type="submit">
+            Salvar nova senha
+          </button>
+        </form>
+        <p aria-live="polite" class="notice" hidden id="newPasswordMessage"></p>
+      </div>
+    </div>
+    <!-- seção: passo club membro -->
+    <section hidden="" id="accountApp">
+      <div class="club-card">
+        <div class="eyebrow">
+          PROGRAMA DE FIDELIDADE
+        </div>
+        <h2>
+          PASSO CLUB
+          <span class="pill">
+            MEMBRO
+          </span>
+        </h2>
+        <div class="club-points">
+          <span id="points">
+            0
+          </span>
+          pts
+        </div>
+        <p class="muted">
+          Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam dispon&iacute;veis ap&oacute;s a
+          confirma&ccedil;&atilde;o do pagamento.
+        </p>
+        <p class="pill" id="clubLevel">
+          N&iacute;vel START
+        </p>
+      </div>
+      <div class="account-grid">
+        <aside class="account-nav">
+          <button class="active" data-tab="orders"><i class="fa-solid fa-box-open"></i> Meus pedidos</button>
+          <button data-tab="favorites"><i class="fa-solid fa-heart"></i> Favoritos</button>
+          <button data-tab="addresses"><i class="fa-solid fa-location-dot"></i> Endereços</button>
+          <button data-tab="rewards"><i class="fa-solid fa-crown"></i> PASSO CLUB</button>
+          <button id="logout"><i class="fa-solid fa-right-from-bracket"></i> Sair da conta</button>
+        </aside>
+        <div>
+          <!-- seção: meus pedidos -->
+          <section class="account-panel" id="tab-orders">
+            <h2>
+              Meus pedidos
+            </h2>
+            <div class="muted" id="ordersList">
+              Carregando...
+            </div>
+          </section>
+          <!-- seção: meus favoritos -->
+          <section class="account-panel" hidden="" id="tab-favorites">
+            <h2>
+              Meus favoritos
+            </h2>
+            <div class="muted" id="favoritesList">
+              Seus produtos favoritos sincronizados aparecer&atilde;o aqui.
+            </div>
+            <a class="action secondary collection-link" href="/#produtos">
+              Explorar cole&ccedil;&atilde;o completa
+              <i class="fa-solid fa-arrow-right">
+              </i>
+            </a>
+          </section>
+          <!-- seção: endereços de entrega -->
+          <section class="account-panel" hidden="" id="tab-addresses">
+            <h2>
+              Endere&ccedil;os de entrega
+            </h2>
+            <form id="addressForm">
+              <input class="field" name="label" placeholder="Identifica&ccedil;&atilde;o: Casa, Trabalho" />
+              <input class="field" name="recipient" placeholder="Nome de quem recebe" required="" />
+              <input class="field" name="cep" placeholder="CEP" required="" />
+              <input class="field" name="state" placeholder="UF" required="" />
+              <input class="field" name="city" placeholder="Cidade" required="" />
+              <input class="field" name="neighborhood" placeholder="Bairro" required="" />
+              <input class="field" name="address" placeholder="Rua / Avenida" required="" />
+              <input class="field" name="number" placeholder="N&uacute;mero" required="" />
+              <input class="field" name="complement" placeholder="Complemento" />
+              <label>
+                <input name="is_default" type="checkbox" />
+                Definir como principal
+              </label>
+              <p>
+                <button class="action">
+                  Salvar endere&ccedil;o
+                </button>
+              </p>
+            </form>
+            <div id="addressesList">
+            </div>
+          </section>
+          <!-- seção: seu passo club -->
+          <section class="account-panel" hidden="" id="tab-rewards">
+            <h2>
+              Seu PASSO CLUB
+            </h2>
+            <p class="muted">
+              Troque pontos por vantagens. Em breve, recompensas e cupons poder&atilde;o ser resgatados diretamente
+              aqui.
+            </p>
+            <div id="pointsHistory">
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
   <script src="assets/js/customer-account.js"></script>
   <script defer="" src="assets/js/input-masks.js"></script>
- </body>
+</body>
+
 </html>
