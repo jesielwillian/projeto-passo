@@ -78,8 +78,20 @@
   }
   async function verifyAdmin(user) {
     const { data, error } = await sb.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
-    if (error || !data) { await sb.auth.signOut(); showLogin(); message('loginError', 'Usuário sem permissão de administrador.'); return; }
-    showApp(user); await loadAll();
+    if (error) {
+      console.error('Falha ao verificar permissão de administrador:', error);
+      showLogin();
+      message('loginError', `Não foi possível verificar sua permissão no painel: ${error.message}`);
+      return;
+    }
+    if (!data) {
+      await sb.auth.signOut();
+      showLogin();
+      message('loginError', 'Este usuário não está autorizado a acessar o painel administrativo.');
+      return;
+    }
+    showApp(user);
+    await loadAll();
   }
   async function loadAll() {
     const refresh = $('refreshBtn');
@@ -232,10 +244,17 @@
     e.preventDefault(); message('loginError', ''); if (!sb) return;
     const button = $('loginSubmit'); button.disabled = true; button.textContent = 'Verificando acesso...';
     try {
-      const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+      const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
       if (error) {
         const msg = /invalid login credentials/i.test(error.message) ? 'E-mail ou senha incorretos. Confira os dados ou use “Esqueceu sua senha?”.' : /email not confirmed/i.test(error.message) ? 'Este e-mail ainda não foi confirmado. Verifique sua caixa de entrada.' : /too many requests/i.test(error.message) ? 'Muitas tentativas. Aguarde alguns minutos e tente novamente.' : `Falha no Supabase Auth: ${error.message}`;
         message('loginError', msg);
+      } else if (data?.user) {
+        // A successful password login must explicitly continue into the admin
+        // authorization check. Previously this happened only on page load or
+        // after password recovery, leaving the login screen visible after re-login.
+        await verifyAdmin(data.user);
+      } else {
+        message('loginError', 'O Supabase não retornou um usuário após a autenticação. Tente novamente.');
       }
     } catch (error) { message('loginError', error?.message || 'Não foi possível conectar ao serviço de autenticação.'); }
     finally { button.disabled = false; button.innerHTML = 'Acessar painel <i class="fa-solid fa-arrow-right"></i>'; }
