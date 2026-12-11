@@ -4266,9 +4266,9 @@ a:focus-visible {
   box-shadow: 0 40px 100px rgba(0, 0, 0, .55), inset 0 1px rgba(255, 255, 255, .06);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
-  height: min(580px, calc(100vh - 40px));
+  height: min(660px, calc(100vh - 30px));
   justify-self: center;
-  max-height: calc(100vh - 40px);
+  max-height: calc(100vh - 30px);
   overflow: hidden;
   position: relative;
   transform: translateY(24px) scale(.97);
@@ -6279,7 +6279,7 @@ a:focus-visible {
 /* Ajuste intermediário da modal: espaçamento moderado, sem extremos. */
 .product-viewer-panel {
   width: min(900px, calc(100vw - 24px));
-  height: min(590px, calc(100svh - 24px));
+  height: min(530px, calc(100svh - 24px));
   max-height: calc(100svh - 24px);
 }
 
