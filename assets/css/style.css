@@ -1503,15 +1503,14 @@ img {
 }
 
 .hero-metrics strong {
-  color: #f0f8f3;
-  font: 600 24px var(--display);
-  letter-spacing: -0.05em;
+  color: #fff;
+  font-size: 42px;
 }
 
 .hero-metrics strong span {
-  color: #fff;
+  color: var(--lime);
   display: inline-block;
-  font-size: 16px;
+  font-size: 12px;
   letter-spacing: 0;
   margin-left: 4px;
 }
