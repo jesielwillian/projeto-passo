@@ -8,11 +8,14 @@
 /*==========================================================
    ESTILOS
    ==========================================================*/
+
 /*PASSO — páginas institucionais*/
+
 .info-page {
   background: #07100f;
   color: #f4f7f2;
 }
+
 .info-hero {
   background: linear-gradient(135deg, #07100f 0%, #10231b 58%, #173329 100%);
   color: #fff;
@@ -20,6 +23,7 @@
   padding: 86px 0 64px;
   position: relative;
 }
+
 .info-hero:after {
   border: 1px solid #baff0022;
   border-radius: 50%;
@@ -32,10 +36,12 @@
   top: -190px;
   width: 420px;
 }
+
 .info-hero .container {
   position: relative;
   z-index: 1;
 }
+
 .info-kicker {
   align-items: center;
   color: #baff00;
@@ -46,34 +52,40 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
 .info-kicker:before {
   background: currentColor;
   content: "";
   height: 2px;
   width: 22px;
 }
+
 .info-hero h1 {
   font: 700 clamp(44px, 6vw, 76px)/0.98 var(--display);
   letter-spacing: -0.07em;
   margin: 22px 0 18px;
   max-width: 850px;
 }
+
 .info-hero h1 em {
   color: #baff00;
   font-style: normal;
 }
+
 .info-hero p {
   color: #d6ddd7;
   font-size: 14px;
   line-height: 1.8;
   max-width: 650px;
 }
+
 .info-layout {
   display: grid;
   gap: 56px;
   grid-template-columns: 250px minmax(0, 1fr);
   padding: 72px 0 100px;
 }
+
 .info-sidebar {
   align-self: start;
   background: #0d1b17;
@@ -84,6 +96,7 @@
   position: sticky;
   top: 105px;
 }
+
 .info-sidebar a {
   border-radius: 12px;
   color: #aebdb5;
@@ -95,37 +108,46 @@
   padding: 12px 14px;
   transition: 0.2s;
 }
+
 .info-sidebar a:hover, .info-sidebar a.active {
   background: #baff00;
   color: #07100f;
 }
+
 .info-sidebar i {
   font-size: 9px;
 }
+
 .info-content {
   min-width: 0;
 }
+
 .info-content h2 {
   font: 700 clamp(28px, 3.5vw, 44px)/1.05 var(--display);
   letter-spacing: -0.055em;
   margin: 0 0 18px;
 }
+
 .info-content h3 {
   color: #f4f7f2;
   font: 700 18px var(--display);
   margin: 34px 0 10px;
 }
+
 .info-content p, .info-content li {
   color: #aebdb5;
   font-size: 14px;
   line-height: 1.85;
 }
+
 .info-content ul {
   padding-left: 20px;
 }
+
 .info-content li {
   margin: 7px 0;
 }
+
 .info-note {
   background: #13231d;
   border: 1px solid #baff0033;
@@ -134,26 +156,31 @@
   margin: 25px 0;
   padding: 18px 20px;
 }
+
 .info-note strong {
   color: #f4f7f2;
   display: block;
   margin-bottom: 5px;
 }
+
 .info-divider {
   height: 1px;
   margin: 42px 0;
 }
+
 .faq-list {
   display: grid;
   gap: 10px;
   margin-top: 20px;
 }
+
 .faq-item {
   background: #0d1b17;
   border: 1px solid #dce6df33;
   border-radius: 16px;
   overflow: hidden;
 }
+
 .faq-item summary {
   align-items: center;
   color: #f4f7f2;
@@ -165,58 +192,71 @@
   list-style: none;
   padding: 19px 20px;
 }
+
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
+
 .faq-item summary i {
   color: #7b8c70;
   transition: 0.2s;
 }
+
 .faq-item[open] summary i {
   transform: rotate(180deg);
 }
+
 .faq-answer {
   background: #0d1b17;
   padding: 0 20px 20px;
 }
+
 .size-table-wrap {
   background: #0d1b17;
   border: 1px solid #dce6df33;
   border-radius: 18px;
   overflow: auto;
 }
+
 .size-table {
   border-collapse: collapse;
   min-width: 590px;
   width: 100%;
 }
+
 .size-table th, .size-table td {
   border-bottom: 1px solid var(--line);
   font-size: 12px;
   padding: 14px 16px;
   text-align: left;
 }
+
 .size-table th {
   font-weight: 700;
 }
+
 .size-table tr:last-child td {
   border-bottom: 0;
 }
+
 .size-table td:first-child {
   color: #f4f7f2;
   font-weight: 700;
 }
+
 .contact-grid, .career-grid {
   display: grid;
   gap: 18px;
   grid-template-columns: 1fr 1fr;
 }
+
 .contact-card, .career-card {
   background: #0d1b17;
   border: 1px solid #dce6df33;
   border-radius: 20px;
   padding: 25px;
 }
+
 .contact-card .big-icon, .career-card .big-icon {
   background: #eef2e9;
   border-radius: 14px;
@@ -227,16 +267,19 @@
   place-items: center;
   width: 46px;
 }
+
 .contact-card h3, .career-card h3 {
   color: #f4f7f2;
   margin: 0 0 8px;
 }
+
 .contact-card a {
   color: #baff00;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
 .form-card {
   background: #0d1b17;
   border: 1px solid #dce6df33;
@@ -244,19 +287,23 @@
   margin-top: 20px;
   padding: 26px;
 }
+
 .form-grid {
   display: grid;
   gap: 15px;
   grid-template-columns: 1fr 1fr;
   margin-top: 20px;
 }
+
 .form-field {
   display: grid;
   gap: 7px;
 }
+
 .form-field.full {
   grid-column: 1/-1;
 }
+
 .form-field label {
   color: #dce6df;
   font-size: 10px;
@@ -264,6 +311,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
 .form-field input, .form-field textarea, .form-field select {
   background: #07100f;
   border: 1px solid #dce6df33;
@@ -278,23 +326,28 @@
     background 0.2s;
   width: 100%;
 }
+
 .form-field textarea {
   min-height: 150px;
   resize: vertical;
 }
+
 .form-field input:hover, .form-field textarea:hover, .form-field select:hover, .form-field .custom-select-trigger:hover {
   background: #0b1712;
   border-color: #baff00;
   box-shadow: 0 0 0 3px #baff0018;
 }
+
 .form-field input:focus, .form-field textarea:focus, .form-field select:focus, .form-field .custom-select-trigger:focus-visible, .form-field .custom-select.open .custom-select-trigger {
   background: #0b1712;
   border-color: #baff00;
   box-shadow: 0 0 0 3px #baff0026;
 }
+
 .form-submit {
   margin-top: 18px;
 }
+
 .form-status {
   background: #13231d;
   border-radius: 10px;
@@ -304,14 +357,17 @@
   margin-top: 14px;
   padding: 12px 14px;
 }
+
 .form-status.show {
   display: block;
 }
+
 .job-list {
   display: grid;
   gap: 12px;
   margin-top: 20px;
 }
+
 .job {
   align-items: center;
   background: #0d1b17;
@@ -322,15 +378,18 @@
   justify-content: space-between;
   padding: 20px;
 }
+
 .job h3 {
   color: #f4f7f2;
   font-size: 15px;
   margin: 0 0 5px;
 }
+
 .job p {
   font-size: 12px;
   margin: 0;
 }
+
 .job .tag {
   background: #baff00;
   border-radius: 999px;
@@ -342,36 +401,47 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+
 .policy-meta {
   color: #7a837d !important;
   font-size: 11px !important;
 }
+
 /*Contraste refinado — tema escuro das páginas institucionais*/
+
 .info-content h2 {
   color: #f4f7f2;
 }
+
 .info-content a {
   color: #baff00;
 }
+
 .info-content .policy-meta {
   color: #82938a !important;
 }
+
 .size-table td {
   border-color: #dce6df22;
   color: #aebdb5;
 }
+
 .size-table th {
   background: #baff00;
   color: #07100f;
 }
+
 .info-divider {
   background: #dce6df22;
 }
+
 /*SELECT PERSONALIZADO — identidade visual PASSO*/
+
 .form-field .custom-select {
   position: relative;
   width: 100%;
 }
+
 .form-field .custom-select-native {
   border: 0 !important;
   clip: rect(0, 0, 0, 0) !important;
@@ -383,6 +453,7 @@
   white-space: nowrap !important;
   width: 1px !important;
 }
+
 .form-field .custom-select-trigger {
   align-items: center;
   background: linear-gradient(135deg, #0c1914, #07100f);
@@ -403,31 +474,37 @@
     background 0.2s;
   width: 100%;
 }
+
 .form-field .custom-select-trigger:hover {
   background: #0b1712;
   border-color: #baff00;
   box-shadow: 0 0 0 3px #baff0018;
 }
+
 .form-field .custom-select-trigger:focus-visible, .form-field .custom-select.open .custom-select-trigger {
   background: #0b1712;
   border-color: #baff00;
   box-shadow: 0 0 0 3px #baff0026;
   outline: none;
 }
+
 .custom-select-trigger .select-value {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .custom-select-trigger .select-chevron {
   color: #baff00;
   flex: 0 0 auto;
   font-size: 11px;
   transition: transform 0.2s;
 }
+
 .custom-select.open .select-chevron {
   transform: rotate(180deg);
 }
+
 .custom-select-menu {
   background: #0b1712;
   border: 1px solid #baff0033;
@@ -444,10 +521,12 @@
   top: calc(100% + 7px);
   z-index: 30;
 }
+
 .custom-select.open .custom-select-menu {
   animation: selectDrop 0.16s ease-out;
   display: block;
 }
+
 .custom-select-option {
   align-items: center;
   background: transparent;
@@ -466,73 +545,92 @@
     color 0.18s;
   width: 100%;
 }
+
 .custom-select-option:hover, .custom-select-option:focus-visible {
   background: #172820;
   color: #f4f7f2;
   outline: none;
 }
+
 .custom-select-option[aria-selected="true"] {
   background: #baff00;
   color: #07100f;
   font-weight: 700;
 }
+
 .custom-select-option[aria-selected="true"]::after {
   content: "✓";
   font-size: 12px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .custom-select-menu {
-    animation: none;
-  }
-  .custom-select-trigger, .custom-select-option, .select-chevron {
-    transition: none;
-  }
-}
+
 /*==========================================================
    ANIMAÇÕES (@keyframes) — em ordem alfabética
    ==========================================================*/
+
+/* animações: keyframes agrupados */
+
 @keyframes selectDrop {
   from {
     opacity: 0;
     transform: translateY(-5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-select-menu {
+    animation: none;
+  }
+
+  .custom-select-trigger, .custom-select-option, .select-chevron {
+    transition: none;
+  }
+}
+
 /*==========================================================
    MEDIA QUERIES (desktop first)
    ==========================================================*/
+
 @media (max-width: 800px) {
   .info-layout {
     gap: 25px;
     grid-template-columns: 1fr;
     padding-top: 45px;
   }
+
   .info-sidebar {
     display: grid;
     grid-template-columns: 1fr 1fr;
     position: static;
   }
+
   .contact-grid, .career-grid, .form-grid {
     grid-template-columns: 1fr;
   }
+
   .form-field.full {
     grid-column: auto;
   }
+
   .job {
     align-items: flex-start;
     flex-direction: column;
   }
 }
+
 @media (max-width: 520px) {
   .info-hero {
     padding: 62px 0 48px;
   }
+
   .info-sidebar {
     grid-template-columns: 1fr;
   }
+
   .info-content p, .info-content li {
     font-size: 13px;
   }

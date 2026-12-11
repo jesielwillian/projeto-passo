@@ -1,21 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07100f">
-  <meta name="description" content="Portal seguro de entregadores PASSO LABS.">
-  <title>Área do entregador · PASSO LABS</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#07100f" name="theme-color"/>
+  <meta content="Portal seguro de entregadores PASSO LABS." name="description"/>
+  <title>
+   &Aacute;rea do entregador &middot; PASSO LABS
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
+   :root {
       color-scheme: dark;
       --bg: #07100f;
       --panel: #0d1b15;
@@ -660,68 +659,188 @@
       }
     }
   </style>
-</head>
-
-<body>
-  <header class="top shell"><a class="brand" href="/"><span class="mark"><i
-          class="fa-solid fa-person-running"></i></span> PASSO<span style="color:var(--lime)">.</span></a><span
-      class="top-note">PASSO LABS / PORTAL DO ENTREGADOR</span></header>
-  <main id="loginView" class="login-wrap shell">
-    <section class="login-card">
-      <div class="login-art">
-        <div><span class="eyebrow">PASSO DELIVERY CREW</span>
-          <h1>O próximo passo<br><em>está com você.</em></h1>
-          <p>Entre na sua área de entregas, ative o GPS quando a loja liberar o pedido e mantenha o cliente informado
-            durante o trajeto.</p>
-        </div><i class="fa-solid fa-location-crosshairs art-icon"></i>
-      </div>
-      <form class="login-form" id="loginForm">
-        <h2 id="formTitle">Acesso do entregador</h2>
-        <p class="sub" id="formSubtitle">Use o e-mail e a senha cadastrados pela equipe PASSO LABS.</p>
-        <div id="loginFields"><label class="field">E-mail<input id="email" type="email" autocomplete="username"
-              placeholder="voce@email.com" required></label><label class="field">Senha<div class="password"><input
-                id="password" type="password" autocomplete="current-password" placeholder="Sua senha" required><button
-                class="eye" id="togglePassword" type="button" aria-label="Mostrar senha"><i
-                  class="fa-regular fa-eye"></i></button></div></label><button class="primary" id="loginButton"
-            type="submit">Entrar na área de entregas <i class="fa-solid fa-arrow-right"></i></button><button
-            class="link-btn" id="forgotButton" type="button">Esqueceu sua senha?</button></div>
-        <div id="recoveryFields" hidden><label class="field">Nova senha<div class="password"><input id="newPassword"
-                type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><button
-                class="eye" id="toggleNewPassword" type="button" aria-label="Mostrar senha"><i
-                  class="fa-regular fa-eye"></i></button></div></label><button class="primary" id="savePassword"
-            type="submit">Salvar nova senha</button><button class="link-btn" id="backLogin" type="button">Voltar ao
-            login</button></div>
-        <p class="error" id="authMessage" role="alert"></p>
-        <div class="secure"><i class="fa-solid fa-shield-halved"></i> Conexão segura · GPS compartilhado somente durante
-          entregas em andamento.</div>
-      </form>
-    </section>
-  </main>
-  <main id="dashboardView" class="dashboard shell" hidden>
-    <div class="welcome">
-      <div><span class="eyebrow">CENTRAL DE ENTREGAS / PASSO LABS</span>
-        <h1>Olá, <span id="driverName" style="color:var(--lime)">entregador</span>.</h1>
-        <p>Estas são as entregas atribuídas à sua conta. Quando um pedido for enviado pela loja, ative o GPS para
-          iniciar o acompanhamento do cliente.</p>
-      </div>
-      <div class="welcome-actions"><button class="secondary" id="refreshOrders"><i class="fa-solid fa-rotate"></i>
-          Atualizar</button><button class="secondary" id="logoutButton"><i
-            class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button></div>
+ </head>
+ <body>
+  <!-- seção: cabeçalho e identidade visual -->
+  <header class="top shell">
+   <a class="brand" href="/">
+    <span class="mark">
+     <i class="fa-solid fa-person-running">
+     </i>
+    </span>
+    PASSO
+    <span style="color:var(--lime)">
+     .
+    </span>
+   </a>
+   <span class="top-note">
+    PASSO LABS / PORTAL DO ENTREGADOR
+   </span>
+  </header>
+  <!-- seção: conteúdo principal da página -->
+  <main class="login-wrap shell" id="loginView">
+   <!-- seção: o próximo passo está com você. -->
+   <section class="login-card">
+    <div class="login-art">
+     <div>
+      <span class="eyebrow">
+       PASSO DELIVERY CREW
+      </span>
+      <h1>
+       O pr&oacute;ximo passo
+       <br/>
+       <em>
+        est&aacute; com voc&ecirc;.
+       </em>
+      </h1>
+      <p>
+       Entre na sua &aacute;rea de entregas, ative o GPS quando a loja liberar o pedido e mantenha o cliente informado
+            durante o trajeto.
+      </p>
+     </div>
+     <i class="fa-solid fa-location-crosshairs art-icon">
+     </i>
     </div>
-    <section class="summary">
-      <article class="stat"><span>Entregas em rota</span><strong id="activeCount">0</strong></article>
-      <article class="stat"><span>GPS compartilhando</span><strong id="gpsCount">0</strong></article>
-      <article class="stat"><span>Última sincronização</span><strong id="syncTime" style="font-size:16px">—</strong>
-      </article>
-    </section>
-    <section id="ordersGrid" class="orders">
-      <div class="empty"><i class="fa-solid fa-box"></i>Carregando suas entregas…</div>
-    </section>
-    <p class="footer-note"><i class="fa-solid fa-circle-info"></i> Para manter a localização atualizada, deixe esta
-      página aberta e o celular com localização ativada. Alguns navegadores suspendem o GPS quando a tela é bloqueada ou
-      o aplicativo fica em segundo plano. O cliente verá a última posição recebida e o horário da atualização.</p>
+    <!-- seção: formulário de login -->
+    <form class="login-form" id="loginForm">
+     <h2 id="formTitle">
+      Acesso do entregador
+     </h2>
+     <p class="sub" id="formSubtitle">
+      Use o e-mail e a senha cadastrados pela equipe PASSO LABS.
+     </p>
+     <div id="loginFields">
+      <label class="field">
+       E-mail
+       <input autocomplete="username" id="email" placeholder="voce@email.com" required="" type="email"/>
+      </label>
+      <label class="field">
+       Senha
+       <div class="password">
+        <input autocomplete="current-password" id="password" placeholder="Sua senha" required="" type="password"/>
+        <button aria-label="Mostrar senha" class="eye" id="togglePassword" type="button">
+         <i class="fa-regular fa-eye">
+         </i>
+        </button>
+       </div>
+      </label>
+      <button class="primary" id="loginButton" type="submit">
+       Entrar na &aacute;rea de entregas
+       <i class="fa-solid fa-arrow-right">
+       </i>
+      </button>
+      <button class="link-btn" id="forgotButton" type="button">
+       Esqueceu sua senha?
+      </button>
+     </div>
+     <!-- seção: recuperação de acesso do entregador -->
+     <div hidden="" id="recoveryFields">
+      <label class="field">
+       Nova senha
+       <div class="password">
+        <input autocomplete="new-password" id="newPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" type="password"/>
+        <button aria-label="Mostrar senha" class="eye" id="toggleNewPassword" type="button">
+         <i class="fa-regular fa-eye">
+         </i>
+        </button>
+       </div>
+      </label>
+      <button class="primary" id="savePassword" type="submit">
+       Salvar nova senha
+      </button>
+      <button class="link-btn" id="backLogin" type="button">
+       Voltar ao
+            login
+      </button>
+     </div>
+     <p class="error" id="authMessage" role="alert">
+     </p>
+     <div class="secure">
+      <i class="fa-solid fa-shield-halved">
+      </i>
+      Conex&atilde;o segura &middot; GPS compartilhado somente durante
+          entregas em andamento.
+     </div>
+    </form>
+   </section>
   </main>
-  <div id="toast" class="toast" hidden></div>
+  <!-- seção: conteúdo principal da página -->
+  <main class="dashboard shell" hidden="" id="dashboardView">
+   <div class="welcome">
+    <div>
+     <span class="eyebrow">
+      CENTRAL DE ENTREGAS / PASSO LABS
+     </span>
+     <h1>
+      Ol&aacute;,
+      <span id="driverName" style="color:var(--lime)">
+       entregador
+      </span>
+      .
+     </h1>
+     <p>
+      Estas s&atilde;o as entregas atribu&iacute;das &agrave; sua conta. Quando um pedido for enviado pela loja, ative o GPS para
+          iniciar o acompanhamento do cliente.
+     </p>
+    </div>
+    <div class="welcome-actions">
+     <button class="secondary" id="refreshOrders">
+      <i class="fa-solid fa-rotate">
+      </i>
+      Atualizar
+     </button>
+     <button class="secondary" id="logoutButton">
+      <i class="fa-solid fa-arrow-right-from-bracket">
+      </i>
+      Sair
+     </button>
+    </div>
+   </div>
+   <!-- seção: conteúdo da seção -->
+   <section class="summary">
+    <article class="stat">
+     <span>
+      Entregas em rota
+     </span>
+     <strong id="activeCount">
+      0
+     </strong>
+    </article>
+    <article class="stat">
+     <span>
+      GPS compartilhando
+     </span>
+     <strong id="gpsCount">
+      0
+     </strong>
+    </article>
+    <article class="stat">
+     <span>
+      &Uacute;ltima sincroniza&ccedil;&atilde;o
+     </span>
+     <strong id="syncTime" style="font-size:16px">
+      &mdash;
+     </strong>
+    </article>
+   </section>
+   <!-- seção: conteúdo da seção -->
+   <section class="orders" id="ordersGrid">
+    <div class="empty">
+     <i class="fa-solid fa-box">
+     </i>
+     Carregando suas entregas&hellip;
+    </div>
+   </section>
+   <p class="footer-note">
+    <i class="fa-solid fa-circle-info">
+    </i>
+    Para manter a localiza&ccedil;&atilde;o atualizada, deixe esta
+      p&aacute;gina aberta e o celular com localiza&ccedil;&atilde;o ativada. Alguns navegadores suspendem o GPS quando a tela &eacute; bloqueada ou
+      o aplicativo fica em segundo plano. O cliente ver&aacute; a &uacute;ltima posi&ccedil;&atilde;o recebida e o hor&aacute;rio da atualiza&ccedil;&atilde;o.
+   </p>
+  </main>
+  <div class="toast" hidden="" id="toast">
+  </div>
   <script src="/entregador/driver-config.js"></script>
   <script>
     (() => {
@@ -750,6 +869,5 @@
       init();
     })();
   </script>
-</body>
-
+ </body>
 </html>

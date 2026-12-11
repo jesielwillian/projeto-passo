@@ -1,5 +1,20 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07100f"><meta name="description" content="Acompanhe a localização do seu pedido PASSO LABS em tempo real."><title>Rastrear pedido · PASSO LABS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-:root{color-scheme:dark;--bg:#07100f;--panel:#0d1b15;--line:#294536;--text:#eff7f1;--muted:#91a69a;--lime:#c8ff00;font-family:'DM Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1b3a2655,transparent 35%),var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 36px));margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:700 22px 'Space Grotesk';letter-spacing:-1px}.brand b{color:var(--lime)}.back{font-size:11px;color:var(--muted)}main{padding:55px 0 80px}.kicker{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.18em}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:25px;border-bottom:1px solid var(--line)}h1{font:700 clamp(42px,6vw,66px)/.98 'Space Grotesk';letter-spacing:-.075em;margin:17px 0 12px}h1 span{color:var(--lime)}.hero p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.secure{font-size:10px;color:var(--muted);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:22px}.panel,.side{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102219,#0a1510);padding:22px}.panel h2,.side h2{font:600 19px 'Space Grotesk';margin:0 0 8px}.desc{color:var(--muted);font-size:11px;line-height:1.7;margin:0}.form{display:flex;gap:9px;margin-top:18px}.form input{flex:1;min-width:0;height:48px;border:1px solid #3a5845;border-radius:11px;background:#07100f;color:var(--text);padding:0 13px;outline:none}.form input:focus{border-color:var(--lime)}.form button,.primary{height:48px;border:0;border-radius:999px;background:var(--lime);color:#07100f;font-size:11px;font-weight:800;padding:0 19px}.result{color:var(--muted);font-size:11px;min-height:18px;margin:12px 0 0}.order-panel{margin-top:18px}.order-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.code{font:700 22px 'Space Grotesk'}.pill{padding:7px 10px;border:1px solid #c8ff0044;border-radius:99px;color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.status{font:600 19px 'Space Grotesk';margin:17px 0 6px}.substatus{font-size:11px;color:var(--muted)}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:23px 0}.step{font-size:9px;color:#718579;position:relative;padding-top:17px}.step:before{content:'';position:absolute;top:0;left:0;width:8px;height:8px;border-radius:50%;background:#38513f}.step.done{color:#e8f1eb}.step.done:before{background:var(--lime);box-shadow:0 0 0 4px #c8ff001a}.mapbox{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1711}.maphead{display:flex;justify-content:space-between;gap:12px;padding:15px 16px}.maphead strong{font:600 13px 'Space Grotesk'}.maphead small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.live{color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.1em}.map{height:370px;background:#11251a}.map-empty{min-height:300px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted);font-size:11px;line-height:1.7}.map-empty i{font-size:28px;color:var(--lime);display:block;margin-bottom:13px}.map-meta{border-top:1px solid var(--line);padding:12px 15px;color:var(--muted);font-size:10px;line-height:1.7}.map-meta strong{color:var(--lime)}.side{align-self:start}.side-icon{width:42px;height:42px;border-radius:13px;background:#c8ff0017;color:var(--lime);display:grid;place-items:center;margin-bottom:17px}.side p{font-size:11px;line-height:1.8;color:var(--muted)}.side-row{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.side-row small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em}.side-row strong{display:block;margin-top:5px;font:600 13px 'Space Grotesk'}.disclaimer{color:#6d8175;font-size:9px;line-height:1.7;margin-top:13px}.marker{width:42px;height:42px;display:grid;place-items:center;border:3px solid #f2ffd1;border-radius:50% 50% 50% 8px;background:var(--lime);color:#07100f;transform:rotate(-45deg);box-shadow:0 5px 20px #0009}.marker i{transform:rotate(45deg)}[hidden]{display:none!important}.leaflet-container{font-family:'DM Sans',sans-serif}.leaflet-control-attribution{font-size:8px!important}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}}@media(max-width:560px){main{padding:38px 0 60px}.hero{align-items:flex-start;flex-direction:column}.form{flex-direction:column}.form button{width:100%}.panel,.side{padding:17px}.timeline{grid-template-columns:repeat(2,1fr);row-gap:14px}.map{height:310px}.secure{white-space:normal}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#07100f" name="theme-color"/>
+  <meta content="Acompanhe a localiza&ccedil;&atilde;o do seu pedido PASSO LABS em tempo real." name="description"/>
+  <title>
+   Rastrear pedido &middot; PASSO LABS
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+  <style>
+   :root{color-scheme:dark;--bg:#07100f;--panel:#0d1b15;--line:#294536;--text:#eff7f1;--muted:#91a69a;--lime:#c8ff00;font-family:'DM Sans',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1b3a2655,transparent 35%),var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 36px));margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:700 22px 'Space Grotesk';letter-spacing:-1px}.brand b{color:var(--lime)}.back{font-size:11px;color:var(--muted)}main{padding:55px 0 80px}.kicker{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.18em}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:25px;border-bottom:1px solid var(--line)}h1{font:700 clamp(42px,6vw,66px)/.98 'Space Grotesk';letter-spacing:-.075em;margin:17px 0 12px}h1 span{color:var(--lime)}.hero p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.secure{font-size:10px;color:var(--muted);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:22px}.panel,.side{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#102219,#0a1510);padding:22px}.panel h2,.side h2{font:600 19px 'Space Grotesk';margin:0 0 8px}.desc{color:var(--muted);font-size:11px;line-height:1.7;margin:0}.form{display:flex;gap:9px;margin-top:18px}.form input{flex:1;min-width:0;height:48px;border:1px solid #3a5845;border-radius:11px;background:#07100f;color:var(--text);padding:0 13px;outline:none}.form input:focus{border-color:var(--lime)}.form button,.primary{height:48px;border:0;border-radius:999px;background:var(--lime);color:#07100f;font-size:11px;font-weight:800;padding:0 19px}.result{color:var(--muted);font-size:11px;min-height:18px;margin:12px 0 0}.order-panel{margin-top:18px}.order-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.code{font:700 22px 'Space Grotesk'}.pill{padding:7px 10px;border:1px solid #c8ff0044;border-radius:99px;color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.status{font:600 19px 'Space Grotesk';margin:17px 0 6px}.substatus{font-size:11px;color:var(--muted)}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:23px 0}.step{font-size:9px;color:#718579;position:relative;padding-top:17px}.step:before{content:'';position:absolute;top:0;left:0;width:8px;height:8px;border-radius:50%;background:#38513f}.step.done{color:#e8f1eb}.step.done:before{background:var(--lime);box-shadow:0 0 0 4px #c8ff001a}.mapbox{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1711}.maphead{display:flex;justify-content:space-between;gap:12px;padding:15px 16px}.maphead strong{font:600 13px 'Space Grotesk'}.maphead small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.live{color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.1em}.map{height:370px;background:#11251a}.map-empty{min-height:300px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted);font-size:11px;line-height:1.7}.map-empty i{font-size:28px;color:var(--lime);display:block;margin-bottom:13px}.map-meta{border-top:1px solid var(--line);padding:12px 15px;color:var(--muted);font-size:10px;line-height:1.7}.map-meta strong{color:var(--lime)}.side{align-self:start}.side-icon{width:42px;height:42px;border-radius:13px;background:#c8ff0017;color:var(--lime);display:grid;place-items:center;margin-bottom:17px}.side p{font-size:11px;line-height:1.8;color:var(--muted)}.side-row{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.side-row small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em}.side-row strong{display:block;margin-top:5px;font:600 13px 'Space Grotesk'}.disclaimer{color:#6d8175;font-size:9px;line-height:1.7;margin-top:13px}.marker{width:42px;height:42px;display:grid;place-items:center;border:3px solid #f2ffd1;border-radius:50% 50% 50% 8px;background:var(--lime);color:#07100f;transform:rotate(-45deg);box-shadow:0 5px 20px #0009}.marker i{transform:rotate(45deg)}[hidden]{display:none!important}.leaflet-container{font-family:'DM Sans',sans-serif}.leaflet-control-attribution{font-size:8px!important}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2}}@media(max-width:560px){main{padding:38px 0 60px}.hero{align-items:flex-start;flex-direction:column}.form{flex-direction:column}.form button{width:100%}.panel,.side{padding:17px}.timeline{grid-template-columns:repeat(2,1fr);row-gap:14px}.map{height:310px}.secure{white-space:normal}}
 
 /* Linha do tempo personalizada: trilho contínuo + progresso animado */
 .timeline{--progress:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:30px 0 25px;padding:0 12px;isolation:isolate}
@@ -13,6 +28,185 @@
 .timeline .step.current{color:var(--lime)}
 .timeline .step.current:before{width:17px;height:17px;top:-2px;border-color:var(--lime);background:#0d1b15;box-shadow:0 0 0 5px #c8ff0025,0 0 18px #c8ff0080}
 @media(max-width:560px){.timeline{gap:5px;padding:0 4px;margin:25px 0 20px}.timeline:before,.timeline:after{left:8px;right:8px}.timeline:after{width:calc((100% - 16px)*var(--progress))}.timeline .step{font-size:9px;padding:24px 1px 0;line-height:1.4}.timeline .step:before{width:11px;height:11px}.timeline .step.current:before{width:15px;height:15px;top:-2px}}
-</style></head><body><header class="top shell"><a class="brand" href="/">PASSO<b>.</b></a><a class="back" href="/minha-conta.html"><i class="fa-solid fa-arrow-left"></i> Minha conta</a></header><main class="shell"><section class="hero"><div><span class="kicker">PASSO LABS / ACOMPANHAMENTO</span><h1>Seu pedido.<br><span>Seu caminho.</span></h1><p>Acompanhe a entrega e veja a última localização compartilhada pelo entregador.</p></div><span class="secure"><i class="fa-solid fa-shield-halved"></i> Rastreamento protegido</span></section><div class="layout"><section><article class="panel"><h2>Localize sua entrega</h2><p class="desc">Digite o código de rastreio de 8 caracteres que aparece na confirmação do pedido.</p><form class="form" id="trackForm"><input id="orderCode" maxlength="8" minlength="8" autocomplete="off" placeholder="EX.: F67742CF" aria-label="Código de rastreio" required><button id="trackButton">Rastrear pedido <i class="fa-solid fa-arrow-right"></i></button></form><p class="result" id="result" aria-live="polite"></p></article><article class="panel order-panel" id="orderPanel" hidden><div class="order-head"><div><span class="kicker">PEDIDO LOCALIZADO</span><div class="code" id="codeLabel">#--------</div></div><span class="pill" id="statusPill">EM PREPARAÇÃO</span></div><div class="status" id="statusTitle">Seu pedido está sendo preparado.</div><div class="substatus" id="statusSub">A loja atualizará o andamento por aqui.</div><div class="timeline" id="timeline"><div class="step">Pedido confirmado</div><div class="step">Em preparação</div><div class="step">Saiu para entrega</div><div class="step">Entregue</div></div><div class="mapbox"><div class="maphead"><div><strong>Mapa de acompanhamento</strong><small id="mapSubtitle">Aguardando saída para entrega</small></div><span class="live" id="liveLabel">AGUARDANDO</span></div><div class="map" id="map"><div class="map-empty" id="mapEmpty"><div><i class="fa-solid fa-location-dot"></i><strong>Seu mapa aparecerá quando a entrega começar.</strong><br>Quando o entregador ativar o compartilhamento de GPS, a posição será exibida aqui.</div></div></div><div class="map-meta" id="mapMeta">A localização só é compartilhada durante a entrega e depende do GPS do aparelho do entregador.</div></div><p class="disclaimer">A posição exibida é a última localização recebida do dispositivo do entregador. A atualização pode atrasar se o celular ficar sem sinal, com GPS desativado ou com o navegador em segundo plano.</p></article></section><aside class="side"><div class="side-icon"><i class="fa-solid fa-route"></i></div><h2>PASSO LABS DELIVERY</h2><p>Movimento com transparência. A loja libera o pedido para entrega, o entregador ativa o GPS e você acompanha a posição compartilhada durante o trajeto.</p><div class="side-row"><small>Mapa</small><strong>OpenStreetMap</strong></div><div class="side-row"><small>Atualização</small><strong>Automática a cada 8 segundos</strong></div><div class="side-row"><small>Privacidade</small><strong>GPS somente durante a entrega</strong></div></aside></div></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+  </style>
+ </head>
+ <body>
+  <!-- seção: cabeçalho e identidade visual -->
+  <header class="top shell">
+   <a class="brand" href="/">
+    PASSO
+    <b>
+     .
+    </b>
+   </a>
+   <a class="back" href="/minha-conta.html">
+    <i class="fa-solid fa-arrow-left">
+    </i>
+    Minha conta
+   </a>
+  </header>
+  <!-- seção: conteúdo principal da página -->
+  <main class="shell">
+   <!-- seção: seu pedido. seu caminho. -->
+   <section class="hero">
+    <div>
+     <span class="kicker">
+      PASSO LABS / ACOMPANHAMENTO
+     </span>
+     <h1>
+      Seu pedido.
+      <br/>
+      <span>
+       Seu caminho.
+      </span>
+     </h1>
+     <p>
+      Acompanhe a entrega e veja a &uacute;ltima localiza&ccedil;&atilde;o compartilhada pelo entregador.
+     </p>
+    </div>
+    <span class="secure">
+     <i class="fa-solid fa-shield-halved">
+     </i>
+     Rastreamento protegido
+    </span>
+   </section>
+   <div class="layout">
+    <!-- seção: localize sua entrega -->
+    <section>
+     <article class="panel">
+      <h2>
+       Localize sua entrega
+      </h2>
+      <p class="desc">
+       Digite o c&oacute;digo de rastreio de 8 caracteres que aparece na confirma&ccedil;&atilde;o do pedido.
+      </p>
+      <!-- seção: formulário de rastreamento do pedido -->
+      <form class="form" id="trackForm">
+       <input aria-label="C&oacute;digo de rastreio" autocomplete="off" id="orderCode" maxlength="8" minlength="8" placeholder="EX.: F67742CF" required=""/>
+       <button id="trackButton">
+        Rastrear pedido
+        <i class="fa-solid fa-arrow-right">
+        </i>
+       </button>
+      </form>
+      <p aria-live="polite" class="result" id="result">
+      </p>
+     </article>
+     <!-- seção: detalhes e acompanhamento do pedido -->
+     <article class="panel order-panel" hidden="" id="orderPanel">
+      <div class="order-head">
+       <div>
+        <span class="kicker">
+         PEDIDO LOCALIZADO
+        </span>
+        <div class="code" id="codeLabel">
+         #--------
+        </div>
+       </div>
+       <span class="pill" id="statusPill">
+        EM PREPARA&Ccedil;&Atilde;O
+       </span>
+      </div>
+      <div class="status" id="statusTitle">
+       Seu pedido est&aacute; sendo preparado.
+      </div>
+      <div class="substatus" id="statusSub">
+       A loja atualizar&aacute; o andamento por aqui.
+      </div>
+      <!-- seção: linha do tempo do pedido -->
+      <div class="timeline" id="timeline">
+       <div class="step">
+        Pedido confirmado
+       </div>
+       <div class="step">
+        Em prepara&ccedil;&atilde;o
+       </div>
+       <div class="step">
+        Saiu para entrega
+       </div>
+       <div class="step">
+        Entregue
+       </div>
+      </div>
+      <div class="mapbox">
+       <div class="maphead">
+        <div>
+         <strong>
+          Mapa de acompanhamento
+         </strong>
+         <small id="mapSubtitle">
+          Aguardando sa&iacute;da para entrega
+         </small>
+        </div>
+        <span class="live" id="liveLabel">
+         AGUARDANDO
+        </span>
+       </div>
+       <!-- seção: mapa de acompanhamento da entrega -->
+       <div class="map" id="map">
+        <!-- seção: estado sem localização disponível -->
+        <div class="map-empty" id="mapEmpty">
+         <div>
+          <i class="fa-solid fa-location-dot">
+          </i>
+          <strong>
+           Seu mapa aparecer&aacute; quando a entrega come&ccedil;ar.
+          </strong>
+          <br/>
+          Quando o entregador ativar o compartilhamento de GPS, a posi&ccedil;&atilde;o ser&aacute; exibida aqui.
+         </div>
+        </div>
+       </div>
+       <div class="map-meta" id="mapMeta">
+        A localiza&ccedil;&atilde;o s&oacute; &eacute; compartilhada durante a entrega e depende do GPS do aparelho do entregador.
+       </div>
+      </div>
+      <p class="disclaimer">
+       A posi&ccedil;&atilde;o exibida &eacute; a &uacute;ltima localiza&ccedil;&atilde;o recebida do dispositivo do entregador. A atualiza&ccedil;&atilde;o pode atrasar se o celular ficar sem sinal, com GPS desativado ou com o navegador em segundo plano.
+      </p>
+     </article>
+    </section>
+    <aside class="side">
+     <div class="side-icon">
+      <i class="fa-solid fa-route">
+      </i>
+     </div>
+     <h2>
+      PASSO LABS DELIVERY
+     </h2>
+     <p>
+      Movimento com transpar&ecirc;ncia. A loja libera o pedido para entrega, o entregador ativa o GPS e voc&ecirc; acompanha a posi&ccedil;&atilde;o compartilhada durante o trajeto.
+     </p>
+     <div class="side-row">
+      <small>
+       Mapa
+      </small>
+      <strong>
+       OpenStreetMap
+      </strong>
+     </div>
+     <div class="side-row">
+      <small>
+       Atualiza&ccedil;&atilde;o
+      </small>
+      <strong>
+       Autom&aacute;tica a cada 8 segundos
+      </strong>
+     </div>
+     <div class="side-row">
+      <small>
+       Privacidade
+      </small>
+      <strong>
+       GPS somente durante a entrega
+      </strong>
+     </div>
+    </aside>
+   </div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
 (()=>{const $=id=>document.getElementById(id);let map=null,marker=null,accuracyCircle=null,trailLine=null,trail=[],lastPoint=null,poll=null,code='';const labels={pending:'Aguardando pagamento',creating:'Pedido em processamento',approved:'Pagamento aprovado',paid:'Pagamento aprovado',processing:'Em preparação',shipped:'Saiu para entrega',delivered:'Pedido entregue',cancelled:'Pedido cancelado',rejected:'Pagamento recusado'};function initMap(lat,lng,accuracy){if(!map){map=L.map('map',{scrollWheelZoom:false}).setView([lat,lng],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);const icon=L.divIcon({className:'',html:'<div class="marker"><i class="fa-solid fa-person-walking"></i></div>',iconSize:[42,42],iconAnchor:[21,38]});marker=L.marker([lat,lng],{icon}).addTo(map).bindPopup('Localização compartilhada pelo entregador');accuracyCircle=L.circle([lat,lng],{radius:Math.max(accuracy||30,20),color:'#9bb900',weight:1,fillColor:'#c8ff00',fillOpacity:.12}).addTo(map);trailLine=L.polyline([[lat,lng]],{color:'#9bb900',weight:5,opacity:.8}).addTo(map);trail=[[lat,lng]];setTimeout(()=>map.invalidateSize(),100)}else{marker.setLatLng([lat,lng]);accuracyCircle.setLatLng([lat,lng]);accuracyCircle.setRadius(Math.max(accuracy||30,20));if(!lastPoint||L.latLng(lastPoint).distanceTo([lat,lng])>12){trail.push([lat,lng]);if(trail.length>120)trail.shift();trailLine.setLatLngs(trail)}if(!lastPoint||L.latLng(lastPoint).distanceTo([lat,lng])>35)map.panTo([lat,lng],{animate:true,duration:.7})}lastPoint=[lat,lng];$('mapEmpty').hidden=true;$('mapMeta').innerHTML='<strong>GPS DO ENTREGADOR</strong> · Precisão aproximada de '+(accuracy?Math.round(accuracy)+' m':'não informada')+'.'}function render(data){$('orderPanel').hidden=false;const status=data.status||'pending',steps=[...$('timeline').children];$('codeLabel').textContent='#'+(data.trackingCode||code);$('statusPill').textContent=labels[status]||status;$('statusTitle').textContent=labels[status]||'Status atualizado';$('statusSub').textContent=status==='shipped'?'Seu pedido saiu para entrega. Acompanhe a posição compartilhada pelo entregador.':status==='delivered'?'A entrega foi concluída. Obrigado por comprar na PASSO LABS.':'A loja atualizará o andamento do pedido por aqui.';const complete=status==='delivered'?4:status==='shipped'?3:['processing','paid','approved'].includes(status)?2:status==='pending'?1:0;$('timeline').style.setProperty('--progress',String(complete<=1?0:(complete-1)/3));steps.forEach((step,i)=>{step.classList.toggle('done',i<complete);step.classList.toggle('current',i===complete-1&&complete>0)});const pos=data.trackingPosition;if(pos){initMap(pos.lat,pos.lng,pos.accuracy);$('mapSubtitle').textContent=data.trackingSharingActive?'Entregador compartilhando localização':'Última localização recebida';$('liveLabel').textContent=data.trackingSharingActive?'GPS AO VIVO':'ÚLTIMA POSIÇÃO';$('liveLabel').style.color=data.trackingSharingActive?'#c8ff00':'#ffc66e';$('mapMeta').innerHTML='<strong>'+(data.trackingSharingActive?'LOCALIZAÇÃO ATIVA':'ÚLTIMA LOCALIZAÇÃO')+'</strong> · Atualizada em '+(pos.updatedAt?new Date(pos.updatedAt).toLocaleString('pt-BR'):'horário não informado')+'.';}else{$('mapEmpty').hidden=false;$('mapEmpty').innerHTML='<div><i class="fa-solid fa-location-dot"></i><strong>'+(status==='shipped'?'Aguardando o GPS do entregador.':'Seu mapa aparecerá quando a entrega começar.')+'</strong><br>'+(status==='shipped'?'O entregador ainda não compartilhou a primeira localização.':'Quando o pedido sair para entrega e o entregador ativar o GPS, a posição será exibida aqui.')+'</div>';$('mapSubtitle').textContent=status==='shipped'?'Aguardando primeira localização':'Aguardando saída para entrega';$('liveLabel').textContent='AGUARDANDO';$('liveLabel').style.color='#91a69a';$('mapMeta').textContent='O GPS só é compartilhado durante a entrega.'}if(map)setTimeout(()=>map.invalidateSize(),80)}async function lookup(quiet=false){try{const res=await fetch('/api/order-status/'+encodeURIComponent(code),{cache:'no-store'});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Não foi possível localizar o pedido.');render(data);if(!quiet)$('result').textContent='Pedido encontrado. As atualizações serão consultadas automaticamente.';return data}catch(error){if(!quiet)$('result').textContent=error.message;throw error}}$('trackForm').addEventListener('submit',async e=>{e.preventDefault();code=$('orderCode').value.trim().toUpperCase();if(!/^[A-F0-9]{8}$/.test(code)){$('result').textContent='Informe o código de 8 caracteres.';return}const btn=$('trackButton');btn.disabled=true;btn.textContent='Consultando…';if(poll)clearInterval(poll);try{await lookup();poll=setInterval(()=>lookup(true).catch(()=>{}),8000)}catch(_){}finally{btn.disabled=false;btn.innerHTML='Rastrear pedido <i class="fa-solid fa-arrow-right"></i>'}});const preset=new URLSearchParams(location.search).get('codigo');if(preset){$('orderCode').value=preset;setTimeout(()=>$('trackForm').requestSubmit(),200)}})();
-</script></body></html>
+</script>
+ </body>
+</html>

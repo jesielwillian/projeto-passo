@@ -1,13 +1,21 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07100f"><title>Minha conta | PASSO LABS</title>
-<link rel="icon" href="/favicon.ico?v=5"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-/* PASSO LABS — conta, autenticação e área do membro */
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#07100f" name="theme-color"/>
+  <title>
+   Minha conta | PASSO LABS
+  </title>
+  <link href="/favicon.ico?v=5" rel="icon"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+   /* PASSO LABS — conta, autenticação e área do membro */
 .account-shell{width:min(1240px,calc(100% - 48px));max-width:1240px;margin:0 auto;padding:58px 0 100px;color:var(--ink)}
 .account-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid #315044}
 .account-head .eyebrow,.eyebrow{color:var(--lime);letter-spacing:.18em;font-size:10px;font-weight:700;text-transform:uppercase}
@@ -84,29 +92,384 @@
 
 .address-row{align-items:center;gap:16px}.address-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.address-delete{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #754747;border-radius:999px;background:#251312;color:#ffb3a9;font:700 11px var(--display);cursor:pointer;transition:.2s}.address-delete:hover{background:#512321;border-color:#bd665b;color:#fff}.address-delete:disabled{opacity:.55;cursor:wait}
 @media(max-width:520px){.address-row{align-items:flex-start}.address-actions{width:100%;justify-content:space-between}}
-</style><style>.account-order-total{display:grid;justify-items:start;gap:10px;min-width:190px}.account-tracking{display:grid;gap:6px;padding:11px 12px;border:1px solid #c8ff0030;border-radius:12px;background:#c8ff0009}.account-tracking-label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#91a69a}.account-tracking strong{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#c8ff00;overflow-wrap:anywhere}.account-tracking-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-tracking{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff08;color:inherit;font:700 10px 'DM Sans',sans-serif;cursor:pointer}.copy-tracking:hover{border-color:#c8ff0066;color:#c8ff00}.item-row{gap:18px;align-items:start}@media(max-width:600px){.item-row{display:grid;grid-template-columns:1fr}.account-order-total{min-width:0;width:100%}}</style>
-</head>
-<body>
-<div class="announcement">SEU PRIMEIRO PASSO PARA O CONFORTO <strong>• FRETE GRÁTIS ACIMA DE R$ 299</strong></div>
-<header class="header"><div class="container nav"><a aria-label="Passo, início" class="logo" href="/"><span class="logo-mark"><i class="fa-solid fa-arrow-right"></i></span> passo<span style="color:#8b9b76">.</span></a><nav class="nav-links"><a href="/#colecao">Tênis</a><a href="/#beneficios">Por que Passo?</a><a href="/#historia">Nossa essência</a><a href="/#newsletter">Novidades</a><a href="/minha-conta.html" aria-current="page">Minha conta</a><a href="/rastreio.html">Rastrear pedido</a></nav><div class="nav-actions"><a class="icon-btn" href="/#colecao" aria-label="Explorar tênis"><i class="fa-solid fa-magnifying-glass"></i></a><a class="icon-btn" href="/#favoritos" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></a><a class="icon-btn" href="/checkout.html" aria-label="Sacola"><i class="fa-solid fa-bag-shopping"></i></a></div></div></header>
-<main class="account-shell">
-<div class="account-head"><div><div class="eyebrow">PASSO LABS / ÁREA EXCLUSIVA</div><h1 class="account-title">Minha conta<span style="color:#9bad80">.</span></h1><p class="muted">Seus pedidos, favoritos e benefícios em um só lugar.</p></div><a class="pill" href="/">← Voltar à loja</a></div>
-<section id="loginPanel" class="login-card">
-<div class="login-intro"><div class="eyebrow">PASSO LABS / MEMBER ACCESS</div><h2>SEU PRÓXIMO <span>PASSO.</span></h2><p>Entre ou crie sua conta para acompanhar pedidos, salvar seus favoritos, gerenciar endereços e aproveitar os benefícios exclusivos do PASSO CLUB.</p><div class="eyebrow" style="margin-top:28px">MOVE BEYOND. EVERY DAY.</div></div>
-<div class="login-form-wrap">
-<div class="auth-switch" role="tablist" aria-label="Acesso à conta"><button type="button" class="active" data-auth-mode="login">Entrar</button><button type="button" data-auth-mode="signup">Criar conta</button></div>
-<form id="loginForm" class="auth-form"><label for="email">E-MAIL</label><input class="field" id="email" type="email" autocomplete="email" required placeholder="voce@email.com"><label for="loginPassword">SENHA</label><div class="password-wrap"><input class="field" id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Sua senha"><button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button></div><button class="action" type="submit">Entrar na minha conta <i class="fa-solid fa-arrow-right"></i></button><div class="auth-links"><button class="text-action" type="button" id="forgotPassword">Esqueceu a senha?</button><button class="text-action" type="button" data-auth-mode="signup">Criar conta</button></div></form>
-<form id="signupForm" class="auth-form" hidden><label for="signupName">NOME COMPLETO</label><input class="field" id="signupName" type="text" autocomplete="name" required placeholder="Seu nome"><label for="signupEmail">E-MAIL</label><input class="field" id="signupEmail" type="email" autocomplete="email" required placeholder="voce@email.com"><label for="signupPassword">CRIAR SENHA</label><div class="password-wrap"><input class="field" id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo de 8 caracteres"><button class="password-toggle" type="button" data-toggle-password="signupPassword" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button></div><label for="signupPasswordConfirm">CONFIRMAR SENHA</label><div class="password-wrap"><input class="field" id="signupPasswordConfirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Digite a senha novamente"><button class="password-toggle" type="button" data-toggle-password="signupPasswordConfirm" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button></div><button class="action" type="submit">Criar minha conta <i class="fa-solid fa-arrow-right"></i></button><div class="auth-links"><span class="muted">Já tem cadastro?</span><button class="text-action" type="button" data-auth-mode="login">Entrar</button></div></form>
-<p id="loginMessage" class="notice" aria-live="polite"></p></div></section>
-<div id="resetModal" class="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle"><div class="auth-modal-card"><button type="button" class="modal-close" id="closeReset" aria-label="Fechar janela" title="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="reset-icon"><i class="fa-regular fa-envelope-open"></i></div><div class="eyebrow">PASSO LABS / SUPORTE À CONTA</div><h2 id="resetTitle">Vamos recuperar seu acesso<span style="color:var(--lime)">.</span></h2><p class="muted">Digite o e-mail que você usou para criar sua conta. Vamos enviar uma mensagem segura para você cadastrar uma nova senha.</p><div class="reset-help"><i class="fa-solid fa-shield-halved"></i><span>Por segurança, o link é pessoal e pode ser usado para redefinir sua senha. Se não encontrar a mensagem, confira também o spam e as promoções.</span></div><form id="resetForm"><label for="resetEmail">E-MAIL DA SUA CONTA</label><input class="field" id="resetEmail" type="email" autocomplete="email" required placeholder="voce@email.com"><button class="action" type="submit"><i class="fa-regular fa-paper-plane"></i> Enviar link para meu e-mail</button></form><p id="resetMessage" class="notice" aria-live="polite"></p></div></div>
-<div id="newPasswordModal" class="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="newPasswordTitle"><div class="auth-modal-card"><div class="eyebrow">SEGURANÇA DA CONTA</div><h2 id="newPasswordTitle">Crie sua nova senha</h2><form id="newPasswordForm"><label for="newPassword">NOVA SENHA</label><div class="password-wrap"><input class="field" id="newPassword" type="password" minlength="8" required placeholder="Mínimo de 8 caracteres"><button class="password-toggle" type="button" data-toggle-password="newPassword" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button></div><label for="newPasswordConfirm">CONFIRMAR NOVA SENHA</label><input class="field" id="newPasswordConfirm" type="password" minlength="8" required placeholder="Repita a nova senha"><button class="action" type="submit">Salvar nova senha</button></form><p id="newPasswordMessage" class="notice" aria-live="polite"></p></div></div>
-<section id="accountApp" hidden><div class="club-card"><div class="eyebrow">PROGRAMA DE FIDELIDADE</div><h2>PASSO CLUB <span class="pill">MEMBRO</span></h2><div class="club-points"><span id="points">0</span> pts</div><p class="muted">Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam disponíveis após a confirmação do pagamento.</p><p id="clubLevel" class="pill">Nível START</p></div>
-<div class="account-grid"><aside class="account-nav"><button class="active" data-tab="orders">Meus pedidos</button><button data-tab="favorites">Favoritos</button><button data-tab="addresses">Endereços</button><button data-tab="rewards">PASSO CLUB</button><button id="logout">Sair da conta</button></aside>
-<div>
-<section class="account-panel" id="tab-orders"><h2>Meus pedidos</h2><div id="ordersList" class="muted">Carregando...</div></section>
-<section class="account-panel" id="tab-favorites" hidden><h2>Meus favoritos</h2><div id="favoritesList" class="muted">Seus produtos favoritos sincronizados aparecerão aqui.</div><a class="action secondary collection-link" href="/#produtos">Explorar coleção completa <i class="fa-solid fa-arrow-right"></i></a></section>
-<section class="account-panel" id="tab-addresses" hidden><h2>Endereços de entrega</h2><form id="addressForm"><input class="field" name="label" placeholder="Identificação: Casa, Trabalho"><input class="field" name="recipient" required placeholder="Nome de quem recebe"><input class="field" name="cep" required placeholder="CEP"><input class="field" name="state" required placeholder="UF"><input class="field" name="city" required placeholder="Cidade"><input class="field" name="neighborhood" required placeholder="Bairro"><input class="field" name="address" required placeholder="Rua / Avenida"><input class="field" name="number" required placeholder="Número"><input class="field" name="complement" placeholder="Complemento"><label><input type="checkbox" name="is_default"> Definir como principal</label><p><button class="action">Salvar endereço</button></p></form><div id="addressesList"></div></section>
-<section class="account-panel" id="tab-rewards" hidden><h2>Seu PASSO CLUB</h2><p class="muted">Troque pontos por vantagens. Em breve, recompensas e cupons poderão ser resgatados diretamente aqui.</p><div id="pointsHistory"></div></section>
-</div></div></section></main>
-<script src="assets/js/customer-account.js"></script><script src="assets/js/input-masks.js" defer></script>
-</body></html>
+  </style>
+  <style>
+   .account-order-total{display:grid;justify-items:start;gap:10px;min-width:190px}.account-tracking{display:grid;gap:6px;padding:11px 12px;border:1px solid #c8ff0030;border-radius:12px;background:#c8ff0009}.account-tracking-label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#91a69a}.account-tracking strong{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#c8ff00;overflow-wrap:anywhere}.account-tracking-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-tracking{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff08;color:inherit;font:700 10px 'DM Sans',sans-serif;cursor:pointer}.copy-tracking:hover{border-color:#c8ff0066;color:#c8ff00}.item-row{gap:18px;align-items:start}@media(max-width:600px){.item-row{display:grid;grid-template-columns:1fr}.account-order-total{min-width:0;width:100%}}
+  </style>
+ </head>
+ <body>
+  <div class="announcement">
+   SEU PRIMEIRO PASSO PARA O CONFORTO
+   <strong>
+    &bull; FRETE GR&Aacute;TIS ACIMA DE R$ 299
+   </strong>
+  </div>
+  <!-- seção: cabeçalho e identidade visual -->
+  <header class="header">
+   <div class="container nav">
+    <a aria-label="Passo, in&iacute;cio" class="logo" href="/">
+     <span class="logo-mark">
+      <i class="fa-solid fa-arrow-right">
+      </i>
+     </span>
+     passo
+     <span style="color:#8b9b76">
+      .
+     </span>
+    </a>
+    <!-- seção: navegação principal -->
+    <nav class="nav-links">
+     <a href="/#colecao">
+      T&ecirc;nis
+     </a>
+     <a href="/#beneficios">
+      Por que Passo?
+     </a>
+     <a href="/#historia">
+      Nossa ess&ecirc;ncia
+     </a>
+     <a href="/#newsletter">
+      Novidades
+     </a>
+     <a aria-current="page" href="/minha-conta.html">
+      Minha conta
+     </a>
+     <a href="/rastreio.html">
+      Rastrear pedido
+     </a>
+    </nav>
+    <div class="nav-actions">
+     <a aria-label="Explorar t&ecirc;nis" class="icon-btn" href="/#colecao">
+      <i class="fa-solid fa-magnifying-glass">
+      </i>
+     </a>
+     <a aria-label="Favoritos" class="icon-btn" href="/#favoritos">
+      <i class="fa-regular fa-heart">
+      </i>
+     </a>
+     <a aria-label="Sacola" class="icon-btn" href="/checkout.html">
+      <i class="fa-solid fa-bag-shopping">
+      </i>
+     </a>
+    </div>
+   </div>
+  </header>
+  <!-- seção: conteúdo principal da página -->
+  <main class="account-shell">
+   <div class="account-head">
+    <div>
+     <div class="eyebrow">
+      PASSO LABS / &Aacute;REA EXCLUSIVA
+     </div>
+     <h1 class="account-title">
+      Minha conta
+      <span style="color:#9bad80">
+       .
+      </span>
+     </h1>
+     <p class="muted">
+      Seus pedidos, favoritos e benef&iacute;cios em um s&oacute; lugar.
+     </p>
+    </div>
+    <a class="pill" href="/">
+     &larr; Voltar &agrave; loja
+    </a>
+   </div>
+   <!-- seção: acesso e cadastro do cliente -->
+   <section class="login-card" id="loginPanel">
+    <div class="login-intro">
+     <div class="eyebrow">
+      PASSO LABS / MEMBER ACCESS
+     </div>
+     <h2>
+      SEU PR&Oacute;XIMO
+      <span>
+       PASSO.
+      </span>
+     </h2>
+     <p>
+      Entre ou crie sua conta para acompanhar pedidos, salvar seus favoritos, gerenciar endere&ccedil;os e aproveitar os benef&iacute;cios exclusivos do PASSO CLUB.
+     </p>
+     <div class="eyebrow" style="margin-top:28px">
+      MOVE BEYOND. EVERY DAY.
+     </div>
+    </div>
+    <div class="login-form-wrap">
+     <div aria-label="Acesso &agrave; conta" class="auth-switch" role="tablist">
+      <button class="active" data-auth-mode="login" type="button">
+       Entrar
+      </button>
+      <button data-auth-mode="signup" type="button">
+       Criar conta
+      </button>
+     </div>
+     <!-- seção: formulário de login -->
+     <form class="auth-form" id="loginForm">
+      <label for="email">
+       E-MAIL
+      </label>
+      <input autocomplete="email" class="field" id="email" placeholder="voce@email.com" required="" type="email"/>
+      <label for="loginPassword">
+       SENHA
+      </label>
+      <div class="password-wrap">
+       <input autocomplete="current-password" class="field" id="loginPassword" minlength="6" placeholder="Sua senha" required="" type="password"/>
+       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="loginPassword" type="button">
+        <i class="fa-regular fa-eye">
+        </i>
+       </button>
+      </div>
+      <button class="action" type="submit">
+       Entrar na minha conta
+       <i class="fa-solid fa-arrow-right">
+       </i>
+      </button>
+      <div class="auth-links">
+       <button class="text-action" id="forgotPassword" type="button">
+        Esqueceu a senha?
+       </button>
+       <button class="text-action" data-auth-mode="signup" type="button">
+        Criar conta
+       </button>
+      </div>
+     </form>
+     <!-- seção: formulário de criação de conta -->
+     <form class="auth-form" hidden="" id="signupForm">
+      <label for="signupName">
+       NOME COMPLETO
+      </label>
+      <input autocomplete="name" class="field" id="signupName" placeholder="Seu nome" required="" type="text"/>
+      <label for="signupEmail">
+       E-MAIL
+      </label>
+      <input autocomplete="email" class="field" id="signupEmail" placeholder="voce@email.com" required="" type="email"/>
+      <label for="signupPassword">
+       CRIAR SENHA
+      </label>
+      <div class="password-wrap">
+       <input autocomplete="new-password" class="field" id="signupPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
+       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPassword" type="button">
+        <i class="fa-regular fa-eye">
+        </i>
+       </button>
+      </div>
+      <label for="signupPasswordConfirm">
+       CONFIRMAR SENHA
+      </label>
+      <div class="password-wrap">
+       <input autocomplete="new-password" class="field" id="signupPasswordConfirm" minlength="8" placeholder="Digite a senha novamente" required="" type="password"/>
+       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="signupPasswordConfirm" type="button">
+        <i class="fa-regular fa-eye">
+        </i>
+       </button>
+      </div>
+      <button class="action" type="submit">
+       Criar minha conta
+       <i class="fa-solid fa-arrow-right">
+       </i>
+      </button>
+      <div class="auth-links">
+       <span class="muted">
+        J&aacute; tem cadastro?
+       </span>
+       <button class="text-action" data-auth-mode="login" type="button">
+        Entrar
+       </button>
+      </div>
+     </form>
+     <p aria-live="polite" class="notice" id="loginMessage">
+     </p>
+    </div>
+   </section>
+   <!-- seção: janela de diálogo e interação -->
+   <div aria-labelledby="resetTitle" aria-modal="true" class="auth-modal" hidden="" id="resetModal" role="dialog">
+    <div class="auth-modal-card">
+     <button aria-label="Fechar janela" class="modal-close" id="closeReset" title="Fechar" type="button">
+      <i class="fa-solid fa-xmark">
+      </i>
+     </button>
+     <div class="reset-icon">
+      <i class="fa-regular fa-envelope-open">
+      </i>
+     </div>
+     <div class="eyebrow">
+      PASSO LABS / SUPORTE &Agrave; CONTA
+     </div>
+     <h2 id="resetTitle">
+      Vamos recuperar seu acesso
+      <span style="color:var(--lime)">
+       .
+      </span>
+     </h2>
+     <p class="muted">
+      Digite o e-mail que voc&ecirc; usou para criar sua conta. Vamos enviar uma mensagem segura para voc&ecirc; cadastrar uma nova senha.
+     </p>
+     <div class="reset-help">
+      <i class="fa-solid fa-shield-halved">
+      </i>
+      <span>
+       Por seguran&ccedil;a, o link &eacute; pessoal e pode ser usado para redefinir sua senha. Se n&atilde;o encontrar a mensagem, confira tamb&eacute;m o spam e as promo&ccedil;&otilde;es.
+      </span>
+     </div>
+     <!-- seção: formulário de redefinição de senha -->
+     <form id="resetForm">
+      <label for="resetEmail">
+       E-MAIL DA SUA CONTA
+      </label>
+      <input autocomplete="email" class="field" id="resetEmail" placeholder="voce@email.com" required="" type="email"/>
+      <button class="action" type="submit">
+       <i class="fa-regular fa-paper-plane">
+       </i>
+       Enviar link para meu e-mail
+      </button>
+     </form>
+     <p aria-live="polite" class="notice" id="resetMessage">
+     </p>
+    </div>
+   </div>
+   <!-- seção: janela de diálogo e interação -->
+   <div aria-labelledby="newPasswordTitle" aria-modal="true" class="auth-modal" hidden="" id="newPasswordModal" role="dialog">
+    <div class="auth-modal-card">
+     <div class="eyebrow">
+      SEGURAN&Ccedil;A DA CONTA
+     </div>
+     <h2 id="newPasswordTitle">
+      Crie sua nova senha
+     </h2>
+     <form id="newPasswordForm">
+      <label for="newPassword">
+       NOVA SENHA
+      </label>
+      <div class="password-wrap">
+       <input class="field" id="newPassword" minlength="8" placeholder="M&iacute;nimo de 8 caracteres" required="" type="password"/>
+       <button aria-label="Mostrar senha" class="password-toggle" data-toggle-password="newPassword" type="button">
+        <i class="fa-regular fa-eye">
+        </i>
+       </button>
+      </div>
+      <label for="newPasswordConfirm">
+       CONFIRMAR NOVA SENHA
+      </label>
+      <input class="field" id="newPasswordConfirm" minlength="8" placeholder="Repita a nova senha" required="" type="password"/>
+      <button class="action" type="submit">
+       Salvar nova senha
+      </button>
+     </form>
+     <p aria-live="polite" class="notice" id="newPasswordMessage">
+     </p>
+    </div>
+   </div>
+   <!-- seção: passo club membro -->
+   <section hidden="" id="accountApp">
+    <div class="club-card">
+     <div class="eyebrow">
+      PROGRAMA DE FIDELIDADE
+     </div>
+     <h2>
+      PASSO CLUB
+      <span class="pill">
+       MEMBRO
+      </span>
+     </h2>
+     <div class="club-points">
+      <span id="points">
+       0
+      </span>
+      pts
+     </div>
+     <p class="muted">
+      Ganhe 1 ponto a cada R$ 1 em compras aprovadas. Seus pontos ficam dispon&iacute;veis ap&oacute;s a confirma&ccedil;&atilde;o do pagamento.
+     </p>
+     <p class="pill" id="clubLevel">
+      N&iacute;vel START
+     </p>
+    </div>
+    <div class="account-grid">
+     <aside class="account-nav">
+      <button class="active" data-tab="orders">
+       Meus pedidos
+      </button>
+      <button data-tab="favorites">
+       Favoritos
+      </button>
+      <button data-tab="addresses">
+       Endere&ccedil;os
+      </button>
+      <button data-tab="rewards">
+       PASSO CLUB
+      </button>
+      <button id="logout">
+       Sair da conta
+      </button>
+     </aside>
+     <div>
+      <!-- seção: meus pedidos -->
+      <section class="account-panel" id="tab-orders">
+       <h2>
+        Meus pedidos
+       </h2>
+       <div class="muted" id="ordersList">
+        Carregando...
+       </div>
+      </section>
+      <!-- seção: meus favoritos -->
+      <section class="account-panel" hidden="" id="tab-favorites">
+       <h2>
+        Meus favoritos
+       </h2>
+       <div class="muted" id="favoritesList">
+        Seus produtos favoritos sincronizados aparecer&atilde;o aqui.
+       </div>
+       <a class="action secondary collection-link" href="/#produtos">
+        Explorar cole&ccedil;&atilde;o completa
+        <i class="fa-solid fa-arrow-right">
+        </i>
+       </a>
+      </section>
+      <!-- seção: endereços de entrega -->
+      <section class="account-panel" hidden="" id="tab-addresses">
+       <h2>
+        Endere&ccedil;os de entrega
+       </h2>
+       <form id="addressForm">
+        <input class="field" name="label" placeholder="Identifica&ccedil;&atilde;o: Casa, Trabalho"/>
+        <input class="field" name="recipient" placeholder="Nome de quem recebe" required=""/>
+        <input class="field" name="cep" placeholder="CEP" required=""/>
+        <input class="field" name="state" placeholder="UF" required=""/>
+        <input class="field" name="city" placeholder="Cidade" required=""/>
+        <input class="field" name="neighborhood" placeholder="Bairro" required=""/>
+        <input class="field" name="address" placeholder="Rua / Avenida" required=""/>
+        <input class="field" name="number" placeholder="N&uacute;mero" required=""/>
+        <input class="field" name="complement" placeholder="Complemento"/>
+        <label>
+         <input name="is_default" type="checkbox"/>
+         Definir como principal
+        </label>
+        <p>
+         <button class="action">
+          Salvar endere&ccedil;o
+         </button>
+        </p>
+       </form>
+       <div id="addressesList">
+       </div>
+      </section>
+      <!-- seção: seu passo club -->
+      <section class="account-panel" hidden="" id="tab-rewards">
+       <h2>
+        Seu PASSO CLUB
+       </h2>
+       <p class="muted">
+        Troque pontos por vantagens. Em breve, recompensas e cupons poder&atilde;o ser resgatados diretamente aqui.
+       </p>
+       <div id="pointsHistory">
+       </div>
+      </section>
+     </div>
+    </div>
+   </section>
+  </main>
+  <script src="assets/js/customer-account.js"></script>
+  <script defer="" src="assets/js/input-masks.js"></script>
+ </body>
+</html>
