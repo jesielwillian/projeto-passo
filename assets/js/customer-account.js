@@ -21,14 +21,29 @@
     const p = account.loyalty.points;
     $('#clubLevel').textContent = p >= 3000 ? 'Nível ELITE' : p >= 1000 ? 'Nível GOLD' : 'Nível START';
     $('#ordersList').innerHTML = account.orders.length ? account.orders.map(o => {
-      const status = ({approved:'Pagamento aprovado',pending:'Aguardando pagamento',rejected:'Pagamento recusado',cancelled:'Cancelado',creating:'Preparando pedido'})[o.status] || o.status;
-      const tracking = o.tracking_url ? `<a class="pill" href="${escapeAttr(o.tracking_url)}" target="_blank" rel="noopener">Rastrear na transportadora</a>` : `<span class="muted">Aguardando código de envio</span>`;
-      return `<div class="item-row"><div><b>${escapeHtml(o.order_number || o.id.slice(0,8))}</b><div class="muted">${new Date(o.created_at).toLocaleDateString('pt-BR')} · ${status}</div><div class="muted">${(o.items||[]).map(i=>escapeHtml(i.name)).join(', ')}</div></div><div><b>${(Number(o.total_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b><br>${tracking}</div></div>`;
+      const status = ({approved:'Pagamento aprovado',paid:'Pagamento aprovado',pending:'Aguardando pagamento',rejected:'Pagamento recusado',cancelled:'Cancelado',creating:'Preparando pedido',processing:'Em preparação',shipped:'Saiu para entrega',delivered:'Pedido entregue'})[o.status] || o.status;
+      const trackingCode = o.tracking_code || '';
+      const tracking = trackingCode
+        ? `<div class="account-tracking"><span class="account-tracking-label"><i class="fa-solid fa-location-dot"></i> CÓDIGO DE RASTREIO</span><strong class="account-tracking-code">${escapeHtml(trackingCode)}</strong><button type="button" class="account-copy-tracking" data-copy-tracking="${escapeAttr(trackingCode)}"><i class="fa-regular fa-copy"></i> Copiar código</button>${o.tracking_url ? `<a class="pill" href="${escapeAttr(o.tracking_url)}" target="_blank" rel="noopener">Rastrear na transportadora <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}</div>`
+        : `<span class="muted account-tracking-pending">Código disponível após o envio.</span>`;
+      return `<div class="item-row account-order-row"><div class="account-order-info"><b>${escapeHtml(o.order_number || o.id.slice(0,8))}</b><div class="muted">${new Date(o.created_at).toLocaleDateString('pt-BR')} · ${escapeHtml(status)}</div><div class="muted">${(o.items||[]).map(i=>escapeHtml(i.name)).join(', ')}</div></div><div class="account-order-side"><b>${(Number(o.total_cents)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b>${tracking}</div></div>`;
     }).join('') : '<p class="muted">Ainda não há pedidos vinculados a este e-mail.</p>';
     $('#addressesList').innerHTML = account.addresses.map(a=>`<div class="item-row address-row"><div><b>${escapeHtml(a.label)}</b><div class="muted">${escapeHtml(a.recipient)} · ${escapeHtml(a.address)}, ${escapeHtml(a.number)}${a.complement?`, ${escapeHtml(a.complement)}`:''} — ${escapeHtml(a.neighborhood)}, ${escapeHtml(a.city)}/${escapeHtml(a.state)} · CEP ${escapeHtml(a.cep)}</div></div><div class="address-actions">${a.is_default?'<span class="pill">Principal</span>':''}<button class="address-delete" type="button" data-delete-address="${escapeAttr(a.id)}" aria-label="Excluir endereço ${escapeAttr(a.label)}"><i class="fa-regular fa-trash-can"></i> Excluir</button></div></div>`).join('') || '<p class="muted">Você ainda não salvou endereços.</p>';
     $('#favoritesList').innerHTML = account.favorites.length ? `<p>${account.favorites.length} produto(s) salvo(s).</p>` : '<p class="muted">Nenhum favorito sincronizado ainda.</p>';
     $('#pointsHistory').innerHTML = account.loyalty.history.map(x=>`<div class="item-row"><span>${escapeHtml(x.description)}</span><b>${x.points>0?'+':''}${x.points} pts</b></div>`).join('') || '<p class="muted">Seus pontos aparecerão aqui após a primeira compra aprovada.</p>';
   };
+  $('#ordersList').addEventListener('click', async e => {
+    const button = e.target.closest('[data-copy-tracking]');
+    if (!button) return;
+    const code = button.dataset.copyTracking || '';
+    try {
+      await navigator.clipboard.writeText(code);
+      button.innerHTML = '<i class="fa-solid fa-check"></i> Código copiado';
+      button.classList.add('is-copied');
+    } catch {
+      button.textContent = `Código: ${code}`;
+    }
+  });
   document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.authMode)));
   document.querySelectorAll('[data-toggle-password]').forEach(b=>b.addEventListener('click',()=>{
     const input=$('#'+b.dataset.togglePassword); const visible=input.type==='password'; input.type=visible?'text':'password';

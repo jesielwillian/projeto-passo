@@ -193,6 +193,7 @@ async function driverFromRequest(req, res) {
   return { ...user, driver: data };
 }
 async function adminFromRequest(req, res) {
+  if (!supabase) { res.status(503).json({ error: 'Supabase administrativo não configurado. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY nas variáveis de ambiente da Vercel.' }); return null; }
   const user = await customerFromRequest(req, res);
   if (!user) return null;
   const { data, error } = await supabase.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
@@ -241,7 +242,7 @@ app.post('/api/admin/drivers', async (req, res) => {
   } catch (error) {
     console.error('Create delivery driver:', { message: error.message, code: error.code });
     const duplicate = /already|registered|exists/i.test(error.message || '');
-    return res.status(duplicate ? 409 : 500).json({ error: duplicate ? 'Este e-mail já possui uma conta no Supabase.' : 'Não foi possível criar o acesso do entregador. Verifique os logs da Vercel.' });
+    return res.status(duplicate ? 409 : 500).json({ error: duplicate ? 'Este e-mail já possui uma conta no Supabase.' : `Falha ao criar acesso no Supabase: ${safeString(error.message || 'erro interno', 220)}${error.code ? ` (código ${safeString(error.code, 30)})` : ''}` });
   }
 });
 app.patch('/api/admin/drivers/:id', async (req, res) => {

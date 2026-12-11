@@ -110,11 +110,11 @@ a {
 
 .login-card {
   display: grid;
-  width: min(100%, 900px);
-  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  width: min(100%, 820px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .88fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 64px);
-  padding: clamp(30px, 5vw, 54px);
+  gap: clamp(24px, 3.5vw, 42px);
+  padding: clamp(26px, 3.5vw, 38px);
   border: 1px solid var(--admin-line);
   border-radius: 28px;
   background: linear-gradient(145deg, #112019, #0b1511 70%);
@@ -127,14 +127,14 @@ a {
 }
 
 .login-copy .brand {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
 }
 
 .login-fields {
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  padding: 26px;
+  gap: 10px;
+  padding: 22px;
   border: 1px solid var(--admin-line);
   border-radius: 20px;
   background: rgba(4, 12, 8, .38);
@@ -146,7 +146,7 @@ a {
 
 .login-card h1 {
   margin: 5px 0 0;
-  font: 600 clamp(36px, 7vw, 48px)/1.02 'Space Grotesk', sans-serif;
+  font: 600 clamp(32px, 5vw, 42px)/1.04 'Space Grotesk', sans-serif;
   letter-spacing: -2.5px;
 }
 
@@ -244,6 +244,7 @@ a {
   margin: 0;
   color: var(--admin-red);
   font-size: 12px;
+  line-height: 1.55;
 }
 
 /* Application shell */
@@ -2392,18 +2393,29 @@ td .admin-custom-select>.custom-select-trigger {
 .express-toggle.is-active{background:#c8ff0018;border-color:#c8ff00;color:#c8ff00}
 .express-toggle:disabled{cursor:not-allowed;opacity:.42}
 .express-state{color:#8da397;display:block;font-size:10px;margin-top:5px;white-space:nowrap}
-@media(max-width:900px){#ordersView .table-wrap{overflow-x:auto}#ordersView table{min-width:1040px}}
+@media(max-width:900px){#ordersView .table-wrap{overflow-x:auto}#ordersView table{min-width:1280px}}
 
 .express-preview-link{color:#c8ff00;display:inline-block;font-size:10px;font-weight:700;margin-top:6px;text-decoration:none}.express-preview-link:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Entregadores / atribuição logística */
-.driver-create-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;padding:0 22px 22px}
+.driver-create-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;padding:0 22px 0}
 .driver-create-form label{display:grid;gap:7px;color:var(--admin-muted);font-size:10px;font-weight:800;letter-spacing:.06em}
 .driver-create-form input,.driver-select{width:100%;min-width:130px;min-height:42px;padding:0 11px;border:1px solid var(--admin-line-strong);border-radius:10px;background:#08130e;color:var(--admin-text);outline:none;font:500 11px 'DM Sans',sans-serif}
 .driver-create-form input:focus,.driver-select:focus{border-color:var(--admin-lime);box-shadow:0 0 0 3px #c8ff0018}
-.driver-create-form .btn{min-height:42px;white-space:nowrap}
+.driver-create-form .btn{min-height:42px;white-space:nowrap;align-self:end;padding-inline:16px}
+.driver-admin-panel .form-error{margin:14px 22px 22px;padding:10px 12px;border:1px solid transparent;border-radius:10px;overflow-wrap:anywhere}
+.driver-admin-panel .form-error:not(:empty){background:rgba(255,119,119,.07);border-color:rgba(255,119,119,.18)}
+#ordersView table{min-width:1240px}
+#ordersView th,#ordersView td{padding:16px 18px;vertical-align:middle}
+#ordersView td:nth-child(6){min-width:170px}
+#ordersView td:nth-child(7){min-width:220px;white-space:normal}
+#ordersView .status-select,#ordersView .driver-select{min-width:165px;min-height:40px}
+#ordersView .express-state{line-height:1.45;white-space:normal}
+#ordersView .express-preview-link{margin-top:8px}
+#ordersView .order-actions{gap:12px}
+#ordersView .order-actions .text-button{padding:7px 0}
 .order-code-hint{display:block;color:var(--admin-muted);font-size:9px;margin-top:5px}
 .express-state{display:block;color:var(--admin-muted);font-size:9px;margin:5px 0}
 .express-preview-link{display:block;color:var(--admin-lime);font-size:10px;font-weight:700;margin-top:5px;white-space:nowrap}
-@media(max-width:1100px){.driver-create-form{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-create-form .btn{grid-column:1/-1}}
-@media(max-width:620px){.driver-create-form{grid-template-columns:1fr;padding:0 16px 18px}.driver-create-form .btn{grid-column:auto}}
+@media(max-width:1100px){.driver-create-form{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-create-form .btn{grid-column:1/-1}.driver-admin-panel .form-error{margin:14px 18px 20px}}
+@media(max-width:620px){.driver-create-form{grid-template-columns:1fr;padding:0 16px}.driver-create-form .btn{grid-column:auto}.driver-admin-panel .form-error{margin:14px 16px 18px}}
