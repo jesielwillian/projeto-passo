@@ -5689,3 +5689,198 @@ a:focus-visible {
   }
 }
 
+
+
+/* ================================================================
+   REFINOS PASSO LABS — espaçamento, avaliações e movimento
+   ================================================================ */
+
+/* Modal: mais respiro entre os blocos sem aumentar a altura total. */
+.product-viewer-panel {
+  height: min(680px, calc(100svh - 28px));
+  max-height: calc(100svh - 28px);
+}
+
+.viewer-info {
+  gap: 0;
+  padding: clamp(22px, 2.6vw, 30px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.viewer-info::-webkit-scrollbar {
+  display: none;
+}
+
+.viewer-info h2 {
+  margin: 8px 0 13px;
+}
+
+.viewer-meta {
+  padding: 12px 0;
+}
+
+.viewer-info p {
+  margin: 12px 0 16px;
+  line-height: 1.55;
+}
+
+.viewer-rating-card {
+  margin: 0 0 16px;
+  padding: 13px 14px;
+}
+
+.viewer-rating-main {
+  margin-top: 10px;
+  gap: 7px;
+}
+
+.viewer-rating-foot {
+  margin-top: 9px;
+}
+
+.viewer-size-head {
+  margin-bottom: 9px;
+}
+
+.viewer-size-grid {
+  gap: 7px;
+}
+
+.viewer-size-block {
+  margin-bottom: 13px;
+}
+
+.viewer-add {
+  min-height: 47px;
+}
+
+/* Tênis flutua suavemente, sem interferir na interação do modal. */
+.viewer-media img {
+  transform-origin: 50% 55%;
+  animation: passo-shoe-float 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes passo-shoe-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.35deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(0.35deg) scale(1.035);
+  }
+}
+
+/* Estrelas dos cards: contorno fino, vazado e brilho suave no hover. */
+.product-rating-stars i {
+  color: transparent;
+  -webkit-text-stroke: .85px #a5ad9e;
+  font-size: 11px;
+  transition:
+    color .24s ease,
+    -webkit-text-stroke-color .24s ease,
+    filter .24s ease,
+    transform .24s ease;
+}
+
+.product-rating-stars i.is-filled {
+  color: #e5b93f;
+  -webkit-text-stroke-color: #e5b93f;
+}
+
+.product-rating-stars i.is-hovered {
+  color: transparent;
+  -webkit-text-stroke-color: #f0cb70;
+  filter: drop-shadow(0 0 4px rgba(229, 185, 63, .32));
+  transform: translateY(-1px);
+}
+
+/* Mesmo comportamento de iluminação da avaliação dentro da modal. */
+.rating-star.is-hovered,
+.rating-star:hover {
+  color: #f0cb70;
+  filter: drop-shadow(0 0 5px rgba(229, 185, 63, .28));
+  transform: translateY(-1px) !important;
+}
+
+/* Na página Minha conta, não repetir no menu o link da página atual. */
+.account-page #customerAccountLink {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .product-viewer-panel {
+    height: min(88svh, 760px);
+    max-height: 88svh;
+  }
+
+  .viewer-info {
+    padding: 16px 18px 18px;
+  }
+
+  .viewer-rating-card {
+    margin-bottom: 11px;
+    padding: 11px 12px;
+  }
+
+  .viewer-rating-main {
+    margin-top: 7px;
+    gap: 5px;
+  }
+
+  .viewer-size-grid {
+    gap: 6px;
+  }
+
+  .viewer-size-block {
+    margin-bottom: 9px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 761px) {
+  .product-viewer-panel {
+    height: calc(100svh - 20px);
+    max-height: calc(100svh - 20px);
+  }
+
+  .viewer-info {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .viewer-info h2 {
+    margin: 4px 0 8px;
+  }
+
+  .viewer-info p {
+    margin: 8px 0 10px;
+  }
+
+  .viewer-rating-card {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+  }
+
+  .viewer-rating-main {
+    margin-top: 6px;
+  }
+
+  .viewer-rating-foot {
+    margin-top: 6px;
+  }
+
+  .viewer-size-block {
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-media img {
+    animation: none;
+  }
+
+  .product-rating-stars i,
+  .rating-star {
+    transition: none;
+  }
+}
