@@ -2855,7 +2855,7 @@ td .admin-custom-select>.custom-select-trigger {
 
 /* Login: hierarquia com respiro real entre marca, identificação, título e descrição */
 .login-copy .brand {
-  margin-bottom: 20px !important;
+  margin-bottom: 34px !important;
 }
 
 .login-copy .eyebrow {
@@ -2888,7 +2888,7 @@ td .admin-custom-select>.custom-select-trigger {
 
   .login-copy h1,
   .login-card h1 {
-    margin-bottom: 10px !important;
+    margin-bottom: 20px !important;
     line-height: 1.28 !important;
   }
 }
