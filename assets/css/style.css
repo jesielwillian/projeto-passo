@@ -6422,3 +6422,31 @@ a:focus-visible {
     min-height: 40px;
   }
 }
+
+.product-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.rating-star {
+  display: inline-flex;
+  width: 11px;
+  height: 11px;
+}
+
+.rating-star svg {
+  width: 100%;
+  height: 100%;
+  fill: transparent;
+  stroke: #a5ad9e;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill .24s ease, stroke .24s ease;
+}
+
+.rating-star.is-filled svg {
+  fill: #e5b93f;
+  stroke: #e5b93f;
+}

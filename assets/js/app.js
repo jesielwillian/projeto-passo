@@ -353,7 +353,19 @@
     </div>
     <button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button>
   </div>
-  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[1, 2, 3, 4, 5].map((n) => `<i class="fa-regular fa-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}"></i>`).join("")}</span><span class="product-rating-value">${rating.count ? rating.average.toFixed(1) : "Avaliar"}</span><span class="product-rating-count">(${rating.count})</span></button></div><p class="product-desc">${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old-price">${money(p.oldPrice)}</span>` : ""}</div><div class="color-dots" role="group" aria-label="Cores disponíveis para ${p.name}">${p.colors.map((c, index) => `<button type="button" class="color-dot ${index === 0 ? "active" : ""}" data-color-index="${index}" data-color-image="${c.image}" style="--swatch-color:${c.hex}" title="${c.name}" aria-label="${c.name}" aria-pressed="${index === 0}"></button>`).join("")}</div></div>
+  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[
+    1, 2, 3, 4, 5,
+  ]
+    .map(
+      (n) => `
+  <i class="rating-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/>
+    </svg>
+  </i>
+`,
+    )
+    .join("")}</div></div>
  </article>`;
   }
   function updateFavorites() {
@@ -769,7 +781,9 @@
 
   // Pré-visualização progressiva das estrelas ao passar o mouse.
   document.addEventListener("pointerover", (e) => {
-    const star = e.target.closest?.(".product-rating-stars i, .rating-stars .rating-star");
+    const star = e.target.closest?.(
+      ".product-rating-stars i, .rating-stars .rating-star",
+    );
     if (!star || e.pointerType === "touch") return;
     const group = star.parentElement;
     const stars = Array.from(group.children);
