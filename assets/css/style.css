@@ -5772,9 +5772,8 @@ a:focus-visible {
 /* Estrelas dos cards: contorno fino, vazado e brilho suave no hover. */
 .product-rating-stars i {
   color: transparent;
-  -webkit-text-stroke: 0.25px #a5ad9e;
-  font-size: 10px;
-  font-weight: 300;
+  -webkit-text-stroke: .85px #a5ad9e;
+  font-size: 11px;
   transition:
     color .24s ease,
     -webkit-text-stroke-color .24s ease,
@@ -5784,13 +5783,13 @@ a:focus-visible {
 
 .product-rating-stars i.is-filled {
   color: #e5b93f;
-  -webkit-text-stroke: 0.25px #e5b93f;
+  -webkit-text-stroke-color: #e5b93f;
 }
 
 .product-rating-stars i.is-hovered {
   color: transparent;
-  -webkit-text-stroke: 0.3px #f0cb70;
-  filter: drop-shadow(0 0 2px rgba(229, 185, 63, .2));
+  -webkit-text-stroke-color: #f0cb70;
+  filter: drop-shadow(0 0 4px rgba(229, 185, 63, .32));
   transform: translateY(-1px);
 }
 
@@ -5951,20 +5950,27 @@ a:focus-visible {
 
 /* Contorno das estrelas dos cards mais delicado, sem perder o hover. */
 .product-rating-stars i {
+  color: transparent;
+  -webkit-text-stroke: 0.25px #a5ad9e;
   font-size: 10px;
-  -webkit-text-stroke-width: .55px;
-  -webkit-text-stroke-color: #9ba598;
+  font-weight: 300;
+  transition:
+    color .24s ease,
+    -webkit-text-stroke-color .24s ease,
+    filter .24s ease,
+    transform .24s ease;
 }
 
 .product-rating-stars i.is-filled {
-  -webkit-text-stroke-width: .55px;
-  -webkit-text-stroke-color: #dfb94e;
+  color: #e5b93f;
+  -webkit-text-stroke: 0.25px #e5b93f;
 }
 
 .product-rating-stars i.is-hovered {
-  -webkit-text-stroke-width: .6px;
-  -webkit-text-stroke-color: #edc96e;
-  filter: drop-shadow(0 0 3px rgba(229, 185, 63, .24));
+  color: transparent;
+  -webkit-text-stroke: 0.3px #f0cb70;
+  filter: drop-shadow(0 0 2px rgba(229, 185, 63, .2));
+  transform: translateY(-1px);
 }
 
 @media (max-width: 760px) {
