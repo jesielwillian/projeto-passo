@@ -48,12 +48,33 @@
     }
     if (!window.supabase) { message('loginError', 'Biblioteca Supabase não carregou. Verifique sua conexão.'); return; }
     sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
-    const { data: { session } } = await sb.auth.getSession();
-    if (session) await verifyAdmin(session.user); else showLogin();
-    sb.auth.onAuthStateChange((event, sessionNow) => {
-      if (event === 'PASSWORD_RECOVERY') { showRecovery(); return; }
-      if (sessionNow) verifyAdmin(sessionNow.user); else showLogin();
+
+    // Register the listener BEFORE getSession(): the recovery callback can be
+    // processed during client initialization, and a late listener may miss it.
+    let recoveryEventReceived = false;
+    sb.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        recoveryEventReceived = true;
+        showRecovery();
+      } else if (event === 'SIGNED_OUT') {
+        showLogin();
+      }
     });
+
+    const recoveryRequested = new URLSearchParams(window.location.search).get('flow') === 'recovery';
+    const { data: { session }, error } = await sb.auth.getSession();
+    if (error) {
+      message('loginError', `Não foi possível validar o link de acesso: ${error.message}`);
+      showLogin();
+      return;
+    }
+    if (recoveryEventReceived || (recoveryRequested && session)) {
+      showRecovery();
+    } else if (session) {
+      await verifyAdmin(session.user);
+    } else {
+      showLogin();
+    }
   }
   async function verifyAdmin(user) {
     const { data, error } = await sb.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
@@ -225,7 +246,7 @@
     if (!email) { message('loginError', 'Digite seu e-mail de administrador antes de solicitar a recuperação.'); $('email').focus(); return; }
     const button = $('forgotPassword'); button.disabled = true; button.textContent = 'Enviando...';
     try {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/admin/` });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/admin/?flow=recovery` });
       if (error) throw error;
       message('loginError', 'Se esse e-mail estiver cadastrado, o Supabase enviará um link de recuperação. Confira também o spam.');
     } catch (error) { message('loginError', `Não foi possível enviar a recuperação: ${error.message || 'verifique as configurações de URL do Supabase.'}`); }
