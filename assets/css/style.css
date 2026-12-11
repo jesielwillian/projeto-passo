@@ -5349,15 +5349,14 @@ body {
   }
 }
 
-
-/* PASSO LABS — avaliação: estrelas e texto com espaçamento confortável */
+/* PASSO LABS — avaliação: manter a orientação visível e abaixo das estrelas */
 .viewer-info .viewer-rating-card .viewer-rating-main {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: flex-start;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
   width: 100%;
 }
@@ -5369,20 +5368,29 @@ body {
   flex-direction: row;
   flex-wrap: nowrap;
   gap: 7px;
+  min-height: 30px;
   width: max-content;
   max-width: 100%;
 }
 
 .viewer-info .viewer-rating-card .viewer-rating-main > #viewerRatingHint {
+  color: #aeb8ae;
   display: block;
   flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 400;
   line-height: 1.5;
   margin: 0;
-  max-width: 100%;
+  min-height: 15px;
   min-width: 0;
+  opacity: 1;
+  position: relative;
   text-align: left;
+  visibility: visible;
   white-space: normal;
+  overflow-wrap: break-word;
   width: 100%;
+  z-index: 2;
 }
 
 .viewer-info .viewer-rating-card {
