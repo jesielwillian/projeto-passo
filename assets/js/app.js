@@ -289,7 +289,7 @@
     function renderViewerRating(product) {
         const saved = Number(userRatings[product.id] || 0);
         const rating = getProductRating(product);
-        const stars = [1,2,3,4,5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}"><i class="fa-solid fa-star"></i></button>`).join("");
+        const stars = [1,2,3,4,5].map((n) => `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star"></i></button>`).join("");
         $("#viewerRatingStars").innerHTML = stars;
         $("#viewerRatingValue").textContent = rating.average.toFixed(1);
         $("#viewerRatingHint").textContent = saved ? "Sua avaliação está salva neste dispositivo." : "Toque em uma estrela para avaliar";
