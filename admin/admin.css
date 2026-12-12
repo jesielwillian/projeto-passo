@@ -280,7 +280,7 @@ a {
   min-height: 100vh;
 }
 
-.sidebar {
+ .sidebar {
   position: fixed;
   z-index: 20;
   inset: 0 auto 0 0;
@@ -291,6 +291,8 @@ a {
   border-right: 1px solid var(--admin-line);
   background: rgba(7, 16, 15, .94);
   backdrop-filter: blur(22px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .sidebar .brand {
@@ -359,9 +361,10 @@ a {
 
 .sidebar-bottom {
   display: grid;
-  gap: 12px;
+  flex-shrink: 0;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 30px;
+  padding-top: 20px;
 }
 
 .user-chip {
@@ -2875,7 +2878,7 @@ td .admin-custom-select>.custom-select-trigger {
 
 #driversView.active {
   display: grid;
-  gap: 24px;
+  gap: 14px;
 }
 
 #driversView>.panel {
@@ -2891,18 +2894,18 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 #driversView .driver-admin-panel .panel-head {
-  padding-bottom: 18px;
+  padding-bottom: 10px;
 }
 
 #driversView .driver-create-form {
-  column-gap: 16px;
-  row-gap: 16px;
-  padding: 0 24px 20px;
+  column-gap: 14px;
+  row-gap: 12px;
+  padding: 0 24px 14px;
 }
 
 #driversView .driver-form-message {
   display: none;
-  margin: 0 24px 22px;
+  margin: 0 24px 14px;
   padding: 13px 16px;
   border-radius: 12px;
   font-size: 12px;
@@ -2946,11 +2949,11 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 #driversView .panel+.panel .panel-head {
-  padding-bottom: 18px;
+  padding-bottom: 10px;
 }
 
 #driversView .panel+.panel .table-wrap {
-  padding: 0 12px 12px;
+  padding: 0 12px 8px;
 }
 
 #driversView .panel+.panel table {

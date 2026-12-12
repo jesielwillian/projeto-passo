@@ -6,9 +6,9 @@
       style: "currency",
       currency: "BRL",
     }).format(Number(value || 0));
-  // O preço é sempre salvo em centavos, com mínimo de R$ 0,05.
-  // A máscara aceita 100, 100,00, 1.000,00 e 1000 sem transformar
-  // R$ 100,00 em R$ 10.000,00 durante a digitação.
+  // Preço: o campo trabalha em reais na tela e em centavos no banco.
+  // A finalização é determinística para nunca transformar 100,00 em 10.000,00
+  // nem acrescentar uma terceira casa/zero.
   const parsePriceCents = (value) => {
     let raw = String(value ?? "")
       .trim()
@@ -17,12 +17,13 @@
 
     if (!raw) return 0;
 
-    // Aceita os formatos brasileiros (100,00 / 1.000,00) e também
-    // o formato com ponto decimal (100.00), sem confundir separador
-    // de milhar com casas decimais.
+    raw = raw.replace(/[^0-9,.-]/g, "").replace(/-/g, "");
+
     if (raw.includes(",")) {
-      raw = raw.replace(/\./g, "").replace(",", ".");
-      const amount = Number(raw);
+      const [wholePart, ...decimalParts] = raw.split(",");
+      const whole = (wholePart || "0").replace(/\./g, "").replace(/\D/g, "") || "0";
+      const decimals = decimalParts.join("").replace(/\D/g, "").slice(0, 2).padEnd(2, "0");
+      const amount = Number(`${whole}.${decimals}`);
       return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
     }
 
@@ -38,34 +39,35 @@
     return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
   };
 
-  const formatPriceInput = (value, finalize = false) => {
-    let raw = String(value ?? "")
+  const sanitizePriceInput = (value) =>
+    String(value ?? "")
       .replace(/R\$\s?/gi, "")
       .replace(/\s/g, "")
-      .replace(/[^0-9,.-]/g, "");
+      .replace(/[^0-9,.-]/g, "")
+      .replace(/-/g, "");
 
+  const formatPriceInput = (value, finalize = false) => {
+    let raw = sanitizePriceInput(value);
     if (!raw) return finalize ? "0,00" : "";
 
-    raw = raw.replace(/-/g, "");
-
-    // Se o usuário usar ponto como separador decimal, converte para
-    // vírgula. Só considera decimal quando houver 1 ou 2 casas.
+    // Se o usuário digitou ponto como decimal (ex.: 100.50), converte para vírgula.
     if (!raw.includes(",") && /^\d+\.\d{1,2}$/.test(raw)) {
       raw = raw.replace(".", ",");
     }
 
-    const hasComma = raw.includes(",");
-    const parts = raw.split(",");
-    let whole = (parts[0] || "0").replace(/\./g, "");
-    whole = whole.replace(/^0+(?=\d)/, "") || "0";
+    const commaIndex = raw.indexOf(",");
+    const hasComma = commaIndex >= 0;
+    const wholeRaw = hasComma ? raw.slice(0, commaIndex) : raw;
+    const decimalRaw = hasComma ? raw.slice(commaIndex + 1).replace(/\D/g, "") : "";
+    const whole = (wholeRaw.replace(/\./g, "").replace(/\D/g, "") || "0")
+      .replace(/^0+(?=\d)/, "");
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".") || "0";
 
-    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     if (!hasComma) return finalize ? `${grouped},00` : grouped;
 
-    const decimals = parts.slice(1).join("").replace(/\D/g, "").slice(0, 2);
-    if (!finalize && raw.endsWith(",")) return `${grouped},`;
+    if (!finalize) return `${grouped},${decimalRaw.slice(0, 2)}`;
 
-    return `${grouped},${finalize ? decimals.padEnd(2, "0") : decimals}`;
+    return `${grouped},${decimalRaw.slice(0, 2).padEnd(2, "0")}`;
   };
   const date = (value) =>
     value
@@ -1232,38 +1234,31 @@
     if (event.key !== " ") return;
     event.preventDefault();
 
-    const current = priceInput.value.trim();
-    if (!current) {
-      priceInput.value = "0,05";
-      return;
-    }
-
-    const formatted = formatPriceInput(current, true);
-    priceInput.value = formatted;
+    const current = sanitizePriceInput(priceInput.value);
+    const formatted = formatPriceInput(current || "0,05", true);
+    priceInput.value = parsePriceCents(formatted) < 5 ? "0,05" : formatted;
     try {
-      priceInput.setSelectionRange(formatted.length, formatted.length);
+      priceInput.setSelectionRange(priceInput.value.length, priceInput.value.length);
     } catch (_) {}
   });
   priceInput?.addEventListener("input", () => {
-    const formatted = formatPriceInput(priceInput.value, false);
-    priceInput.value = formatted;
-    try {
-      priceInput.setSelectionRange(formatted.length, formatted.length);
-    } catch (_) {}
+    // Durante a digitação, não adicionamos zeros nem deslocamos casas.
+    // Só limpamos caracteres inválidos; a máscara finaliza no espaço, blur ou change.
+    const cleaned = sanitizePriceInput(priceInput.value);
+    if (priceInput.value !== cleaned) {
+      priceInput.value = cleaned;
+      try {
+        priceInput.setSelectionRange(cleaned.length, cleaned.length);
+      } catch (_) {}
+    }
   });
   priceInput?.addEventListener("blur", () => {
-    priceInput.value = formatPriceInput(
-      priceInput.value.trim() || "0,05",
-      true,
-    );
-    if (parsePriceCents(priceInput.value) < 5) priceInput.value = "0,05";
+    const formatted = formatPriceInput(priceInput.value.trim() || "0,05", true);
+    priceInput.value = parsePriceCents(formatted) < 5 ? "0,05" : formatted;
   });
   priceInput?.addEventListener("change", () => {
-    priceInput.value = formatPriceInput(
-      priceInput.value.trim() || "0,05",
-      true,
-    );
-    if (parsePriceCents(priceInput.value) < 5) priceInput.value = "0,05";
+    const formatted = formatPriceInput(priceInput.value.trim() || "0,05", true);
+    priceInput.value = parsePriceCents(formatted) < 5 ? "0,05" : formatted;
   });
   $("clearRecentOrders")?.addEventListener("click", () => {
     if (
