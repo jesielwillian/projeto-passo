@@ -6424,13 +6424,14 @@ a:focus-visible {
 }
 
 .product-rating-stars .rating-star svg {
-  width: 100%;
-  height: 100%;
+  width: 9px;
+  height: 9px;
   fill: transparent !important;
   stroke: #a5ad9e !important;
   stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: fill .24s ease, stroke .24s ease, transform .24s ease;
 }
 
 .product-rating-stars .rating-star.is-filled svg {
@@ -6441,6 +6442,7 @@ a:focus-visible {
 .product-rating-stars .rating-star.is-hovered svg {
   fill: transparent !important;
   stroke: #f0cb70 !important;
+  transform: translateY(-1px);
 }
 
 .product-rating-stars .rating-star.is-filled.is-hovered svg {
