@@ -17,6 +17,9 @@
 
     if (!raw) return 0;
 
+    // Aceita os formatos brasileiros (100,00 / 1.000,00) e também
+    // o formato com ponto decimal (100.00), sem confundir separador
+    // de milhar com casas decimais.
     if (raw.includes(",")) {
       raw = raw.replace(/\./g, "").replace(",", ".");
       const amount = Number(raw);
@@ -41,9 +44,18 @@
       .replace(/\s/g, "")
       .replace(/[^0-9,.-]/g, "");
 
+    if (!raw) return finalize ? "0,00" : "";
+
+    raw = raw.replace(/-/g, "");
+
+    // Se o usuário usar ponto como separador decimal, converte para
+    // vírgula. Só considera decimal quando houver 1 ou 2 casas.
+    if (!raw.includes(",") && /^\d+\.\d{1,2}$/.test(raw)) {
+      raw = raw.replace(".", ",");
+    }
+
     const hasComma = raw.includes(",");
-    const normalized = raw.replace(/-/g, "");
-    const parts = normalized.split(",");
+    const parts = raw.split(",");
     let whole = (parts[0] || "0").replace(/\./g, "");
     whole = whole.replace(/^0+(?=\d)/, "") || "0";
 
@@ -51,7 +63,7 @@
     if (!hasComma) return finalize ? `${grouped},00` : grouped;
 
     const decimals = parts.slice(1).join("").replace(/\D/g, "").slice(0, 2);
-    if (!finalize && normalized.endsWith(",")) return `${grouped},`;
+    if (!finalize && raw.endsWith(",")) return `${grouped},`;
 
     return `${grouped},${finalize ? decimals.padEnd(2, "0") : decimals}`;
   };

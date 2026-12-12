@@ -325,26 +325,24 @@
       display: flex;
       align-items: center;
       width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #a4b9af;
+      border: 0;
+      border-radius: 13px;
+      padding: 15px 16px;
       gap: 11px;
       margin: 4px 0;
-      padding: 13px 14px;
-      border: 1px solid #263f32;
-      border-radius: 14px;
-      background: #102019;
-      color: #a4b9af;
-      cursor: pointer;
       font-size: 12px;
       font-weight: 700;
-      text-align: left;
-      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+      cursor: pointer;
+      transition: .2s;
     }
 
     .account-nav button.active,
     .account-nav button:hover {
-      border-color: #567c60;
       background: #c8ff0012;
       color: var(--lime);
-      transform: translateX(2px);
     }
 
     .account-panel {
@@ -994,9 +992,7 @@
     }
 
     .account-nav button#logout {
-      border-color: #4b2f2c;
-      background: #1b1211;
-      color: #d7aaa3;
+      color: #d7aaa3
     }
 
     .account-nav button#logout i {
@@ -1004,10 +1000,8 @@
     }
 
     .account-nav button#logout:hover {
-      border-color: #9b5a51;
       background: #ff575711;
-      color: #ffb0a8;
-      transform: translateX(2px);
+      color: #ffb0a8
     }
 
     .account-back {
