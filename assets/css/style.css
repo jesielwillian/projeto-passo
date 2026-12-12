@@ -6423,69 +6423,14 @@ a:focus-visible {
   }
 }
 
-
-.product-rating-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.product-rating-stars .rating-star {
-  display: inline-flex;
-  width: 11px;
-  height: 11px;
-}
-
-.product-rating-stars .rating-star svg {
-  width: 100%;
-  height: 100%;
-  fill: transparent;
-  stroke: #a5ad9e;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: fill .24s ease, stroke .24s ease, transform .24s ease;
-}
-
-.product-rating-stars .rating-star.is-filled svg {
-  fill: #e5b93f;
-  stroke: #e5b93f;
-}
-
-.product-rating-stars .rating-star.is-hovered svg {
-  stroke: #f0cb70;
-  transform: translateY(-1px);
-}
-
-.product-rating-stars .rating-star.is-filled.is-hovered svg {
-  fill: #e5b93f;
-  stroke: #f0cb70;
-}
-
-.rating-count {
-  margin-left: 4px;
-  font-size: 11px;
+.rating-label {
+  font-size: 10px;
   color: #a5ad9e;
+  margin-left: 5px;
   white-space: nowrap;
+  transition: color .2s ease
 }
 
-/* Estrelas do modal */
-#viewerRatingStars .rating-star {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#viewerRatingStars .rating-star svg {
-  width: 100%;
-  height: 100%;
-  fill: transparent;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  transition: fill .2s ease, transform .2s ease;
-}
-
-#viewerRatingStars .rating-star.active svg {
-  fill: currentColor;
+.rating-trigger:hover .rating-label {
+  color: #e5b93f
 }
