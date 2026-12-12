@@ -47,18 +47,18 @@
       .replace(/-/g, "");
 
   const formatPriceInput = (value, finalize = false) => {
-    // Máscara monetária: todos os dígitos digitados formam centavos.
-    // Ex.: 1 -> 0,01 | 100 -> 1,00 | 1000 -> 10,00.
-    const digits = String(value ?? "").replace(/\\D/g, "");
+    // Máscara de caixa: todos os dígitos digitados formam centavos.
+    // Remove pontuação antiga antes de formatar, permitindo apagar livremente.
+    let digits = sanitizePriceInput(value).replace(/\D/g, "");
     if (!digits) return finalize ? "0,00" : "";
 
-    const centsValue = digits.replace(/^0+(?=\\d)/, "").padStart(3, "0");
-    const whole = centsValue.slice(0, -2);
-    const cents = centsValue.slice(-2);
-    const grouped = whole.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".");
-
+    digits = digits.replace(/^0+(?=\d)/, "").padStart(3, "0");
+    const whole = digits.slice(0, -2).replace(/^0+(?=\d)/, "") || "0";
+    const cents = digits.slice(-2);
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     return `${grouped},${cents}`;
   };
+
   const date = (value) =>
     value
       ? new Intl.DateTimeFormat("pt-BR", {
@@ -1232,8 +1232,8 @@
     } catch (_) {}
   });
   priceInput?.addEventListener("input", () => {
-    // Máscara também durante a digitação: organiza milhares e preserva
-    // as casas decimais digitadas, sem acrescentar zeros automaticamente.
+    // Recria a máscara a partir dos dígitos puros. Assim vírgulas e pontos
+    // nunca ficam presos no campo e podem ser apagados sem travar a edição.
     const current = priceInput.value;
     const formatted = formatPriceInput(current, false);
     if (current !== formatted) {

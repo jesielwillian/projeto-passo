@@ -277,31 +277,17 @@
     }
 
     .text-action {
-      display: inline-flex;
-      align-items: center;
-      width: max-content;
       border: 0;
-      border-radius: 0;
       background: transparent;
       color: var(--lime);
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.4;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 2px 0;
-      box-shadow: none;
-      transition: color .2s ease, transform .2s ease
+      padding: 7px 0
     }
 
     .text-action:hover {
-      color: #e2ff7c;
-      text-decoration: none;
-      transform: translateX(2px)
-    }
-
-    .text-action:focus-visible {
-      outline: 2px solid var(--lime);
-      outline-offset: 4px
+      text-decoration: underline
     }
 
     .notice {
@@ -1491,6 +1477,36 @@
   </main>
   <script src="assets/js/customer-account.js"></script>
   <script defer="" src="assets/js/input-masks.js"></script>
+<style>
+/* Links de autenticação no mesmo padrão textual do login administrativo. */
+.login-form-wrap .auth-links .text-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--lime);
+  font: 700 11px var(--display);
+  text-decoration: none;
+  transform: none;
+  transition: color .2s ease;
+}
+.login-form-wrap .auth-links .text-action:hover {
+  border: 0;
+  background: transparent;
+  color: #e2ff7c;
+  text-decoration: none;
+  transform: none;
+}
+.login-form-wrap .auth-links .text-action:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+</style>
+
 </body>
 
 </html>
