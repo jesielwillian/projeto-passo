@@ -254,6 +254,7 @@ a {
 
 .btn-dark:hover {
   background: #d8ff52;
+  box-shadow: 0 10px 22px rgba(200, 255, 0, .12);
 }
 
 .btn-light {
@@ -360,6 +361,7 @@ a {
   display: grid;
   gap: 12px;
   margin-top: auto;
+  padding-top: 30px;
 }
 
 .user-chip {
@@ -1644,11 +1646,13 @@ html {
 
 .password-toggle:hover,
 .password-toggle[aria-pressed="true"] {
+  background: rgba(200, 255, 0, .12);
   color: var(--admin-lime);
   transform: translateY(-50%) scale(1.08);
 }
 
 .password-toggle:focus-visible {
+  background: rgba(200, 255, 0, .12);
   color: var(--admin-lime);
   outline: 2px solid var(--admin-lime);
   outline-offset: 3px;
@@ -2680,6 +2684,7 @@ td .admin-custom-select>.custom-select-trigger {
 
 .driver-password-toggle:hover,
 .driver-password-toggle:focus-visible {
+  background: rgba(200, 255, 0, .12);
   color: var(--admin-lime);
   outline: none;
   transform: scale(1.08);
@@ -3479,11 +3484,11 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .login-back-store {
-  color: var(--admin-blue);
+  color: #8fb99f;
 }
 
 .login-back-store:hover {
-  color: #b5d7ff;
+  color: #b9d8c4;
   transform: translateX(-2px);
 }
 

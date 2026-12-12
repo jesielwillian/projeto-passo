@@ -1216,6 +1216,22 @@
     input.dispatchEvent(new Event("change", { bubbles: true }));
   });
   const priceInput = $("pPrice");
+  priceInput?.addEventListener("keydown", (event) => {
+    if (event.key !== " ") return;
+    event.preventDefault();
+
+    const current = priceInput.value.trim();
+    if (!current) {
+      priceInput.value = "0,05";
+      return;
+    }
+
+    const formatted = formatPriceInput(current, true);
+    priceInput.value = formatted;
+    try {
+      priceInput.setSelectionRange(formatted.length, formatted.length);
+    } catch (_) {}
+  });
   priceInput?.addEventListener("input", () => {
     const formatted = formatPriceInput(priceInput.value, false);
     priceInput.value = formatted;
