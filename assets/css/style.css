@@ -6423,9 +6423,22 @@ a:focus-visible {
   }
 }
 
+.product-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.product-rating-stars .rating-star {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+}
+
 .product-rating-stars .rating-star svg {
-  width: 9px;
-  height: 9px;
+  width: 12px;
+  height: 12px;
   fill: transparent !important;
   stroke: #a5ad9e !important;
   stroke-width: 1.2;
