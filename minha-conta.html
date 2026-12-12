@@ -1230,10 +1230,11 @@
             </i>
           </button>
           <div class="auth-links">
-            <button class="text-action" id="forgotPassword" type="button">
+            <button class="text-action forgot-action" id="forgotPassword" type="button">
               Esqueceu a senha?
             </button>
-            <button class="text-action" data-auth-mode="signup" type="button">
+
+            <button class="text-action signup-action" data-auth-mode="signup" type="button">
               Criar conta
             </button>
           </div>
@@ -1477,35 +1478,50 @@
   </main>
   <script src="assets/js/customer-account.js"></script>
   <script defer="" src="assets/js/input-masks.js"></script>
-<style>
-/* Links de autenticação no mesmo padrão textual do login administrativo. */
-.login-form-wrap .auth-links .text-action {
-  display: inline-flex;
-  align-items: center;
-  min-height: 0;
-  padding: 2px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font: 700 11px var(--display);
-  text-decoration: none;
-  transform: none;
-  transition: color .2s ease;
-}
-.login-form-wrap .auth-links .text-action:hover {
-  border: 0;
-  background: transparent;
-  color: #e2ff7c;
-  text-decoration: none;
-  transform: none;
-}
-.login-form-wrap .auth-links .text-action:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 4px;
-}
-</style>
+  <style>
+    /* Links de autenticação no mesmo padrão textual do login administrativo. */
+    .login-form-wrap .auth-links .text-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 0;
+      padding: 2px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      font: 700 11px var(--display);
+      text-decoration: none;
+      transform: none;
+      transition: color .2s ease, transform .2s ease;
+      cursor: pointer;
+    }
+
+    /* Esqueceu a senha */
+    .login-form-wrap .auth-links .forgot-action {
+      color: #b6ff00;
+    }
+
+    /* Criar conta */
+    .login-form-wrap .auth-links .signup-action {
+      color: #8fb99f;
+    }
+
+    /* Hover igual para os dois */
+    .login-form-wrap .auth-links .forgot-action:hover,
+    .login-form-wrap .auth-links .signup-action:hover {
+      border: 0;
+      background: transparent;
+      color: #b9d8c4;
+      text-decoration: none;
+      transform: translateX(-2px);
+    }
+
+    /* Foco acessível */
+    .login-form-wrap .auth-links .text-action:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 4px;
+    }
+  </style>
 
 </body>
 
