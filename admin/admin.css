@@ -405,7 +405,7 @@ a {
 }
 
 .logout,
-.back-store {
+.back-store:not(.login-back-store) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -420,7 +420,7 @@ a {
 }
 
 .logout:hover,
-.back-store:hover {
+.back-store:not(.login-back-store):hover {
   color: var(--admin-lime);
 }
 
@@ -969,9 +969,31 @@ dialog::backdrop {
   letter-spacing: -.8px;
 }
 
-.product-form .icon-button {
-  border: 0;
-  background: #1a2b20;
+.product-form .product-dialog-close {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .38);
+  color: #fff;
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.product-form .product-dialog-close i {
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.product-form .product-dialog-close:hover,
+.product-form .product-dialog-close:focus-visible {
+  border-color: #baff00;
+  background: rgba(186, 255, 0, .16);
+  color: #baff00;
+  outline: none;
+}
+
+.product-form .product-dialog-close:hover i,
+.product-form .product-dialog-close:focus-visible i {
+  transform: rotate(360deg);
 }
 
 .form-row {
@@ -1610,26 +1632,26 @@ html {
   padding: 0;
   place-items: center;
   transform: translateY(-50%);
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 9px;
   background: transparent;
   color: #8fa99a;
   font-size: 14px;
   cursor: pointer;
   touch-action: none;
-  transition: color .18s ease, background .18s ease, border-color .18s ease;
+  transition: color .18s ease, transform .18s ease;
 }
 
 .password-toggle:hover,
 .password-toggle[aria-pressed="true"] {
-  border-color: rgba(200, 255, 0, .2);
-  background: rgba(200, 255, 0, .08);
   color: var(--admin-lime);
+  transform: translateY(-50%) scale(1.08);
 }
 
 .password-toggle:focus-visible {
+  color: var(--admin-lime);
   outline: 2px solid var(--admin-lime);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Catálogo em cards */
@@ -2598,17 +2620,10 @@ td .admin-custom-select>.custom-select-trigger {
   min-height: 42px;
 }
 
-.login-fields #forgotPassword {
-  align-self: center;
-  margin: 0;
-  padding: 8px 12px;
-  line-height: 1.4;
-}
-
-.login-fields .login-back-store {
-  align-self: center;
-  margin: 0;
-  padding: 4px 8px;
+.login-links {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .login-fields .form-error {
@@ -2649,24 +2664,25 @@ td .admin-custom-select>.custom-select-trigger {
 
 .driver-password-toggle {
   position: absolute;
-  right: 5px;
   top: 5px;
+  right: 5px;
+  display: grid;
   width: 32px;
   height: 32px;
-  display: grid;
   place-items: center;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--admin-muted);
   cursor: pointer;
+  transition: color .18s ease, transform .18s ease;
 }
 
 .driver-password-toggle:hover,
 .driver-password-toggle:focus-visible {
-  background: #c8ff0015;
   color: var(--admin-lime);
   outline: none;
+  transform: scale(1.08);
 }
 
 .driver-form-message {
@@ -3426,46 +3442,54 @@ td .admin-custom-select>.custom-select-trigger {
   }
 }
 
-/* Refinamento visual dos controles administrativos */
-.login-fields #forgotPassword {
+/* Refinamento visual dos links do login */
+
+.login-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.login-fields #forgotPassword,
+.login-back-store {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 9px 14px;
-  border: 1px solid #365343;
-  border-radius: 12px;
-  background: #102019;
-  color: #c8d8ce;
-  font-weight: 700;
-  transition: .2s
+  gap: 7px;
+  width: max-content;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.login-fields #forgotPassword {
+  color: var(--admin-lime);
 }
 
 .login-fields #forgotPassword:hover {
-  border-color: var(--admin-lime);
-  background: #c8ff0012;
-  color: var(--admin-lime)
+  color: #e2ff7c;
+  transform: translateX(2px);
 }
 
 .login-back-store {
-  width: max-content;
-  margin: 4px auto 0;
-  padding: 10px 14px;
-  border: 1px solid #365343;
-  border-radius: 12px;
-  background: #102019;
-  color: #c8d8ce
+  color: var(--admin-blue);
 }
 
 .login-back-store:hover {
-  border-color: var(--admin-lime);
-  background: #c8ff0012;
-  color: var(--admin-lime)
+  color: #b5d7ff;
+  transform: translateX(-2px);
 }
 
+
 .logout,
-.back-store {
+.back-store:not(.login-back-store) {
   min-height: 42px;
   border: 1px solid #365343;
   border-radius: 12px;
@@ -3475,7 +3499,7 @@ td .admin-custom-select>.custom-select-trigger {
 }
 
 .logout:hover,
-.back-store:hover {
+.back-store:not(.login-back-store):hover {
   border-color: var(--admin-lime);
   background: #c8ff0012;
   color: var(--admin-lime);

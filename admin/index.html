@@ -69,14 +69,16 @@
           <i class="fa-solid fa-arrow-right">
           </i>
         </button>
-        <button class="text-button" id="forgotPassword" type="button">
-          Esqueceu sua senha?
-        </button>
-        <a class="back-store login-back-store" href="/home">
-          <i class="fa-solid fa-arrow-left">
-          </i>
-          Voltar &agrave; loja
-        </a>
+        <div class="login-links">
+          <button class="text-button" id="forgotPassword" type="button">
+            Esqueceu sua senha?
+          </button>
+          <a class="back-store login-back-store" href="/home">
+            <i class="fa-solid fa-arrow-left">
+            </i>
+            Voltar &agrave; loja
+          </a>
+        </div>
         <p class="form-error" id="loginError" role="alert">
         </p>
         <small>
@@ -715,7 +717,7 @@
             Novo produto
           </h2>
         </div>
-        <button aria-label="Fechar" class="icon-button" value="cancel">
+        <button aria-label="Fechar" class="icon-button product-dialog-close" value="cancel" type="submit">
           <i class="fa-solid fa-xmark">
           </i>
         </button>

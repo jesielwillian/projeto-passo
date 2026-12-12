@@ -6,35 +6,54 @@
       style: "currency",
       currency: "BRL",
     }).format(Number(value || 0));
-  // O campo aceita reais (100 -> 100,00) e centavos explícitos (100,50).
+  // O preço é sempre salvo em centavos, com mínimo de R$ 0,05.
+  // A máscara aceita 100, 100,00, 1.000,00 e 1000 sem transformar
+  // R$ 100,00 em R$ 10.000,00 durante a digitação.
   const parsePriceCents = (value) => {
     let raw = String(value ?? "")
       .trim()
       .replace(/R\$\s?/gi, "")
       .replace(/\s/g, "");
+
     if (!raw) return 0;
+
     if (raw.includes(",")) {
       raw = raw.replace(/\./g, "").replace(",", ".");
       const amount = Number(raw);
       return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
     }
-    if (raw.includes(".")) {
+
+    if (/^\d+\.\d{1,2}$/.test(raw)) {
       const amount = Number(raw);
       return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
     }
-    const amount = Number(raw.replace(/\D/g, ""));
+
+    const digits = raw.replace(/\D/g, "");
+    if (!digits) return NaN;
+
+    const amount = Number(digits);
     return Number.isFinite(amount) ? Math.round(amount * 100) : NaN;
   };
+
   const formatPriceInput = (value, finalize = false) => {
-    let raw = String(value ?? "").replace(/[^0-9,]/g, "");
+    let raw = String(value ?? "")
+      .replace(/R\$\s?/gi, "")
+      .replace(/\s/g, "")
+      .replace(/[^0-9,.-]/g, "");
+
     const hasComma = raw.includes(",");
-    const parts = raw.split(",");
-    const whole = (parts[0] || "0").replace(/^0+(?=\d)/, "");
+    const normalized = raw.replace(/-/g, "");
+    const parts = normalized.split(",");
+    let whole = (parts[0] || "0").replace(/\./g, "");
+    whole = whole.replace(/^0+(?=\d)/, "") || "0";
+
     const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    if (!hasComma) return finalize ? `${grouped || "0"},00` : grouped || "0";
-    const decimals = (parts.slice(1).join("") || "").slice(0, 2);
-    if (!finalize && raw.endsWith(",")) return `${grouped || "0"},`;
-    return `${grouped || "0"},${finalize ? decimals.padEnd(2, "0") : decimals}`;
+    if (!hasComma) return finalize ? `${grouped},00` : grouped;
+
+    const decimals = parts.slice(1).join("").replace(/\D/g, "").slice(0, 2);
+    if (!finalize && normalized.endsWith(",")) return `${grouped},`;
+
+    return `${grouped},${finalize ? decimals.padEnd(2, "0") : decimals}`;
   };
   const date = (value) =>
     value
@@ -1198,7 +1217,6 @@
   });
   const priceInput = $("pPrice");
   priceInput?.addEventListener("input", () => {
-    const start = priceInput.selectionStart;
     const formatted = formatPriceInput(priceInput.value, false);
     priceInput.value = formatted;
     try {

@@ -4218,22 +4218,23 @@ a:focus-visible {
 
 .view-product-btn {
   align-items: center;
-  background: rgba(8, 18, 14, .82);
-  border: 1px solid rgba(255, 255, 255, .12);
+  background: transparent;
+  border: 0;
   border-radius: 50%;
-  color: #fff;
+  color: #a6b8ac;
   cursor: pointer;
   display: grid;
   height: 34px;
   place-items: center;
-  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  transition: color .2s ease, transform .2s ease;
   width: 34px;
 }
 
-.view-product-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  background: #111c17;
-  border-color: rgba(186, 255, 0, .35);
+.view-product-btn:hover,
+.view-product-btn:focus-visible {
+  color: #baff00;
+  outline: none;
+  transform: translateY(-2px) scale(1.08);
 }
 
 .product-viewer {

@@ -210,12 +210,23 @@
       position: absolute;
       right: 7px;
       bottom: 7px;
+      display: grid;
       width: 36px;
       height: 36px;
+      place-items: center;
       border: 0;
       border-radius: 9px;
       background: transparent;
-      color: #a6b8ac
+      color: #a6b8ac;
+      cursor: pointer;
+      transition: color .18s ease, transform .18s ease;
+    }
+
+    .eye:hover,
+    .eye:focus-visible {
+      color: var(--lime);
+      outline: none;
+      transform: scale(1.08);
     }
 
     .primary {
@@ -581,28 +592,23 @@
     }
 
     #forgotButton {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      align-self: center;
-      border: 1px solid #365343;
-      border-radius: 12px;
-      background: #102019;
-      color: #c8d8ce;
+      display: block;
+      width: max-content;
+      margin: 8px 0 0 auto;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: var(--red);
+      font-size: 11px;
       font-weight: 800;
-      transition: .2s;
-
-      margin-top: 8px;
-      padding: 9px 12px;
       line-height: 1.4;
-      text-align: center;
+      text-align: right;
+      transition: color .2s ease, transform .2s ease;
     }
 
     #forgotButton:hover {
-      border-color: var(--lime);
-      background: #c8ff0012;
-      color: var(--lime)
+      color: #ffaaa3;
+      transform: translateX(-2px);
     }
 
     .welcome-actions .secondary {
@@ -633,17 +639,6 @@
       color: #ffb0a8
     }
 
-    .eye {
-      border: 1px solid transparent;
-      transition: border-color .2s, color .2s
-    }
-
-    .eye:hover,
-    .eye:focus-visible {
-      border-color: #315044;
-      color: var(--lime);
-      outline: none
-    }
 
     .error {
       margin: 10px 0 0;

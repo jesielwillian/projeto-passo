@@ -210,25 +210,25 @@
 
     .password-toggle {
       position: absolute;
-      right: 9px;
       top: 6px;
+      right: 9px;
       display: grid;
-      place-items: center;
       width: 38px;
       height: 38px;
-      border: 1px solid transparent;
+      place-items: center;
+      border: 0;
       border-radius: 11px;
-      background: #102019;
-      color: #c8d8ce;
+      background: transparent;
+      color: #a6b8ac;
       cursor: pointer;
-      transition: border-color .2s, color .2s, background .2s
+      transition: color .18s ease, transform .18s ease;
     }
 
     .password-toggle:hover,
     .password-toggle:focus-visible {
-      border-color: #315044;
       color: var(--lime);
-      outline: none
+      outline: none;
+      transform: scale(1.08);
     }
 
     .action {
@@ -324,23 +324,26 @@
       display: flex;
       align-items: center;
       width: 100%;
-      text-align: left;
-      background: transparent;
-      color: #a4b9af;
-      border: 0;
-      border-radius: 13px;
-      padding: 15px 16px;
+      gap: 11px;
       margin: 4px 0;
+      padding: 13px 14px;
+      border: 1px solid #263f32;
+      border-radius: 14px;
+      background: #102019;
+      color: #a4b9af;
+      cursor: pointer;
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
-      transition: .2s
+      text-align: left;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
     }
 
     .account-nav button.active,
     .account-nav button:hover {
+      border-color: #567c60;
       background: #c8ff0012;
-      color: var(--lime)
+      color: var(--lime);
+      transform: translateX(2px);
     }
 
     .account-panel {
@@ -734,21 +737,6 @@
       transform: translateY(-2px);
     }
 
-    .password-toggle {
-      position: absolute;
-      right: 9px;
-      top: 6px;
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: #102019;
-      border: 1px solid transparent;
-      color: #c8d8ce;
-      cursor: pointer;
-      transition: border-color .2s, color .2s;
-    }
 
     .auth-switch button {
       border-radius: 999px;
@@ -992,10 +980,6 @@
       }
     }
 
-    .account-nav button {
-      gap: 11px;
-      transition: .2s
-    }
 
     .account-nav button i {
       width: 18px;
@@ -1009,7 +993,9 @@
     }
 
     .account-nav button#logout {
-      color: #d7aaa3
+      border-color: #4b2f2c;
+      background: #1b1211;
+      color: #d7aaa3;
     }
 
     .account-nav button#logout i {
@@ -1017,8 +1003,10 @@
     }
 
     .account-nav button#logout:hover {
+      border-color: #9b5a51;
       background: #ff575711;
-      color: #ffb0a8
+      color: #ffb0a8;
+      transform: translateX(2px);
     }
 
     .account-back {
