@@ -6431,14 +6431,14 @@ a:focus-visible {
 
 .product-rating-stars .rating-star {
   display: inline-flex;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   flex: 0 0 16px;
 }
 
 .product-rating-stars .rating-star svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   fill: transparent !important;
   stroke: #a5ad9e !important;
   stroke-width: 1.2;
@@ -6470,6 +6470,7 @@ a:focus-visible {
   width: 16px;
   height: 16px;
   color: #a5ad9e;
+  cursor: pointer;
 }
 
 #viewerRatingStars .rating-star svg {
@@ -6483,11 +6484,12 @@ a:focus-visible {
   transition: fill .2s ease, stroke .2s ease, transform .2s ease;
 }
 
-#viewerRatingStars .rating-star.active {
-  color: #e5b93f;
-}
-
-#viewerRatingStars .rating-star.active svg {
+#viewerRatingStars .rating-star.active svg,
+#viewerRatingStars .rating-star:hover svg {
   fill: #e5b93f !important;
   stroke: #e5b93f !important;
+}
+
+#viewerRatingStars .rating-star:hover svg {
+  transform: translateY(-2px) scale(1.1);
 }
