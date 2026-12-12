@@ -1241,6 +1241,13 @@
       priceInput.setSelectionRange(priceInput.value.length, priceInput.value.length);
     } catch (_) {}
   });
+  priceInput?.addEventListener("focus", () => {
+    // Facilita substituir o valor inicial (0,05) ao informar um preço inteiro.
+    // Assim, digitar 10 resulta em 10,00 ao sair do campo.
+    requestAnimationFrame(() => {
+      if (document.activeElement === priceInput) priceInput.select();
+    });
+  });
   priceInput?.addEventListener("input", () => {
     // Máscara também durante a digitação: organiza milhares e preserva
     // as casas decimais digitadas, sem acrescentar zeros automaticamente.
