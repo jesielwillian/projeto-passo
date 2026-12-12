@@ -6431,14 +6431,14 @@ a:focus-visible {
 
 .product-rating-stars .rating-star {
   display: inline-flex;
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 .product-rating-stars .rating-star svg {
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
   fill: transparent !important;
   stroke: #a5ad9e !important;
   stroke-width: 1.2;
