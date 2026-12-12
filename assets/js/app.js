@@ -1,261 +1,252 @@
-/**
- * PASSO — app.js
- *
- * Interações da vitrine, catálogo, favoritos, busca e carrinho.
- */
 (() => {
   "use strict";
-  // Catálogo estático usado para montar os cards e validar o carrinho.
   const products = [
-    {
-      id: 1,
-      name: "Breeze Knit",
-      category: "dia-a-dia",
-      label: "Leve",
-      price: 229.9,
-      oldPrice: null,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/breeze-knit/tenis-01.webp",
-      desc: "Respirabilidade o dia todo",
-      bg: "#111",
-      colors: [
-        {
-          name: "Vermelho",
-          hex: "#e51f2a",
-          image: "assets/images/produtos/breeze-knit/tenis-01.webp",
-        },
-        {
-          name: "Amarelo",
-          hex: "#f4d51d",
-          image: "assets/images/produtos/breeze-knit/tenis-02.webp",
-        },
-        {
-          name: "Cinza",
-          hex: "#8d9197",
-          image: "assets/images/produtos/breeze-knit/tenis-03.webp",
-        },
-      ],
-    },
-    {
-      id: 2,
-      name: "Cloud Walk",
-      category: "caminhada",
-      label: "Conforto extra",
-      price: 319.9,
-      oldPrice: null,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/cloud-walk/tenis-04.webp",
-      desc: "Amortecimento macio",
-      bg: "#111",
-      colors: [
-        {
-          name: "Preto",
-          hex: "#171918",
-          image: "assets/images/produtos/cloud-walk/tenis-04.webp",
-        },
-        {
-          name: "Azul",
-          hex: "#1752aa",
-          image: "assets/images/produtos/cloud-walk/tenis-05.webp",
-        },
-        {
-          name: "Branco",
-          hex: "#f4f4f1",
-          image: "assets/images/produtos/cloud-walk/tenis-06.webp",
-        },
-      ],
-    },
-    {
-      id: 3,
-      name: "Daily Ease",
-      category: "dia-a-dia",
-      label: "Favorito",
-      price: 269.9,
-      oldPrice: 299.9,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/daily-ease/tenis-08.webp",
-      desc: "Seu companheiro diário",
-      bg: "#111",
-      colors: [
-        {
-          name: "Rosa",
-          hex: "#ef3d9c",
-          image: "assets/images/produtos/daily-ease/tenis-07.webp",
-        },
-        {
-          name: "Branco",
-          hex: "#f7f7f4",
-          image: "assets/images/produtos/daily-ease/tenis-08.webp",
-        },
-        {
-          name: "Amarelo",
-          hex: "#f2cf19",
-          image: "assets/images/produtos/daily-ease/tenis-09.webp",
-        },
-      ],
-    },
-    {
-      id: 4,
-      name: "Move Air",
-      category: "caminhada",
-      label: "Mais vendido",
-      price: 279.9,
-      oldPrice: 329.9,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/move-air/tenis-10.webp",
-      desc: "Leveza para ir além",
-      bg: "#111",
-      colors: [
-        {
-          name: "Laranja",
-          hex: "#f47716",
-          image: "assets/images/produtos/move-air/tenis-10.webp",
-        },
-        {
-          name: "Azul",
-          hex: "#1256c5",
-          image: "assets/images/produtos/move-air/tenis-11.webp",
-        },
-        {
-          name: "Vermelho",
-          hex: "#e31d2b",
-          image: "assets/images/produtos/move-air/tenis-12.webp",
-        },
-      ],
-    },
-    {
-      id: 5,
-      name: "Pace Pro",
-      category: "performance",
-      label: "Performance",
-      price: 389.9,
-      oldPrice: null,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/pace-pro/tenis-13.webp",
-      desc: "Energia para cada meta",
-      bg: "#111",
-      colors: [
-        {
-          name: "Roxo",
-          hex: "#6f19d8",
-          image: "assets/images/produtos/pace-pro/tenis-13.webp",
-        },
-        {
-          name: "Caramelo",
-          hex: "#b9855e",
-          image: "assets/images/produtos/pace-pro/tenis-14.webp",
-        },
-        {
-          name: "Lima",
-          hex: "#8ee900",
-          image: "assets/images/produtos/pace-pro/tenis-15.webp",
-        },
-      ],
-    },
-    {
-      id: 6,
-      name: "Terra Move",
-      category: "performance",
-      label: "Edição especial",
-      price: 339.9,
-      oldPrice: null,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/terra-move/tenis-16.webp",
-      desc: "Feito para novos caminhos",
-      bg: "#111",
-      colors: [
-        {
-          name: "Branco",
-          hex: "#f4f4f2",
-          image: "assets/images/produtos/terra-move/tenis-16.webp",
-        },
-        {
-          name: "Preto",
-          hex: "#151716",
-          image: "assets/images/produtos/terra-move/tenis-17.webp",
-        },
-        {
-          name: "Vermelho",
-          hex: "#df1e2b",
-          image: "assets/images/produtos/terra-move/tenis-18.webp",
-        },
-      ],
-    },
-    {
-      id: 7,
-      name: "Trail Flex",
-      category: "performance",
-      label: "Versátil",
-      price: 359.9,
-      oldPrice: 399.9,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/trail-flex/tenis-19.webp",
-      desc: "Aderência e estabilidade",
-      bg: "#111",
-      colors: [
-        {
-          name: "Lima",
-          hex: "#9cf000",
-          image: "assets/images/produtos/trail-flex/tenis-19.webp",
-        },
-        {
-          name: "Azul",
-          hex: "#078cf2",
-          image: "assets/images/produtos/trail-flex/tenis-20.webp",
-        },
-        {
-          name: "Rosa",
-          hex: "#f00c8c",
-          image: "assets/images/produtos/trail-flex/tenis-21.webp",
-        },
-      ],
-    },
-    {
-      id: 8,
-      name: "Urban Flow",
-      category: "dia-a-dia",
-      label: "Novo",
-      price: 249.9,
-      oldPrice: null,
-      rating: "0",
-      reviews: 0,
-      image: "assets/images/produtos/urban-flow/tenis-22.webp",
-      desc: "Do parque à cidade",
-      bg: "#111",
-      colors: [
-        {
-          name: "Amarelo",
-          hex: "#f0cc12",
-          image: "assets/images/produtos/urban-flow/tenis-22.webp",
-        },
-        {
-          name: "Roxo",
-          hex: "#6b20d9",
-          image: "assets/images/produtos/urban-flow/tenis-23.webp",
-        },
-        {
-          name: "Verde",
-          hex: "#59f000",
-          image: "assets/images/produtos/urban-flow/tenis-24.webp",
-        },
-      ],
-    },
-  ];
-  const sizes = [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44];
-  // Utilitários de consulta ao DOM e formatação monetária.
-  const money = (n) =>
-    n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => [...document.querySelectorAll(s)];
-  // Persistência local: carrinho, favoritos e avaliações.
-  // A versão 2 limpa qualquer carrinho de demonstração deixado por versões anteriores.
+      {
+        id: 1,
+        name: "Breeze Knit",
+        category: "dia-a-dia",
+        label: "Leve",
+        price: 229.9,
+        oldPrice: null,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/breeze-knit/tenis-01.webp",
+        desc: "Respirabilidade o dia todo",
+        bg: "#111",
+        colors: [
+          {
+            name: "Vermelho",
+            hex: "#e51f2a",
+            image: "assets/images/produtos/breeze-knit/tenis-01.webp",
+          },
+          {
+            name: "Amarelo",
+            hex: "#f4d51d",
+            image: "assets/images/produtos/breeze-knit/tenis-02.webp",
+          },
+          {
+            name: "Cinza",
+            hex: "#8d9197",
+            image: "assets/images/produtos/breeze-knit/tenis-03.webp",
+          },
+        ],
+      },
+      {
+        id: 2,
+        name: "Cloud Walk",
+        category: "caminhada",
+        label: "Conforto extra",
+        price: 319.9,
+        oldPrice: null,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/cloud-walk/tenis-04.webp",
+        desc: "Amortecimento macio",
+        bg: "#111",
+        colors: [
+          {
+            name: "Preto",
+            hex: "#171918",
+            image: "assets/images/produtos/cloud-walk/tenis-04.webp",
+          },
+          {
+            name: "Azul",
+            hex: "#1752aa",
+            image: "assets/images/produtos/cloud-walk/tenis-05.webp",
+          },
+          {
+            name: "Branco",
+            hex: "#f4f4f1",
+            image: "assets/images/produtos/cloud-walk/tenis-06.webp",
+          },
+        ],
+      },
+      {
+        id: 3,
+        name: "Daily Ease",
+        category: "dia-a-dia",
+        label: "Favorito",
+        price: 269.9,
+        oldPrice: 299.9,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/daily-ease/tenis-08.webp",
+        desc: "Seu companheiro diário",
+        bg: "#111",
+        colors: [
+          {
+            name: "Rosa",
+            hex: "#ef3d9c",
+            image: "assets/images/produtos/daily-ease/tenis-07.webp",
+          },
+          {
+            name: "Branco",
+            hex: "#f7f7f4",
+            image: "assets/images/produtos/daily-ease/tenis-08.webp",
+          },
+          {
+            name: "Amarelo",
+            hex: "#f2cf19",
+            image: "assets/images/produtos/daily-ease/tenis-09.webp",
+          },
+        ],
+      },
+      {
+        id: 4,
+        name: "Move Air",
+        category: "caminhada",
+        label: "Mais vendido",
+        price: 279.9,
+        oldPrice: 329.9,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/move-air/tenis-10.webp",
+        desc: "Leveza para ir além",
+        bg: "#111",
+        colors: [
+          {
+            name: "Laranja",
+            hex: "#f47716",
+            image: "assets/images/produtos/move-air/tenis-10.webp",
+          },
+          {
+            name: "Azul",
+            hex: "#1256c5",
+            image: "assets/images/produtos/move-air/tenis-11.webp",
+          },
+          {
+            name: "Vermelho",
+            hex: "#e31d2b",
+            image: "assets/images/produtos/move-air/tenis-12.webp",
+          },
+        ],
+      },
+      {
+        id: 5,
+        name: "Pace Pro",
+        category: "performance",
+        label: "Performance",
+        price: 389.9,
+        oldPrice: null,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/pace-pro/tenis-13.webp",
+        desc: "Energia para cada meta",
+        bg: "#111",
+        colors: [
+          {
+            name: "Roxo",
+            hex: "#6f19d8",
+            image: "assets/images/produtos/pace-pro/tenis-13.webp",
+          },
+          {
+            name: "Caramelo",
+            hex: "#b9855e",
+            image: "assets/images/produtos/pace-pro/tenis-14.webp",
+          },
+          {
+            name: "Lima",
+            hex: "#8ee900",
+            image: "assets/images/produtos/pace-pro/tenis-15.webp",
+          },
+        ],
+      },
+      {
+        id: 6,
+        name: "Terra Move",
+        category: "performance",
+        label: "Edição especial",
+        price: 339.9,
+        oldPrice: null,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/terra-move/tenis-16.webp",
+        desc: "Feito para novos caminhos",
+        bg: "#111",
+        colors: [
+          {
+            name: "Branco",
+            hex: "#f4f4f2",
+            image: "assets/images/produtos/terra-move/tenis-16.webp",
+          },
+          {
+            name: "Preto",
+            hex: "#151716",
+            image: "assets/images/produtos/terra-move/tenis-17.webp",
+          },
+          {
+            name: "Vermelho",
+            hex: "#df1e2b",
+            image: "assets/images/produtos/terra-move/tenis-18.webp",
+          },
+        ],
+      },
+      {
+        id: 7,
+        name: "Trail Flex",
+        category: "performance",
+        label: "Versátil",
+        price: 359.9,
+        oldPrice: 399.9,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/trail-flex/tenis-19.webp",
+        desc: "Aderência e estabilidade",
+        bg: "#111",
+        colors: [
+          {
+            name: "Lima",
+            hex: "#9cf000",
+            image: "assets/images/produtos/trail-flex/tenis-19.webp",
+          },
+          {
+            name: "Azul",
+            hex: "#078cf2",
+            image: "assets/images/produtos/trail-flex/tenis-20.webp",
+          },
+          {
+            name: "Rosa",
+            hex: "#f00c8c",
+            image: "assets/images/produtos/trail-flex/tenis-21.webp",
+          },
+        ],
+      },
+      {
+        id: 8,
+        name: "Urban Flow",
+        category: "dia-a-dia",
+        label: "Novo",
+        price: 249.9,
+        oldPrice: null,
+        rating: "0",
+        reviews: 0,
+        image: "assets/images/produtos/urban-flow/tenis-22.webp",
+        desc: "Do parque à cidade",
+        bg: "#111",
+        colors: [
+          {
+            name: "Amarelo",
+            hex: "#f0cc12",
+            image: "assets/images/produtos/urban-flow/tenis-22.webp",
+          },
+          {
+            name: "Roxo",
+            hex: "#6b20d9",
+            image: "assets/images/produtos/urban-flow/tenis-23.webp",
+          },
+          {
+            name: "Verde",
+            hex: "#59f000",
+            image: "assets/images/produtos/urban-flow/tenis-24.webp",
+          },
+        ],
+      },
+    ],
+    sizes = [34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+    money = (n) =>
+      n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+    $ = (s) => document.querySelector(s),
+    $$ = (s) => [...document.querySelectorAll(s)];
   if (localStorage.getItem("passo:cart-version") !== "2") {
     localStorage.removeItem("passo:cart");
     localStorage.setItem("passo:cart-version", "2");
@@ -266,25 +257,23 @@
       if (!Array.isArray(saved)) return [];
       return saved
         .map((item) => {
-          const product = products.find((p) => p.id === Number(item.id));
+          const p = products.find((x) => x.id === Number(item.id));
           if (
-            !product ||
+            !p ||
             !Number.isInteger(Number(item.qty)) ||
             Number(item.qty) <= 0
           )
             return null;
-          const colorIndex = Number.isInteger(Number(item.colorIndex))
-            ? Number(item.colorIndex)
-            : 0;
-          const selectedColor = product.colors[colorIndex] || product.colors[0];
-          const size = sizes.includes(Number(item.size))
-            ? Number(item.size)
-            : null;
+          const ci = Number.isInteger(Number(item.colorIndex))
+              ? Number(item.colorIndex)
+              : 0,
+            c = p.colors[ci] || p.colors[0],
+            size = sizes.includes(Number(item.size)) ? Number(item.size) : null;
           return {
-            ...product,
-            colorIndex: product.colors.indexOf(selectedColor),
-            selectedColor: selectedColor.name,
-            selectedImage: selectedColor.image,
+            ...p,
+            colorIndex: p.colors.indexOf(c),
+            selectedColor: c.name,
+            selectedImage: c.image,
             size,
             qty: Math.min(99, Number(item.qty)),
           };
@@ -294,84 +283,61 @@
       return [];
     }
   };
-  let cart = readCart();
-  let favorites = new Set(
-    (() => {
-      try {
-        const saved = JSON.parse(
-          localStorage.getItem("passo:favorites") || "[]",
-        );
-        return Array.isArray(saved)
-          ? saved.map(Number).filter((id) => products.some((p) => p.id === id))
-          : [];
-      } catch {
-        return [];
-      }
-    })(),
-  );
+  let cart = readCart(),
+    favorites = new Set(
+      (() => {
+        try {
+          const a = JSON.parse(localStorage.getItem("passo:favorites") || "[]");
+          return Array.isArray(a)
+            ? a.map(Number).filter((id) => products.some((p) => p.id === id))
+            : [];
+        } catch {
+          return [];
+        }
+      })(),
+    );
   if (localStorage.getItem("passo:ratings-version") !== "2") {
     localStorage.removeItem("passo:ratings");
     localStorage.setItem("passo:ratings-version", "2");
   }
   let userRatings = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("passo:ratings") || "{}");
-      return saved && typeof saved === "object" ? saved : {};
+      const a = JSON.parse(localStorage.getItem("passo:ratings") || "{}");
+      return a && typeof a === "object" ? a : {};
     } catch {
       return {};
     }
   })();
-  let favoritesOnly = false;
-  let activeFilter = "todos";
-  let showAllProducts = false;
-  let toastTimer;
+  let favoritesOnly = false,
+    activeFilter = "todos",
+    showAllProducts = false,
+    toastTimer;
   const categoryNames = {
     caminhada: "Caminhada",
     "dia-a-dia": "Dia a dia",
     performance: "Performance",
   };
-  function getProductRating(product) {
-    const personalRating = Number(userRatings[product.id] || 0);
-    const totalReviews =
-      Number(product.reviews || 0) + (personalRating ? 1 : 0);
-    const totalScore =
-      Number(product.rating) * Number(product.reviews || 0) + personalRating;
-    return {
-      average: totalReviews ? totalScore / totalReviews : 0,
-      count: totalReviews,
-    };
+  function getProductRating(p) {
+    const personal = Number(userRatings[p.id] || 0),
+      count = Number(p.reviews || 0) + (personal ? 1 : 0),
+      score = Number(p.rating) * Number(p.reviews || 0) + personal;
+    return { average: count ? score / count : 0, count };
   }
   function productCard(p) {
-    const rating = getProductRating(p);
-    return `<article class="product-card" data-id="${p.id}" style="--card-bg:${p.bg}">
-  <div class="product-image">
-    <img class="product-main-image" data-product-image src="${p.colors[0]?.image || p.image}" alt="${p.name} — ${p.colors[0]?.name || "cor padrão"}" loading="lazy">
-    <span class="product-tag">${p.label}</span>
-    <div class="product-image-actions">
-      <button class="favorite-btn ${favorites.has(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.has(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><i class="${favorites.has(p.id) ? "fa-solid" : "fa-regular"} fa-heart"></i></button>
-      <button class="view-product-btn" data-view-product="${p.id}" aria-label="Visualizar ${p.name}" title="Visualizar produto"><i class="fa-solid fa-eye"></i></button>
-    </div>
-    <button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button>
-  </div>
-  <div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${rating.count ? rating.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${[
-    1, 2, 3, 4, 5,
-  ]
-    .map(
-      (n) => `
-  <i class="rating-star ${n <= (rating.count ? Math.round(rating.average) : 0) ? "is-filled" : ""}">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/>
-    </svg>
-  </i>
-`,
-    )
-    .join("")}</div></div>
- </article>`;
+    const r = getProductRating(p),
+      filled = r.count ? Math.round(r.average) : 0,
+      stars = [1, 2, 3, 4, 5]
+        .map(
+          (n) =>
+            `<i class="rating-star ${n <= filled ? "is-filled" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></i>`,
+        )
+        .join("");
+    return `<article class="product-card" data-id="${p.id}" style="--card-bg:${p.bg}"><div class="product-image"><img class="product-main-image" data-product-image src="${p.colors[0]?.image || p.image}" alt="${p.name} — ${p.colors[0]?.name || "cor padrão"}" loading="lazy"><span class="product-tag">${p.label}</span><div class="product-image-actions"><button class="favorite-btn ${favorites.has(p.id) ? "active" : ""}" data-favorite="${p.id}" aria-label="${favorites.has(p.id) ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><i class="${favorites.has(p.id) ? "fa-solid" : "fa-regular"} fa-heart"></i></button><button class="view-product-btn" data-view-product="${p.id}" aria-label="Visualizar ${p.name}" title="Visualizar produto"><i class="fa-solid fa-eye"></i></button></div><button class="quick-add" data-add="${p.id}" ${p.stock === 0 ? "disabled" : ""}><i class="fa-solid fa-plus"></i> ${p.stock === 0 ? "SEM ESTOQUE" : "ADICIONAR À SACOLA"}</button></div><div class="product-info"><span class="product-category">${categoryNames[p.category]}</span><div class="product-name-row"><h3 class="product-name">${p.name}</h3><button type="button" class="rating rating-trigger" data-view-product="${p.id}" aria-label="Avaliar ${p.name}: ${r.count ? r.average.toFixed(1) : "sem avaliações"} de 5 estrelas"><span class="product-rating-stars" aria-hidden="true">${stars}</span><span class="rating-count">(${r.count})</span></button></div></div></article>`;
   }
   function updateFavorites() {
-    const count = favorites.size;
-    const badge = $("#favoritesCount");
-    const button = $("#favoritesJump");
+    const count = favorites.size,
+      badge = $("#favoritesCount"),
+      button = $("#favoritesJump");
     badge.textContent = count > 99 ? "99+" : String(count);
     badge.hidden = count === 0;
     button.classList.toggle("has-favorites", count > 0);
@@ -387,7 +353,7 @@
     } catch {}
   }
   let favoriteSyncClientPromise;
-  async function syncFavoriteWithAccount(productId, shouldSave) {
+  async function syncFavoriteWithAccount(id, save) {
     try {
       if (!favoriteSyncClientPromise)
         favoriteSyncClientPromise = (async () => {
@@ -412,21 +378,17 @@
       } = await client.auth.getSession();
       if (!session?.access_token) return;
       await fetch(
-        shouldSave
-          ? "/api/customer/favorites"
-          : `/api/customer/favorites/${productId}`,
+        save ? "/api/customer/favorites" : `/api/customer/favorites/${id}`,
         {
-          method: shouldSave ? "POST" : "DELETE",
+          method: save ? "POST" : "DELETE",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${session.access_token}`,
           },
-          ...(shouldSave ? { body: JSON.stringify({ productId }) } : {}),
+          ...(save ? { body: JSON.stringify({ productId: id }) } : {}),
         },
       );
-    } catch (_) {
-      /* Favoritos locais continuam funcionando se a sincronização estiver indisponível. */
-    }
+    } catch {}
   }
   async function hydrateAccountFavorites() {
     try {
@@ -450,8 +412,9 @@
         data: { session },
       } = await client.auth.getSession();
       if (!session?.access_token) return;
-      const headers = { Authorization: `Bearer ${session.access_token}` };
-      const response = await fetch("/api/customer/me", { headers });
+      const response = await fetch("/api/customer/me", {
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
       if (!response.ok) return;
       const data = await response.json();
       (data.favorites || [])
@@ -460,9 +423,7 @@
         .forEach((id) => favorites.add(id));
       updateFavorites();
       renderProducts();
-    } catch (_) {
-      /* A vitrine permanece disponível sem autenticação. */
-    }
+    } catch {}
   }
   function renderProducts() {
     let list = products.filter(
@@ -490,8 +451,8 @@
       notify("Este produto está temporariamente sem estoque");
       return;
     }
-    const selected = p.colors[Number(colorIndex)] || p.colors[0];
-    const normalizedSize = Number(size);
+    const selected = p.colors[Number(colorIndex)] || p.colors[0],
+      normalizedSize = Number(size);
     if (!sizes.includes(normalizedSize)) {
       openProductViewer(p.id, Number(colorIndex));
       notify("Escolha o tamanho do tênis antes de adicionar à sacola");
@@ -598,6 +559,7 @@
   function filterTo(filter) {
     activeFilter = filter;
     showAllProducts = true;
+    $(".filter-btn.active")?.classList.remove("active");
     $$(".filter-btn").forEach((b) =>
       b.classList.toggle("active", b.dataset.filter === filter),
     );
@@ -610,14 +572,14 @@
     } catch {}
   }
   function renderViewerRating(product) {
-    const saved = Number(userRatings[product.id] || 0);
-    const rating = getProductRating(product);
-    const stars = [1, 2, 3, 4, 5]
-      .map(
-        (n) =>
-          `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><i class="${n <= saved ? "fa-solid" : "fa-regular"} fa-star" aria-hidden="true"></i></button>`,
-      )
-      .join("");
+    const saved = Number(userRatings[product.id] || 0),
+      rating = getProductRating(product),
+      stars = [1, 2, 3, 4, 5]
+        .map(
+          (n) =>
+            `<button type="button" class="rating-star ${n <= saved ? "active" : ""}" data-rating-star="${n}" aria-label="${n} ${n === 1 ? "estrela" : "estrelas"}" aria-pressed="${n <= saved}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93L12 2.8Z"/></svg></button>`,
+        )
+        .join("");
     $("#viewerRatingStars").innerHTML = stars;
     $("#viewerRatingValue").textContent = rating.average.toFixed(1);
     $("#viewerRatingHint").textContent = saved
@@ -629,22 +591,22 @@
   }
   let viewerSelection = { id: null, colorIndex: 0, size: null };
   function openProductViewer(id, colorIndex = 0) {
-    const product = products.find((p) => p.id === Number(id));
-    if (!product) return;
-    const color = product.colors[colorIndex] || product.colors[0];
+    const p = products.find((x) => x.id === Number(id));
+    if (!p) return;
+    const color = p.colors[colorIndex] || p.colors[0];
     viewerSelection = {
-      id: product.id,
-      colorIndex: product.colors.indexOf(color),
+      id: p.id,
+      colorIndex: p.colors.indexOf(color),
       size: null,
     };
-    const viewerImage = $("#viewerImage");
-    viewerImage.src = color.image;
-    viewerImage.alt = `${product.name} — ${color.name}`;
-    $("#viewerName").textContent = product.name;
+    const img = $("#viewerImage");
+    img.src = color.image;
+    img.alt = `${p.name} — ${color.name}`;
+    $("#viewerName").textContent = p.name;
     $("#viewerColor").textContent = color.name;
-    $("#viewerPrice").textContent = money(product.price);
-    $("#viewerDescription").textContent = product.desc;
-    renderViewerRating(product);
+    $("#viewerPrice").textContent = money(p.price);
+    $("#viewerDescription").textContent = p.desc;
+    renderViewerRating(p);
     $("#viewerSize").innerHTML = sizes
       .map(
         (size) =>
@@ -654,7 +616,7 @@
     $("#viewerSizeHint").textContent =
       "Escolha um tamanho para liberar a compra";
     $("#viewerAdd").disabled = false;
-    $("#viewerAdd").dataset.productId = product.id;
+    $("#viewerAdd").dataset.productId = p.id;
     $("#productViewer").classList.add("active");
     $("#productViewer").setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
@@ -667,55 +629,52 @@
   $("#productGrid").addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]"),
       fav = e.target.closest("[data-favorite]"),
-      view = e.target.closest("[data-view-product]");
-    const color = e.target.closest("[data-color-index]");
+      view = e.target.closest("[data-view-product]"),
+      color = e.target.closest("[data-color-index]");
     if (view) {
-      const card = view.closest(".product-card");
-      const activeColor = card?.querySelector("[data-color-index].active");
+      const card = view.closest(".product-card"),
+        active = card?.querySelector("[data-color-index].active");
       openProductViewer(
         view.dataset.viewProduct,
-        Number(activeColor?.dataset.colorIndex || 0),
+        Number(active?.dataset.colorIndex || 0),
       );
       return;
     }
     if (color) {
-      const card = color.closest(".product-card");
-      const product = products.find(
-        (item) => item.id === Number(card?.dataset.id),
-      );
-      const colorIndex = Number(color.dataset.colorIndex);
-      const selectedColor = product?.colors[colorIndex];
-      const image = card?.querySelector("[data-product-image]");
-      if (product && selectedColor && image) {
-        // Atualiza a imagem pela fonte oficial do catálogo, não pelo estado visual do botão.
-        image.style.display = "";
-        image.removeAttribute("srcset");
-        image.src = selectedColor.image;
-        image.alt = `${product.name} — ${selectedColor.name}`;
-        image.dataset.selectedColorIndex = String(colorIndex);
+      const card = color.closest(".product-card"),
+        p = products.find((x) => x.id === Number(card?.dataset.id)),
+        index = Number(color.dataset.colorIndex),
+        selected = p?.colors[index],
+        img = card?.querySelector("[data-product-image]");
+      if (p && selected && img) {
+        img.style.display = "";
+        img.removeAttribute("srcset");
+        img.src = selected.image;
+        img.alt = `${p.name} — ${selected.name}`;
+        img.dataset.selectedColorIndex = String(index);
         card.querySelector(".product-image")?.classList.remove("image-missing");
-        card.querySelectorAll("[data-color-index]").forEach((button) => {
-          const selected = Number(button.dataset.colorIndex) === colorIndex;
-          button.classList.toggle("active", selected);
-          button.setAttribute("aria-pressed", String(selected));
+        card.querySelectorAll("[data-color-index]").forEach((b) => {
+          const active = Number(b.dataset.colorIndex) === index;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
         });
       }
       return;
     }
     if (add) {
-      const card = add.closest(".product-card");
-      const activeColor = card?.querySelector("[data-color-index].active");
+      const card = add.closest(".product-card"),
+        active = card?.querySelector("[data-color-index].active");
       openProductViewer(
         add.dataset.add,
-        Number(activeColor?.dataset.colorIndex || 0),
+        Number(active?.dataset.colorIndex || 0),
       );
       return;
     }
     if (fav) {
-      const id = Number(fav.dataset.favorite);
-      const addingFavorite = !favorites.has(id);
-      addingFavorite ? favorites.add(id) : favorites.delete(id);
-      syncFavoriteWithAccount(id, addingFavorite);
+      const id = Number(fav.dataset.favorite),
+        adding = !favorites.has(id);
+      adding ? favorites.add(id) : favorites.delete(id);
+      syncFavoriteWithAccount(id, adding);
       updateFavorites();
       renderProducts();
       notify(
@@ -750,16 +709,15 @@
   $("#cartClose").addEventListener("click", closeCart);
   $("#overlay").addEventListener("click", closeCart);
   $("#cartBody").addEventListener("click", (e) => {
-    const target = e.target;
-    const qty = target.closest?.("[data-qty]");
-    const remove = target.closest?.("[data-remove]");
-    const keyFor = (p) =>
-      `${p.id}-${Number(p.colorIndex ?? 0)}-${p.size ?? ""}`;
+    const target = e.target,
+      qty = target.closest?.("[data-qty]"),
+      remove = target.closest?.("[data-remove]"),
+      keyFor = (p) => `${p.id}-${Number(p.colorIndex ?? 0)}-${p.size ?? ""}`;
     if (remove) {
       e.preventDefault();
       e.stopPropagation();
-      const key = String(remove.dataset.remove || "");
-      const before = cart.length;
+      const key = String(remove.dataset.remove || ""),
+        before = cart.length;
       cart = cart.filter((p) => keyFor(p) !== key);
       if (cart.length !== before) {
         updateCart();
@@ -769,8 +727,8 @@
     }
     if (qty) {
       e.preventDefault();
-      const key = String(qty.dataset.qty || "");
-      const item = cart.find((p) => keyFor(p) === key);
+      const key = String(qty.dataset.qty || ""),
+        item = cart.find((p) => keyFor(p) === key);
       if (item) {
         item.qty += Number(qty.dataset.delta);
         if (item.qty <= 0) cart = cart.filter((p) => keyFor(p) !== key);
@@ -778,28 +736,23 @@
       }
     }
   });
-
-  // Pré-visualização progressiva das estrelas ao passar o mouse.
   document.addEventListener("pointerover", (e) => {
     const star = e.target.closest?.(
-      ".product-rating-stars i, .rating-stars .rating-star",
+      ".product-rating-stars .rating-star, .rating-stars .rating-star",
     );
     if (!star || e.pointerType === "touch") return;
-    const group = star.parentElement;
-    const stars = Array.from(group.children);
-    const hoveredIndex = stars.indexOf(star);
-    stars.forEach((item, index) => {
-      item.classList.toggle("is-hovered", index <= hoveredIndex);
-    });
+    const group = star.parentElement,
+      stars = Array.from(group.children),
+      index = stars.indexOf(star);
+    stars.forEach((item, i) => item.classList.toggle("is-hovered", i <= index));
   });
   document.addEventListener("pointerout", (e) => {
     const group = e.target.closest?.(".product-rating-stars, .rating-stars");
     if (!group || group.contains(e.relatedTarget)) return;
-    group.querySelectorAll(".is-hovered").forEach((star) => {
-      star.classList.remove("is-hovered");
-    });
+    group
+      .querySelectorAll(".is-hovered")
+      .forEach((star) => star.classList.remove("is-hovered"));
   });
-
   $("#viewerClose").addEventListener("click", closeProductViewer);
   $("#productViewer").addEventListener("click", (e) => {
     if (e.target.matches("[data-viewer-close]")) closeProductViewer();
@@ -808,9 +761,9 @@
       const value = Number(ratingButton.dataset.ratingStar);
       userRatings[viewerSelection.id] = value;
       saveRatings();
-      const product = products.find((p) => p.id === viewerSelection.id);
-      if (product) {
-        renderViewerRating(product);
+      const p = products.find((x) => x.id === viewerSelection.id);
+      if (p) {
+        renderViewerRating(p);
         renderProducts();
       }
       notify(
@@ -821,10 +774,10 @@
     const sizeButton = e.target.closest("[data-viewer-size]");
     if (sizeButton) {
       viewerSelection.size = Number(sizeButton.dataset.viewerSize);
-      $$("[data-viewer-size]").forEach((button) => {
-        const selected = button === sizeButton;
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-pressed", String(selected));
+      $$("[data-viewer-size]").forEach((b) => {
+        const selected = b === sizeButton;
+        b.classList.toggle("active", selected);
+        b.setAttribute("aria-pressed", String(selected));
       });
       $("#viewerSizeHint").textContent =
         `Tamanho ${viewerSelection.size} selecionado`;
@@ -846,8 +799,7 @@
     closeProductViewer();
   });
   $("#checkoutBtn").addEventListener("click", () => {
-    if (!cart.length) return;
-    window.location.href = "checkout.html";
+    if (cart.length) window.location.href = "checkout.html";
   });
   $("#searchOpen").addEventListener("click", openSearch);
   $("#searchClose").addEventListener("click", closeSearch);
@@ -860,6 +812,7 @@
     const p = products.find(
       (x) => x.id === Number(result.dataset.searchProduct),
     );
+    if (!p) return;
     closeSearch();
     activeFilter = "todos";
     showAllProducts = true;
@@ -909,7 +862,6 @@
     }
   });
   $$("[data-footer-filter]").forEach((a) =>
-    // Evento "click" em a
     a.addEventListener("click", () => filterTo(a.dataset.footerFilter)),
   );
   $("#newsletterForm").addEventListener("submit", (e) => {
@@ -919,7 +871,6 @@
     notify("Cadastro demonstrativo recebido. Conecte sua API para salvar.");
     e.target.reset();
   });
-  // Evento "keydown" em document
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeCart();
@@ -944,10 +895,9 @@
   );
   $$(".reveal").forEach((el) => observer.observe(el));
   $("#year").textContent = new Date().getFullYear();
-  const scrollDiscover = $("#scrollDiscover");
-  const backToTop = $("#backToTop");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // Evento "click" em scrollDiscover?
+  const scrollDiscover = $("#scrollDiscover"),
+    backToTop = $("#backToTop"),
+    reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   scrollDiscover?.addEventListener("click", () => {
     const target = $(".ticker");
     if (!target) return;
@@ -957,33 +907,26 @@
       behavior: reducedMotion.matches ? "auto" : "smooth",
     });
   });
-  // Comportamentos auxiliares de rolagem e acessibilidade.
-  const updateBackToTop = () => {
+  const updateBackToTop = () =>
     backToTop?.classList.toggle("is-visible", window.scrollY > 320);
-  };
-  // Evento "scroll" em window
   window.addEventListener("scroll", updateBackToTop, { passive: true });
-  // Evento "click" em backToTop?
-  backToTop?.addEventListener("click", () => {
+  backToTop?.addEventListener("click", () =>
     window.scrollTo({
       top: 0,
       behavior: reducedMotion.matches ? "auto" : "smooth",
-    });
-  });
+    }),
+  );
   updateBackToTop();
   renderProducts();
   updateCart();
   updateFavorites();
   hydrateAccountFavorites();
-  // O Supabase é a fonte oficial de preço, nome, categoria e disponibilidade.
   fetch("/api/products", {
     headers: { Accept: "application/json" },
     cache: "no-store",
   })
-    .then((response) =>
-      response.ok
-        ? response.json()
-        : Promise.reject(new Error("Catálogo indisponível")),
+    .then((r) =>
+      r.ok ? r.json() : Promise.reject(new Error("Catálogo indisponível")),
     )
     .then((remoteProducts) => {
       const categoryMap = {
@@ -992,7 +935,7 @@
         Performance: "performance",
       };
       remoteProducts.forEach((remote) => {
-        const local = products.find((item) => item.id === Number(remote.id));
+        const local = products.find((p) => p.id === Number(remote.id));
         if (!local) return;
         local.name = remote.name || local.name;
         local.price = Number(remote.price);
