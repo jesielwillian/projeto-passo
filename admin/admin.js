@@ -1242,13 +1242,14 @@
     } catch (_) {}
   });
   priceInput?.addEventListener("input", () => {
-    // Durante a digitação, não adicionamos zeros nem deslocamos casas.
-    // Só limpamos caracteres inválidos; a máscara finaliza no espaço, blur ou change.
-    const cleaned = sanitizePriceInput(priceInput.value);
-    if (priceInput.value !== cleaned) {
-      priceInput.value = cleaned;
+    // Máscara também durante a digitação: organiza milhares e preserva
+    // as casas decimais digitadas, sem acrescentar zeros automaticamente.
+    const current = priceInput.value;
+    const formatted = formatPriceInput(current, false);
+    if (current !== formatted) {
+      priceInput.value = formatted;
       try {
-        priceInput.setSelectionRange(cleaned.length, cleaned.length);
+        priceInput.setSelectionRange(formatted.length, formatted.length);
       } catch (_) {}
     }
   });
