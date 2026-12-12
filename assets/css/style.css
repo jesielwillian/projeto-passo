@@ -6423,14 +6423,27 @@ a:focus-visible {
   }
 }
 
-.rating-label {
-  font-size: 10px;
-  color: #a5ad9e;
-  margin-left: 5px;
-  white-space: nowrap;
-  transition: color .2s ease
+.product-rating-stars .rating-star svg {
+  width: 100%;
+  height: 100%;
+  fill: transparent !important;
+  stroke: #a5ad9e !important;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.rating-trigger:hover .rating-label {
-  color: #e5b93f
+.product-rating-stars .rating-star.is-filled svg {
+  fill: #e5b93f !important;
+  stroke: #e5b93f !important;
+}
+
+.product-rating-stars .rating-star.is-hovered svg {
+  fill: transparent !important;
+  stroke: #f0cb70 !important;
+}
+
+.product-rating-stars .rating-star.is-filled.is-hovered svg {
+  fill: #e5b93f !important;
+  stroke: #f0cb70 !important;
 }
