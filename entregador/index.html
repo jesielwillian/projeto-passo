@@ -600,23 +600,31 @@
     }
 
     #forgotButton {
-      display: block;
+      display: inline-flex;
+      align-items: center;
       width: max-content;
       margin: 8px 0 0 auto;
       padding: 2px 0;
       border: 0;
+      border-radius: 0;
       background: transparent;
-      color: var(--red);
+      color: var(--lime);
       font-size: 11px;
       font-weight: 800;
       line-height: 1.4;
       text-align: right;
+      box-shadow: none;
       transition: color .2s ease, transform .2s ease;
     }
 
     #forgotButton:hover {
-      color: #ffaaa3;
+      color: #e2ff7c;
       transform: translateX(-2px);
+    }
+
+    #forgotButton:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 4px;
     }
 
     .welcome-actions .secondary {

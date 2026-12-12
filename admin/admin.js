@@ -47,27 +47,17 @@
       .replace(/-/g, "");
 
   const formatPriceInput = (value, finalize = false) => {
-    let raw = sanitizePriceInput(value);
-    if (!raw) return finalize ? "0,00" : "";
+    // Máscara monetária: todos os dígitos digitados formam centavos.
+    // Ex.: 1 -> 0,01 | 100 -> 1,00 | 1000 -> 10,00.
+    const digits = String(value ?? "").replace(/\\D/g, "");
+    if (!digits) return finalize ? "0,00" : "";
 
-    // Se o usuário digitou ponto como decimal (ex.: 100.50), converte para vírgula.
-    if (!raw.includes(",") && /^\d+\.\d{1,2}$/.test(raw)) {
-      raw = raw.replace(".", ",");
-    }
+    const centsValue = digits.replace(/^0+(?=\\d)/, "").padStart(3, "0");
+    const whole = centsValue.slice(0, -2);
+    const cents = centsValue.slice(-2);
+    const grouped = whole.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".");
 
-    const commaIndex = raw.indexOf(",");
-    const hasComma = commaIndex >= 0;
-    const wholeRaw = hasComma ? raw.slice(0, commaIndex) : raw;
-    const decimalRaw = hasComma ? raw.slice(commaIndex + 1).replace(/\D/g, "") : "";
-    const whole = (wholeRaw.replace(/\./g, "").replace(/\D/g, "") || "0")
-      .replace(/^0+(?=\d)/, "");
-    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".") || "0";
-
-    if (!hasComma) return finalize ? `${grouped},00` : grouped;
-
-    if (!finalize) return `${grouped},${decimalRaw.slice(0, 2)}`;
-
-    return `${grouped},${decimalRaw.slice(0, 2).padEnd(2, "0")}`;
+    return `${grouped},${cents}`;
   };
   const date = (value) =>
     value
@@ -1240,13 +1230,6 @@
     try {
       priceInput.setSelectionRange(priceInput.value.length, priceInput.value.length);
     } catch (_) {}
-  });
-  priceInput?.addEventListener("focus", () => {
-    // Facilita substituir o valor inicial (0,05) ao informar um preço inteiro.
-    // Assim, digitar 10 resulta em 10,00 ao sair do campo.
-    requestAnimationFrame(() => {
-      if (document.activeElement === priceInput) priceInput.select();
-    });
   });
   priceInput?.addEventListener("input", () => {
     // Máscara também durante a digitação: organiza milhares e preserva
